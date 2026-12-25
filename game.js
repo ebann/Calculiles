@@ -653,7 +653,16 @@
      ========================================================= */
   // 1 ou 2 bulles par tuto ; l'aide et ✓ ne sont présentés qu'une fois, au tout premier tuto
   const T_BASICS = ['#hint-btn|#check-btn', 'Perdu·e ? <b>💡</b> te fait un rappel. Et <b>✓</b> valide ta réponse.'];
-  const TUTOS = Object.fromEntries(Object.entries(types).map(([nom, type]) => [nom, type.tuto]));
+  const TUTOS = {
+    ...Object.fromEntries(Object.entries(types).map(([nom, type]) => [nom, type.tuto])),
+    // 'coach-<id d'une question>' guide geste par geste : ask pose une question, wait attend le geste
+    'coach-nombres-5e-12': [
+      { sel: '#exercice .partage-texte', txt: 'Le nombre <b>du bas</b> dit en combien de parts égales découper. Pour 2/4, combien de parts ?', ask: [2, 4, 6], ok: 4 },
+      { sel: '#exercice .pt-parts|#exercice .pt-coupe', txt: 'Oui ! Touche <b>+</b> pour découper le lingot en <b>4 parts</b>.', wait: () => $$('#exercice .pt-part').length === 4 },
+      { sel: '#exercice .pt-parts|#exercice .pt-coupe', txt: 'Le nombre <b>du haut</b> dit combien en prendre : touche <b>2 parts</b>.', wait: () => $$('#exercice .pt-part').length === 4 && $$('#exercice .pt-part[aria-pressed="true"]').length === 2 },
+      { sel: '#check-btn', txt: '2 parts sur 4, c\'est la <b>moitié</b> du lingot. Touche <b>✓</b> !', wait: () => state.busy },
+    ],
+  };
   let stopTuto = null;   // ferme le tuto en cours, s'il y en a un
   function tutorial(kind) {
     if (stopTuto) stopTuto();
@@ -672,7 +681,7 @@
       clearInterval(poll);
       ov.hidden = true; ov.innerHTML = ''; ov.onclick = null; removeEventListener('resize', place);
       stopTuto = null;
-      if (keep) { save.tuto[kind] = 1; if (steps.some(s => s.basics)) save.tuto.basics = 1; persist(); }
+      if (keep) { save.tuto[kind] = save.tuto[q.type] = 1; if (steps.some(s => s.basics)) save.tuto.basics = 1; persist(); }
     };
     // la bulle reste toujours au même endroit : en bas, ou en haut si elle cacherait la cible
     function place() {
