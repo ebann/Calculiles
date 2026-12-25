@@ -181,8 +181,8 @@
       indices: ['Découpe ton lingot en 6. Une part du modèle vaut alors deux des tiennes.', 'Prends des parts jusqu\'à avoir la même longueur que le modèle.'],
       fact: 'Maintenant, c\'est facile de comparer : 4 parts sur 6, c\'est moins que 5 parts sur 6. Donc 2/3 est plus petit que 5/6.' },
     { id: 'nombres-5e-15', type: 'choix', notion: 'comparer-fractions', name: 'Les deux lampes',
-      texte: `Deux lampes identiques contiennent de l'huile : l'une est remplie aux ${fr(3, 4)}, l'autre aux ${fr(5, 8)}. Laquelle en contient le plus ?`,
-      choix: [`celle aux ${fr(5, 8)}`, `celle aux ${fr(3, 4)}`, 'autant dans les deux'], ok: 1,
+      texte: `Deux lampes pareilles : la rouge est pleine aux ${fr(3, 4)}, la bleue aux ${fr(5, 8)}. Laquelle contient le plus d'huile ?`,
+      choix: ['la bleue', 'la rouge', 'autant dans les deux'], ok: 1,
       rappel: { t: '⚖️ Comparer deux fractions', x: `<span>${calcul(`${fr(1, 3)} = ${fr(3, 9)}`)}, donc ${calcul(`${fr(1, 3)} &lt; ${fr(4, 9)}`)}</span>`, h: [
         'On écrit les deux fractions avec le même nombre en bas.',
         'Puis on compare les nombres du haut.'] },
@@ -196,7 +196,7 @@
       indices: ['Découpe le lingot pour pouvoir montrer des quarts.', `Combien de quarts y a-t-il dans ${fr(1, 2)} ? Ajoute ensuite ${fr(1, 4)}.`],
       fact: 'En musique aussi on ajoute des fractions : une blanche dure la moitié d\'une ronde, et une noire en dure le quart.' },
     { id: 'nombres-5e-17', type: 'nombre', notion: 'additionner-fractions', name: 'Le chemin du phare', rep: '5/6', unite: 'km', touches: '/',
-      texte: `Tu marches ${fr(2, 3)} de km, puis encore ${fr(1, 6)} de km. Quelle fraction de km as-tu parcourue en tout ?`,
+      texte: `Tu marches ${fr(2, 3)}\u00a0km, puis encore ${fr(1, 6)}\u00a0km. Quelle distance as-tu parcourue ?`,
       rappel: { t: '➕ Additionner des fractions', x: calcul(`${fr(1, 2)} + ${fr(3, 8)} = ${fr(4, 8)} + ${fr(3, 8)} = ${fr(7, 8)}`), h: [
         'On écrit d\'abord les fractions avec le même nombre en bas.',
         'On ajoute les nombres du haut. Le nombre du bas ne change pas.'] },
@@ -204,7 +204,7 @@
       pieges: { '3/9': 'On n\'ajoute pas les nombres du bas : il faut d\'abord des parts de la même taille.', '3/6': `${fr(2, 3)}, ce n'est pas ${fr(2, 6)} : change aussi le nombre du haut.` },
       fact: 'Ajoute une moitié, puis un quart, puis un huitième, et ainsi de suite : tu t\'approches de 1 sans jamais l\'atteindre !' },
     { id: 'nombres-5e-18', type: 'nombre', notion: 'additionner-fractions', name: 'La corde coupée', rep: '3/8', unite: 'm', touches: '/',
-      texte: `Ta corde mesure ${fr(7, 8)} de mètre et tu en coupes ${fr(1, 2)} mètre. Quelle fraction de mètre reste-t-il ?`,
+      texte: `Ta corde mesure ${fr(7, 8)}\u00a0m. Tu coupes ${fr(1, 2)}\u00a0m : quelle longueur reste-t-il ?`,
       rappel: { t: '➖ Soustraire des fractions', x: calcul(`${fr(5, 6)} − ${fr(1, 3)} = ${fr(5, 6)} − ${fr(2, 6)} = ${fr(3, 6)}`), h: [
         'Comme pour l\'addition, il faut le même nombre en bas.',
         'On soustrait les nombres du haut. Le nombre du bas ne change pas.'] },
@@ -230,7 +230,7 @@
       pieges: { '2': 'La <b>division</b> passe avant l\'addition.', '19': 'Commence par ce qui est entre <b>parenthèses</b>.' },
       fact: 'Le signe = date de 1557. Robert Recorde l\'a choisi car, pour lui, rien n\'est plus égal que deux traits parallèles.' },
     { id: 'nombres-5e-21', type: 'choix', notion: 'multiples-diviseurs', name: 'Le partage impossible',
-      texte: 'Tu ranges 36 perles dans des sacs, avec autant de perles dans chaque sac et sans reste. Quel nombre de sacs est <b>impossible</b> ?',
+      texte: 'Tu ranges 36 rubis dans des sacs, avec autant de rubis dans chaque sac et sans reste. Quel nombre de sacs est <b>impossible</b> ?',
       choix: ['4', '6', '8', '9'], ok: 2,
       rappel: { t: '🧩 Multiples et diviseurs', x: `<span>${calcul('20 = 4 × 5')} : 4 et 5 sont des diviseurs de 20</span>`, h: [
         'Un diviseur partage le nombre sans reste.',
