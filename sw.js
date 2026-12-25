@@ -8,6 +8,7 @@ const FILES = [
   "compounds.js",
   "levels.js",
   "types/choix.js",
+  "types/nombre.js",
   "types/sentier.js",
   "types/partage.js",
   "game.js",
