@@ -23,7 +23,7 @@
     </button>
     <div class="topbar-right">
       <button class="btn player-btn" id="player-btn" title="Mon prénom" aria-label="Mon prénom">🙂 <span id="player-name"></span></button>
-      <span class="total-stars" id="total-stars">★ 0</span>
+      <span class="total-stars" id="total-stars" title="Mes pièces d'or"><i class="piece"></i> 0</span>
       <button class="btn coffret-btn" id="coffret-btn" title="Mon écrin" aria-label="Mon écrin">💍 <small>0</small></button>
       <button class="icon-btn debug-btn" id="debug-btn" title="Debug : tout débloquer" aria-label="Debug : tout débloquer" hidden>🐞</button>
       <button class="icon-btn" id="sound-btn" title="Son" aria-label="Son">🔊</button>
@@ -40,8 +40,8 @@
         </div>
         <div class="map" id="map"></div>
         <footer class="foot">
-          Fait avec 💖 et beaucoup de perles · Ta progression est sauvegardée sur cet appareil.
-          <div><button class="btn ghost reset-all" id="reset-all-btn" title="Recommencer à zéro" aria-label="Recommencer à zéro">🗑️</button></div>
+          <span>Ta progression est sauvegardée sur cet appareil.</span>
+          <button class="btn ghost reset-all" id="reset-all-btn" title="Recommencer à zéro" aria-label="Recommencer à zéro">🗑️</button>
         </footer>
       </div>
       <div id="island-view" class="island-view" hidden></div>
@@ -52,7 +52,7 @@
     <section id="screen-game" class="screen" hidden>
       <div class="game-head">
       <div class="game-top">
-        <button class="btn ghost" id="back-btn" title="Retour à la région" aria-label="Retour à la région">⬅️</button>
+        <button class="btn ghost" id="back-btn" title="Retour à l'île" aria-label="Retour à l'île">⬅️</button>
         <div class="level-title">
           <div class="level-label" id="level-label">Niveau 1</div>
           <div class="level-name" id="level-name">…</div>
@@ -76,30 +76,7 @@
 
       <div class="bottom-row">
         <div class="mascot" id="mascot">
-          <svg class="mascot-svg" viewBox="0 0 100 100" aria-hidden="true">
-            <defs>
-              <radialGradient id="mascotG" cx="35%" cy="30%" r="75%">
-                <stop offset="0" stop-color="#fff0fa"/>
-                <stop offset=".5" stop-color="#ff8fd0"/>
-                <stop offset="1" stop-color="#c2408f"/>
-              </radialGradient>
-            </defs>
-            <ellipse class="m-shadow" cx="50" cy="95" rx="24" ry="4" fill="rgba(80,40,120,.2)"/>
-            <g class="m-body">
-              <circle cx="50" cy="52" r="38" fill="url(#mascotG)"/>
-              <ellipse cx="35" cy="33" rx="12" ry="7" fill="#fff" opacity=".75" transform="rotate(-30 35 33)"/>
-              <g class="m-eyes">
-                <ellipse cx="38" cy="52" rx="5" ry="7" fill="#3a1d4d"/>
-                <ellipse cx="62" cy="52" rx="5" ry="7" fill="#3a1d4d"/>
-                <circle cx="40" cy="49" r="2" fill="#fff"/>
-                <circle cx="64" cy="49" r="2" fill="#fff"/>
-              </g>
-              <circle cx="27" cy="64" r="5" fill="#ff4f9a" opacity=".45"/>
-              <circle cx="73" cy="64" r="5" fill="#ff4f9a" opacity=".45"/>
-              <path class="m-crown" d="M30 18 L34 0 L43 10 L50 -4 L57 10 L66 0 L70 18Z" fill="#ffd23f" stroke="#c4932c" stroke-width="2"/>
-              <path class="m-mouth" d="M42 66 Q50 74 58 66" stroke="#3a1d4d" stroke-width="3" fill="none" stroke-linecap="round"/>
-            </g>
-          </svg>
+          <svg class="mascot-svg" viewBox="0 0 100 100" aria-hidden="true"></svg>
           <div class="bubble" id="bubble">Bonjour !</div>
         </div>
         <button class="help-btn" id="hint-btn" title="Besoin d'aide ?" aria-label="Besoin d'aide ? Rappel ou indice"><span>💡</span><small>Aide</small><i class="badge" id="hint-badge"></i></button>
@@ -112,14 +89,14 @@
   <div class="modal" id="win-modal" hidden>
     <div class="modal-card">
       <div class="win-title">Bravo !</div>
-      <div class="stars" id="win-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <div class="stars" id="win-stars"><span class="star piece"></span><span class="star piece"></span><span class="star piece"></span></div>
       <div class="win-note" id="win-note"></div>
       <div class="win-eq" id="win-eq"></div>
       <div id="win-scene"></div>
       <div class="fact"><b>💡 Le savais-tu ?</b><span id="win-fact"></span></div>
       <div class="modal-actions">
         <button class="btn ghost" id="replay-btn" title="Rejouer" aria-label="Rejouer">🔄</button>
-        <button class="btn ghost" id="levels-btn" title="Retour à la région" aria-label="Retour à la région">🏝️</button>
+        <button class="btn ghost" id="levels-btn" title="Retour à l'île" aria-label="Retour à l'île">🏝️</button>
         <button class="btn primary" id="next-btn" title="Question suivante" aria-label="Suivant">➜</button>
       </div>
     </div>
@@ -173,7 +150,7 @@
     <div class="modal-card">
       <div class="reset-icon">😮</div>
       <h2 class="reset-title">Tout recommencer ?</h2>
-      <p class="reset-text">Tes étoiles, les régions débloquées, ton écrin et ton prénom seront effacés. On ne pourra pas revenir en arrière !</p>
+      <p class="reset-text">Tes pièces d'or, les îles débloquées, ton écrin et ton prénom seront effacés. On ne pourra pas revenir en arrière !</p>
       <div class="modal-actions">
         <button class="btn primary" id="reset-cancel-btn">Non, je garde tout</button>
         <button class="btn danger" id="reset-confirm-btn">Oui, tout effacer</button>

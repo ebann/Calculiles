@@ -138,7 +138,7 @@
   };
 
   /* =========================================================
-     EFFETS : confettis de perles (canvas)
+     EFFETS : confettis (canvas)
      ========================================================= */
   const FX = {
     cv: null, ctx: null, parts: [], running: false, dpr: 1,
@@ -259,7 +259,7 @@
     // seules les questions du jeu comptent : une vieille sauvegarde peut contenir d'autres étoiles
     const t = QUESTIONS.reduce((n, q) => n + (save.stars[q.id] || 0), 0);
     const c = QUESTIONS.filter(q => save.crowns[q.id]).length;
-    $('#total-stars').textContent = '★ ' + t + (c ? ` · 👑 ${c}` : '');
+    $('#total-stars').innerHTML = '<i class="piece"></i> ' + t + (c ? ` · 👑 ${c}` : '');
     $('#coffret-btn small').textContent = NOTIONS.filter(n => save.collection[n.id]).length;
   }
 
@@ -359,6 +359,8 @@
     <path d="M-10 6 Q-6 9 -2 6" stroke="#3a1d4d" stroke-width="2" fill="none" stroke-linecap="round"/>
     ${[0, 1, 2].map(k => `<circle cx="${-8 + k * 5}" cy="-26" r="3" fill="#d4f3ff" opacity="0">${loop('cy', '-26;-50', 1.6, k * .35)}${loop('opacity', '1;0', 1.6, k * .35)}</circle>`).join('')}</g></g>`;
   const FOG = [[-58, -8, 44], [-14, -34, 54], [46, -14, 46], [-34, 28, 42], [24, 30, 48], [0, -2, 56]];
+  // la progression d'une île : une pièce d'or, puis le compte
+  const prog = (txt, crown) => { const x = -(txt.length * 6.4 + (crown ? 20 : 0)) / 2; return `<g transform="translate(${x - 5} 12.5)"><circle r="6" fill="#ffd23f" stroke="#c98a12" stroke-width="1.6"/><circle r="3" fill="#ffe88f"/></g><text class="il-prog" x="8" y="17">${txt}${crown ? ' 👑' : ''}</text>`; };
   const fogCloud = () => `<g class="fog">${FOG.map(([cx, cy, r], k) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" opacity=".97">${loop('cx', `${cx};${cx + 7};${cx}`, 4 + k % 3)}</circle>`).join('')}
     <path d="M-20 -6 Q-14 -1 -8 -6 M8 -6 Q14 -1 20 -6" stroke="#3a1d4d" stroke-width="2.6" fill="none" stroke-linecap="round"/>
     <path d="M-5 8 Q0 12 5 8" stroke="#3a1d4d" stroke-width="2.4" fill="none" stroke-linecap="round"/>
@@ -369,8 +371,7 @@
     mapKind = phone.matches ? 'tall' : 'wide';
     const { w, h, R, pos } = MAP[mapKind], X = MAP_EXTRA[mapKind], nxt = nextQuestion();
     const f0 = n => n.toFixed(0);
-    let s = `<defs><linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ae6ff"/><stop offset="1" stop-color="#4aa3f0"/></linearGradient>
-      <radialGradient id="g-pearl" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff0fa"/><stop offset=".5" stop-color="#ff8fd0"/><stop offset="1" stop-color="#c2408f"/></radialGradient></defs>
+    let s = `<defs><linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ae6ff"/><stop offset="1" stop-color="#4aa3f0"/></linearGradient></defs>
       <rect width="${w}" height="${h}" rx="28" fill="url(#seaG)"/>`;
     for (let k = 0; k < 34; k++) {
       const x = rand(20, w - 40) | 0, y = rand(20, h - 20) | 0;
@@ -418,10 +419,10 @@
         <g class="isl-label" transform="translate(0 ${(R * .86 + 24).toFixed(0)})">
           <rect x="${-W / 2}" y="-20" width="${W}" height="44" rx="22" fill="#fff"/>
           <text class="il-name" y="-1">${isl.emoji} ${isl.short}</text>
-          <text class="il-prog" y="17">${open ? `★ ${st.stars} / ${st.max}${st.crown ? ' 👑' : ''}` : '☁️ à découvrir'}</text>
+          ${open ? prog(`${st.stars} / ${st.max}`, st.crown) : '<text class="il-prog" y="17">☁️ à découvrir</text>'}
         </g>
         ${nxt && nxt[0] === ii ? `<g transform="translate(0 ${-R * .82 - 22})"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -8;0 0" dur="1.2s" repeatCount="indefinite"/>
-          <circle r="15" fill="url(#g-pearl)" stroke="#fff" stroke-width="2"/><ellipse cx="-5" cy="-1" rx="2" ry="3" fill="#3a1d4d"/><ellipse cx="5" cy="-1" rx="2" ry="3" fill="#3a1d4d"/><path d="M-4 5 Q0 8 4 5" stroke="#3a1d4d" stroke-width="1.6" fill="none"/></g></g>` : ''}
+          <g transform="translate(-26 -30) scale(.52)">${pepite('normal', true)}</g></g></g>` : ''}
       </g>`;
     });
     s += `<g><animateMotion dur="60s" repeatCount="indefinite" path="M-60 ${h - 18} C ${w * .3} ${h - 8}, ${w * .6} ${h - 26}, ${w + 60} ${h - 14}"/>
@@ -470,7 +471,7 @@
     hasard: ['🍀', '🎲', '🦇', '🍄', '🪨', '🐞', '🔮', '🌼'],
     algo: ['🐚', '⚙️', '🦭', '🧩', '🔦', '🐦', '⚓', '⭐'],
   };
-  let hopFrom = null;      // la question qu'on vient de réussir : la perle sautera de là jusqu'à la suivante
+  let hopFrom = null;      // la question qu'on vient de réussir : Pépite sautera de là jusqu'à la suivante
   function stoneHTML(li, qi, k, nxt) {
     const level = LEVELS[li], q = level.questions[qi];
     const open = isUnlocked(li, qi), stars = save.stars[q.id] || 0;
@@ -480,9 +481,9 @@
     const deco = PATH_DECO[level.island.id], side = Math.sin(k * 1.05) > 0 ? 'l' : 'r';
     return `<button class="stone t-${q.type}${boss ? ' boss' : ''}${stars ? ' done' : ''}${isNext ? ' next' : ''}" data-li="${li}" data-qi="${qi}" data-id="${q.id}" style="--k:${k}" ${open ? '' : 'disabled'}>
       <span class="st-deco ${side}" aria-hidden="true">${deco[k % deco.length]}</span>
-      <span class="st-disc">${ic}${isNext ? '<i class="st-pearl"><b></b></i>' : ''}</span>
+      <span class="st-disc">${ic}${isNext ? `<i class="st-pion">${PION}</i>` : ''}</span>
       <span class="st-text"><b>${q.name}</b><small>${types[q.type].label(q)}</small>
-        <span class="st-stars">${[0, 1, 2].map(n => `<i class="${n < stars ? 'on' : ''}">★</i>`).join('')}${save.crowns[q.id] ? ' 👑' : ''}</span></span>
+        <span class="st-stars">${[0, 1, 2].map(n => `<i class="piece${n < stars ? ' on' : ''}"></i>`).join('')}${save.crowns[q.id] ? ' 👑' : ''}</span></span>
     </button>`;
   }
 
@@ -498,7 +499,7 @@
     v.innerHTML = `<div class="isl-head">
         <button class="btn ghost" id="map-btn" title="La carte" aria-label="La carte">🗺️</button>
         <div class="isl-title"><span class="isl-emoji">${isl.emoji}</span><div><h2>${isl.name}</h2><p>${isl.about}</p></div></div>
-        <div class="isl-score">★ ${st.stars}<small>/${st.max}</small></div>
+        <div class="isl-score"><i class="piece"></i> ${st.stars}<small>/${st.max}</small></div>
       </div>
       <div class="isl-path" id="isl-path"><svg class="path-line" aria-hidden="true"></svg>` +
       isl.levels.map((li, s) => {
@@ -525,13 +526,14 @@
     updateTotals();
   }
 
-  // la perle-pion saute de la pierre réussie jusqu'à la suivante
+  // Pépite saute de la pierre réussie jusqu'à la suivante
   function hop(fromEl, toEl) {
-    const pin = $('.st-pearl', toEl);
+    const pin = $('.st-pion', toEl);
     if (!pin || !fromEl.isConnected) return;
     const [x1, y1] = centerXY(fromEl), [x2, y2] = centerXY(toEl), r = pin.getBoundingClientRect();
     const f = pin.cloneNode(true);
     f.classList.add('flying');
+    $('.m-face', f).innerHTML = visage('happy');
     f.style.cssText = `position:fixed;left:${x1 - r.width / 2}px;top:${y1 - r.height / 2 - 34}px;margin:0;z-index:30`;
     document.body.appendChild(f);
     pin.style.visibility = 'hidden';
@@ -568,12 +570,24 @@
   /* =========================================================
      MASCOTTE
      ========================================================= */
-  const MOUTH = {
-    normal: 'M42 66 Q50 74 58 66',
-    happy: 'M38 63 Q50 82 62 63 Z',
-    sad: 'M42 71 Q50 64 58 71',
-    oh: 'M46 68 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0',
+  // Pépite : une pierre rose à facettes. Les yeux, les sourcils et la bouche changent avec l'humeur.
+  const TRAIT = 'fill="none" stroke="#3a1d4d" stroke-width="4" stroke-linecap="round"';
+  const yeux = (rx, ry) => [36, 64].map(x => `<ellipse cx="${x}" cy="48" rx="${rx}" ry="${ry}" fill="#3a1d4d"/><circle cx="${x + 2}" cy="${48 - ry * .4}" r="${rx * .42}" fill="#fff"/>`).join('');
+  const VISAGES = {
+    normal: `<g class="m-eyes">${yeux(5.5, 7.5)}</g><path d="M43 61 Q50 68 57 61" ${TRAIT}/>`,
+    happy: `<path d="M29 50 Q36 39 43 50 M57 50 Q64 39 71 50" ${TRAIT}/><path d="M39 58 H61 Q59 74 50 74 Q41 74 39 58Z" fill="#3a1d4d"/><path d="M44 70 Q50 64 56 70 Q50 76 44 70Z" fill="#ff9cc4"/>`,
+    sad: `<g class="m-eyes">${yeux(5.5, 6.5)}</g><path d="M28 39 L40 34 M72 39 L60 34" ${TRAIT}/><path d="M43 67 Q50 59 57 67" ${TRAIT}/><path d="M73 54 q6 9 0 12 q-6 -3 0 -12Z" fill="#7fdcff" stroke="#fff" stroke-width="1"/>`,
+    oh: `<g class="m-eyes">${yeux(6.5, 9)}</g><path d="M29 34 Q36 28 42 33 M71 34 Q64 28 58 33" ${TRAIT}/><ellipse cx="50" cy="66" rx="5" ry="6.5" fill="#3a1d4d"/>`,
   };
+  const visage = mood => (VISAGES[mood] || VISAGES.normal) + '<ellipse cx="25" cy="58" rx="6" ry="4" fill="#d6246f" opacity=".45"/><ellipse cx="75" cy="58" rx="6" ry="4" fill="#d6246f" opacity=".45"/>';
+  // petit : en pion, un contour blanc la détache du décor
+  const pepite = (mood = 'normal', petit = false) => `${petit ? '<path d="M30 20 H70 L90 45 L50 88 L10 45Z" fill="#fff" stroke="#fff" stroke-width="24" stroke-linejoin="round"/>' : '<ellipse cx="50" cy="96" rx="20" ry="3" fill="rgba(60,40,20,.2)"/>'}
+    <g class="m-body"><path d="M30 20 H70 L90 45 L50 88 L10 45Z" fill="#ff86b9" stroke="#e2508f" stroke-width="13" stroke-linejoin="round"/>
+      <path d="M30 20 H70 L90 45 L50 88 L10 45Z" fill="#ff86b9" stroke="#ff86b9" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M29 18 H71 L62 32 H38Z" fill="#ffd9ea"/><path d="M27 19 L36 33 L9 43Z" fill="#ffb9d6"/><path d="M73 19 L64 33 L91 43Z" fill="#ff9fc8"/><path d="M9 48 L36 72 L49 88Z" fill="#ff9fc8"/><path d="M91 48 L64 72 L51 88Z" fill="#f26aa4"/>
+      <g class="m-face">${visage(mood)}</g>
+      <path class="m-crown" d="M32 16 L35 -1 L43 8 L50 -5 L57 8 L65 -1 L68 16Z" fill="#ffd23f" stroke="#c4932c" stroke-width="2" stroke-linejoin="round"/></g>`;
+  const PION = `<svg viewBox="0 0 100 100" aria-hidden="true">${pepite('normal', true)}</svg>`;
   function say(html, mood = 'normal') {
     const b = $('#bubble'), m = $('#mascot');
     b.innerHTML = html;
@@ -581,9 +595,7 @@
     m.classList.remove('happy', 'sad'); void m.offsetWidth;
     if (mood === 'happy' || mood === 'sad') m.classList.add(mood);
     if (mood === 'sad' && state && ++state.wrongSay >= 2) $('#hint-btn').classList.add('call');
-    const mouth = $('.m-mouth');
-    mouth.setAttribute('d', MOUTH[mood] || MOUTH.normal);
-    mouth.setAttribute('fill', mood === 'happy' ? '#3a1d4d' : 'none');
+    $('.m-face', m).innerHTML = visage(mood);
   }
 
   /* =========================================================
@@ -649,7 +661,7 @@
 
   /* =========================================================
      TUTO : la 1re fois qu'on rencontre un type d'exercice,
-     la perle montre chaque zone de l'écran, une par une
+     Pépite montre chaque zone de l'écran, une par une
      ========================================================= */
   // 1 ou 2 bulles par tuto ; l'aide et ✓ ne sont présentés qu'une fois, au tout premier tuto
   const T_BASICS = ['#hint-btn|#check-btn', 'Perdu·e ? <b>💡</b> te fait un rappel. Et <b>✓</b> valide ta réponse.'];
@@ -682,7 +694,7 @@
       ov.classList.toggle('free', !!s.wait || !!s.ask);
       ov.innerHTML = `<div class="tuto-hole" style="left:${box.x}px;top:${box.y}px;width:${box.w}px;height:${box.h}px"></div>
         <div class="tuto-bubble">
-          <div class="tuto-pearl"><i></i></div>
+          <div class="tuto-pepite">${PION}</div>
           <p>${s.txt}</p>
           ${s.ask ? `<div class="tuto-ask">${s.ask.map(n => `<button class="btn tuto-ans" data-n="${n}">${n}</button>`).join('')}</div>` : ''}
           <div class="tuto-nav"><button class="tuto-skip">Passer</button><span>${steps.length > 1 ? steps.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('') : ''}</span>
@@ -768,11 +780,11 @@
 
   function setHintLabel() {
     const b = $('#hint-badge'), paidNext = state.hintStep > 0 && !state.hintUsed;
-    b.textContent = paidNext ? '−★' : '';
-    $('#hint-btn').title = paidNext ? 'Indice (−1 étoile)' : 'Rappel';
+    b.innerHTML = paidNext ? '−<i class="piece"></i>' : '';
+    $('#hint-btn').title = paidNext ? 'Indice (−1 pièce)' : 'Rappel';
   }
 
-  // le rappel (gratuit), puis les indices (−1★ en tout)
+  // le rappel (gratuit), puis les indices (−1 pièce en tout)
   function hint() {
     if (state.busy) return;
     Sound.init();
@@ -945,11 +957,11 @@
     <ellipse class="dc-glow" cx="80" cy="58" rx="58" ry="12" fill="#fff6b0"/>
     <g class="dc-lid"><path d="M10 58 Q10 18 80 16 Q150 18 150 58Z" fill="#d89bff"/><rect x="70" y="16" width="20" height="42" fill="#ffd23f"/><path d="M10 58 H150" stroke="#a259e6" stroke-width="6"/></g>
   </svg>`;
-  // une nouvelle région : les nuages s'écartent, en grand
+  // une nouvelle île : les nuages s'écartent, en grand
   let revealIslands = [];
   async function regionReveal(isls) {
     const ov = $('#discover');
-    ov.innerHTML = `<div class="dc-title">☀️ Nouvelle région découverte !</div>
+    ov.innerHTML = `<div class="dc-title">☀️ Nouvelle île découverte !</div>
       <div class="rg-items">${isls.map((i, k) => `<div class="rg-card" style="--ic:${i.color};--land:${i.land};--k:${k}">
         <div class="rg-emoji">${i.emoji}</div><b>${i.name}</b><p>${i.about}</p>
         <i class="rg-cloud l"></i><i class="rg-cloud r"></i></div>`).join('')}</div>
@@ -1025,6 +1037,7 @@
   }
 
   function wire() {
+    $('.mascot-svg').innerHTML = pepite();
     $('#check-btn').addEventListener('click', check);
     $('#hint-btn').addEventListener('click', () => { $('#hint-btn').classList.remove('call'); hint(); });
     $('#reset-btn').addEventListener('click', () => { if (!state.busy) { Sound.init(); Sound.unpop(); startQuestion(state.li, state.qi); } });
@@ -1043,7 +1056,7 @@
       const db = $('#debug-btn');
       db.hidden = false;
       db.addEventListener('click', () => {
-        if (!confirm('🐞 Debug : tout marquer comme réalisé (3 étoiles partout, couronnes) ?')) return;
+        if (!confirm('🐞 Debug : tout marquer comme réalisé (3 pièces partout, couronnes) ?')) return;
         LEVELS.forEach(l => l.questions.forEach((q, qi) => {
           save.stars[q.id] = 3;
           if (l.bossTime && qi === l.questions.length - 1) save.crowns[q.id] = 1;
@@ -1074,7 +1087,7 @@
     $('#reset-cancel-btn').addEventListener('click', () => { Sound.click(); resetModal.hidden = true; });
     resetModal.addEventListener('click', e => { if (e.target === resetModal) resetModal.hidden = true; });
     $('#reset-confirm-btn').addEventListener('click', () => {
-      // on oublie tout (même le prénom) : au rechargement, Pearlie se présente à nouveau
+      // on oublie tout (même le prénom) : au rechargement, Pépite se présente à nouveau
       const muted = save.muted;
       Object.keys(save).forEach(k => delete save[k]);
       Object.assign(save, blank(), { muted });
@@ -1117,9 +1130,9 @@
       const total = Object.values(save.stars).reduce((a, b) => a + b, 0), old = !rename && total > 0;
       if (old) { save.stars = {}; save.crowns = {}; save.collection = {}; save.open = {}; persist(); }
       $('#wel-title').textContent = rename ? 'Ton prénom ✏️' : 'Bienvenue ! 👋';
-      $('#wel-mascot').innerHTML = $('.mascot-svg').outerHTML.replace(/mascotG/g, 'mascotW');
+      $('#wel-mascot').innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true">${pepite('happy')}</svg>`;
       $('#wel-old').hidden = !old;
-      $('#wel-stars').textContent = `★ ${total}`;
+      $('#wel-stars').innerHTML = `<i class="piece"></i> ${total}`;
       let keep = null;
       const btns = $$('#wel-old [data-keep]'), go = $('#wel-go');
       btns.forEach(b => {
@@ -1129,12 +1142,12 @@
       $$('#wel-old .wel-choice').forEach(x => x.hidden = true);
       go.disabled = false;
       input.value = save.name || '';
-      // la 1re fois, Pearlie se présente avant de demander le prénom
+      // la 1re fois, Pépite se présente avant de demander le prénom
       const ask = [$('.wel-label', m), input, $('.modal-actions', m)], talk = $('#wel-talk');
       const LINES = [
-        'Coucou ! Moi, c\'est <b>Pearlie</b>, une perle un peu magique ✨',
-        'Tout ce qui t\'entoure (l\'eau, l\'air, et même toi !) est fait de minuscules perles : les <b>atomes</b>.',
-        'Ensemble, on va explorer l\'<b>archipel</b>, fabriquer des molécules et réussir des réactions de chimie 🧪'];
+        'Coucou ! Moi, c\'est <b>Pépite</b> ✨',
+        'On m\'a confié une vieille <b>carte au trésor</b>… mais elle est en morceaux !',
+        'Ensemble, on va explorer l\'<b>archipel</b> et résoudre ses énigmes pour retrouver les pierres précieuses 💎'];
       const showAsk = () => {
         talk.hidden = true; ask.forEach(e => e.hidden = false);
         $('#wel-title').textContent = rename ? 'Ton prénom ✏️' : 'Enchantée ! 💖';
@@ -1199,7 +1212,7 @@
     let calm = 0;
     const timer = setInterval(() => {
       calm = isCalm() ? calm + 1 : 0;
-      if (calm < 4) return;      // une petite pause peut précéder une animation (le saut de la perle)
+      if (calm < 4) return;      // une petite pause peut précéder une animation (le saut de Pépite)
       clearInterval(timer);
       persist();
       location.reload();

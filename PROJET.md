@@ -15,9 +15,11 @@ La clé de sauvegarde (`calculiles.v1`) et le nom du cache hors-ligne (`calculil
 - **Boss** de chaque île = un **coffre à cadenas à code** : la bonne réponse est la combinaison ; le coffre s'ouvre et libère des pierres précieuses.
 
 ### Mascotte
-**Pépite**, une petite pierre précieuse avec des yeux (dans l'esprit de Pearlie).
+**Pépite**, une petite pierre précieuse rose, à facettes, avec des yeux et des joues.
 
-Comme Pearlie : elle se présente en 3 bulles à la première visite, puis demande le prénom.
+Elle se présente en 3 bulles à la première visite, puis demande le prénom.
+
+Son dessin vit dans `pepite` (`game.js`). `VISAGES` contient ses quatre humeurs : `normal`, `happy`, `sad` et `oh`. En pion sur la carte et le chemin, elle porte un contour blanc.
 
 ### Récompenses
 | ArchiPerles | Calculîles |
@@ -101,7 +103,7 @@ Dans `game.js`, sauf mention :
 - **Sauvegarde** : identifiants de question permanents (ne jamais réutiliser un id publié), champ `v` de version, `open` pour ne jamais reverrouiller ce qui a été ouvert.
 - **Étoiles** : 3 − indice payant − (2 erreurs ou plus), minimum 1.
 - **Boss** : chrono, couronne, jamais de défaite (`startBoss`, `stopBoss`).
-- **Carte** (`renderMap`) : îles en taches, routes, brouillard + nuage endormi, déblocage par `after: '<id d'étape>'`, écran « ☀️ Nouvelle région découverte ! » (`regionReveal`), boussole, baleine, bateau. Deux mises en page : `wide` (ordinateur) et `tall` (téléphone).
+- **Carte** (`renderMap`) : îles en taches, routes, brouillard + nuage endormi, déblocage par `after: '<id d'étape>'`, écran « ☀️ Nouvelle île découverte ! » (`regionReveal`), boussole, baleine, bateau. Deux mises en page : `wide` (ordinateur) et `tall` (téléphone).
 - **Chemin d'une île** (`showIsland`) : pierres, panneaux d'étape, décor emoji par île (`PATH_DECO`), ⛵ Départ / 🏰 arrivée, pion qui saute (`hop`).
 - **Transitions** zoom (`vt`, View Transitions API), intro sous les nuages, remise à zéro du zoom à chaque écran.
 - **Mascotte** (`say` + humeurs), bulle qui se déplie.
