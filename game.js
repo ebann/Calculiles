@@ -474,17 +474,18 @@
     algo: ['🐚', '⚙️', '🦭', '🧩', '🔦', '🐦', '⚓', '⭐'],
   };
   let hopFrom = null;      // la question qu'on vient de réussir : Pépite sautera de là jusqu'à la suivante
+  const estBoss = (level, qi) => !!level.bossTime && qi === level.questions.length - 1;
   function stoneHTML(li, qi, k, nxt) {
     const level = LEVELS[li], q = level.questions[qi];
     const open = isUnlocked(li, qi), stars = save.stars[q.id] || 0;
-    const boss = !!level.bossTime && qi === level.questions.length - 1;
+    const boss = estBoss(level, qi);
     const isNext = nxt && nxt[1] === li && nxt[2] === qi;
     const ic = !open ? '🔒' : boss ? '👑' : types[q.type].icone;
     const deco = PATH_DECO[level.island.id], side = Math.sin(k * 1.05) > 0 ? 'l' : 'r';
     return `<button class="stone t-${q.type}${boss ? ' boss' : ''}${stars ? ' done' : ''}${isNext ? ' next' : ''}" data-li="${li}" data-qi="${qi}" data-id="${q.id}" style="--k:${k}" ${open ? '' : 'disabled'}>
       <span class="st-deco ${side}" aria-hidden="true">${deco[k % deco.length]}</span>
       <span class="st-disc">${ic}${isNext ? `<i class="st-pion">${PION}</i>` : ''}</span>
-      <span class="st-text"><b>${q.name}</b><small>${types[q.type].label(q)}</small>
+      <span class="st-text"><b>${q.name}</b><small>${boss ? '🔐 Ouvre le coffre' : types[q.type].label(q)}</small>
         <span class="st-stars">${[0, 1, 2].map(n => `<i class="piece${n < stars ? ' on' : ''}"></i>`).join('')}${save.crowns[q.id] ? ' 👑' : ''}</span></span>
     </button>`;
   }
@@ -601,7 +602,7 @@
   }
 
   /* =========================================================
-     BOSS : un chrono, une couronne à gagner, pas de défaite
+     BOSS : un coffre à cadenas, un chrono, un diadème à gagner, pas de défaite
      ========================================================= */
   let bossTimer = null;
   function stopBoss() { clearInterval(bossTimer); bossTimer = null; }
@@ -615,8 +616,8 @@
       const left = Math.max(0, seconds - (performance.now() - state.bossStart) / 1000);
       $('#boss-fill').style.width = (left / seconds * 100) + '%';
       $('#boss-text').textContent = left > 0
-        ? `👑 BOSS · gagne la couronne : ${Math.ceil(left)} s`
-        : '⏳ Temps écoulé… finis tranquillement, pas de défaite !';
+        ? `👑 Diadème à gagner : ${Math.ceil(left)} s`
+        : '⏳ Temps écoulé… finis tranquillement !';
       if (left <= 0) { bar.classList.add('late'); stopBoss(); }
     };
     tick();
@@ -636,8 +637,8 @@
   function startQuestion(li, qi) {
     stopBoss();
     const level = LEVELS[li], q = level.questions[qi], type = types[q.type];
-    state = { li, qi, level, q, wrong: 0, wrongSay: 0, hintStep: 0, hintUsed: false, busy: false };
-    const boss = !!level.bossTime && qi === level.questions.length - 1;
+    const boss = estBoss(level, qi);
+    state = { li, qi, level, q, boss, wrong: 0, wrongSay: 0, hintStep: 0, hintUsed: false, busy: false };
 
     $('#level-label').innerHTML = `<span class="lbl">${level.island.emoji} ${level.title} · </span>${qi + 1} / ${level.questions.length}`;
     $('#level-name').textContent = q.name;
@@ -649,7 +650,7 @@
     showScreen('game');
     type.build($('#exercice'), q);
     setHintLabel();
-    say(boss ? '👑 <b>Le boss de l\'île !</b> Réponds avant la fin du chrono pour gagner une couronne bonus.' : 'À toi de jouer ! Réponds, puis touche <b>✓</b>.', boss ? 'oh' : 'normal');
+    say(boss ? '<b>Le coffre de l\'île !</b> Trouve son code à temps pour gagner un diadème 👑' : 'À toi de jouer ! Réponds, puis touche <b>✓</b>.', boss ? 'oh' : 'normal');
     if (boss) startBoss(level.bossTime);
     fitScreen();
     $('#hint-btn').classList.remove('call');
@@ -854,7 +855,8 @@
     const mine = state, q = state.q, type = types[q.type];
     const titles = ['Bravo !', 'Super !', 'Génial !', 'Magnifique !', 'Bien joué !', 'Trop fort !'];
     if (save.name) titles.push(`Bravo ${save.name} !`, `Bien joué ${save.name} !`);
-    $('.win-title', modal).textContent = crown ? 'Boss vaincu ! 👑' : titles[(Math.random() * titles.length) | 0];
+    $('.win-title', modal).textContent = crown ? 'Diadème gagné !' : titles[(Math.random() * titles.length) | 0];
+    if (crown) $('.win-title', modal).insertAdjacentHTML('beforeend', ' <span class="diademe">👑</span>');
     $('#win-eq').innerHTML = type.winText(q);
     let note = notes.length ? `(${notes.join(', ')})` : state.wrong ? 'Bien rattrapé ! 💪' : 'Parfait, du premier coup ! 🌟';
     if (unlocks.stage) note += `<br><b>🔓 Étape suivante : ${LEVELS[unlocks.nx[0]].title} !</b>`;
@@ -1061,10 +1063,10 @@
       const db = $('#debug-btn');
       db.hidden = false;
       db.addEventListener('click', () => {
-        if (!confirm('🐞 Debug : tout marquer comme réalisé (3 pièces partout, couronnes) ?')) return;
+        if (!confirm('🐞 Debug : tout marquer comme réalisé (3 pièces partout, diadèmes) ?')) return;
         LEVELS.forEach(l => l.questions.forEach((q, qi) => {
           save.stars[q.id] = 3;
-          if (l.bossTime && qi === l.questions.length - 1) save.crowns[q.id] = 1;
+          if (estBoss(l, qi)) save.crowns[q.id] = 1;
         }));
         save.tuto = Object.fromEntries(['basics', ...Object.keys(types)].map(k => [k, 1]));
         save.v = 3;
@@ -1257,6 +1259,10 @@
       const erreur = types[q.type] ? types[q.type].verifie(q) : `type inconnu « ${q.type} »`;
       if (erreur) bad(erreur);
       if (!NOTIONS.some(n => n.id === q.notion)) bad(q.notion ? `notion inconnue « ${q.notion} »` : 'sans notion');
+    });
+    LEVELS.filter(l => l.bossTime && l.questions.length).forEach(l => {
+      const q = l.questions[l.questions.length - 1], erreur = q.type === 'nombre' ? types.nombre.verifieBoss(q) : `un boss est de type « nombre », pas « ${q.type} »`;
+      if (erreur) console.error(`Question ${q.id} : ${erreur}`);
     });
     NOTIONS.forEach(n => { if (!QUESTIONS.some(q => q.notion === n.id)) console.error(`Notion ${n.id} : sans question`); });
   }
