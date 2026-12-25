@@ -1,0 +1,112 @@
+# Calculîles · la chasse au trésor des maths
+
+Mini-jeu web pour apprendre les maths du collège (5e → 4e → 3e), construit sur le moteur d'**ArchiPerles** (dépôt `ebann/PearlChem`).
+Joueuse visée : une fille de 12 ans, qui pourra y jouer jusqu'en 3e.
+
+> État actuel : **copie brute de PearlChem** (encore la chimie). Seuls la clé de sauvegarde (`calculiles.v1`), le cache hors-ligne (`calculiles-*`), le titre et le manifeste ont changé.
+> Ces deux premiers points sont **obligatoires** : les deux jeux sont publiés sur la même origine `ebann.github.io` et partagent donc le même stockage local et les mêmes caches.
+
+---
+
+## 1. Thème et ton
+
+- **Chasse au trésor**, exploration d'un archipel. Pas de forbans ni de sabres.
+- Style **kawaii** : or, bijoux, pierres précieuses, couleurs douces, animations rebondies.
+- La joueuse est une petite exploratrice. Chaque île cache un trésor ; chaque exercice réussi révèle un **morceau de la carte au trésor**.
+- **Boss** de chaque île = un **coffre à cadenas à code** : la bonne réponse est la combinaison ; le coffre s'ouvre et libère des pierres précieuses.
+
+### Mascotte (à choisir)
+- **Plume**, une petite perroquette exploratrice ronde et rose, avec un sac et une loupe ;
+- ou **Pépite**, une petite pierre précieuse avec des yeux (dans l'esprit de Pearlie).
+
+Comme Pearlie : elle se présente en 3 bulles à la première visite, puis demande le prénom.
+
+### Récompenses
+| ArchiPerles | Calculîles |
+|---|---|
+| ★ étoiles | 🪙 pièces d'or (toujours 3 par exercice) |
+| 👑 couronne du boss | 👑 diadème |
+| 💎 coffret (atomes, molécules, réactions) | 💍 **écrin à bijoux** : une pierre précieuse par notion maîtrisée, avec sa fiche |
+
+---
+
+## 2. Les îles
+
+Une île par grand domaine du programme. Dans chaque île, les **étapes montent de la 5e à la 3e**, et l'aide diminue d'étape en étape. Le boss de chaque île est un défi de niveau 3e, avec chrono.
+
+| Île | Domaine | Étape 5e | Étape 4e | Étape 3e | Trésor |
+|---|---|---|---|---|---|
+| 💎 La Crique des Nombres | nombres | relatifs (+/−), fractions simples | puissances, fractions (× et ÷) | racines carrées, nombres premiers, PGCD | rubis |
+| 🌴 La Jungle des Lettres | calcul littéral | expressions, substitution | développer, réduire, équations simples | factoriser, identités remarquables, inéquations | émeraudes |
+| 🌊 La Baie des Proportions | proportions, fonctions | proportionnalité, pourcentages | vitesses, échelles, graphiques | fonctions linéaires et affines | saphirs |
+| 🏛️ Le Temple des Formes | géométrie | angles, triangles, symétries | Pythagore, cosinus, translations | Thalès, trigonométrie, homothéties | diamants |
+| 🍀 La Grotte du Hasard | données, hasard | moyenne, diagrammes | médiane, étendue | probabilités | améthystes |
+| 🗼 Le Phare des Algorithmes (bonus) | algorithmique | blocs façon Scratch à remettre dans l'ordre | boucles | conditions | le collier final |
+
+Idée : à l'accueil, à côté du prénom, demander la **classe**. Une élève de 3e verrait les étapes de 5e déjà ouvertes, pour réviser sans devoir tout refaire.
+
+### Types d'exercices pensés pour le thème
+- **Équations** : une balance de bijoux (le moteur sait déjà faire une balance).
+- **Relatifs** : un sentier gradué qui monte et descend dans la grotte.
+- **Fractions** : partager les pièces d'or entre amis.
+- **Coordonnées** : placer le « X » du trésor sur la carte.
+- **Calcul mental** : le chrono du boss.
+- **Premières fractions** : guidage pas à pas (comme la 1re fabrication d'atome d'ArchiPerles).
+- **Boss** : entrer la combinaison du cadenas avant la fin du chrono.
+
+---
+
+## 3. Ce qu'on garde du moteur ArchiPerles
+
+Réutilisable tel quel, en changeant textes et couleurs (`game.js` sauf mention) :
+
+- **Sauvegarde** : identifiants de question permanents (ne jamais réutiliser un id publié), champ `v` de version, `open` pour ne jamais reverrouiller ce qui a été ouvert.
+- **Étoiles** : 3 − indice payant − (2 erreurs ou plus), minimum 1.
+- **Boss** : chrono, couronne, jamais de défaite (`startBoss`, `stopBoss`).
+- **Carte** (`renderMap`) : îles en taches, routes, brouillard + nuage endormi, déblocage par `after: '<id d'étape>'`, écran « ☀️ Nouvelle région découverte ! » (`regionReveal`), boussole, baleine, bateau. Deux mises en page : `wide` (ordinateur) et `tall` (téléphone).
+- **Chemin d'une île** (`showIsland`) : pierres, panneaux d'étape, décor emoji par île (`PATH_DECO`), ⛵ Départ / 🏰 arrivée, pion qui saute (`hop`).
+- **Transitions** zoom (`vt`, View Transitions API), intro sous les nuages, remise à zéro du zoom à chaque écran.
+- **Mascotte** (`say` + humeurs), bulle qui se déplie.
+- **Tutos** (`TUTOS`, `tutorial`) : 1 ou 2 bulles max à la 1re rencontre d'un type d'exercice, bulle fixe en bas/haut, « 💡 + ✓ » présentés une seule fois ; mode **coach** pas à pas (`ask` = question à choix, `wait` = attend un geste).
+- **Aide** : gros bouton 💡 à côté de ✓, qui pulse après 2 erreurs ou 60 s ; rappel contextuel (`showRappel`), puis indices payants (−1 ★).
+- **Victoire** : confettis (`FX`), étoiles une par une, « Le savais-tu ? », découverte qui s'envole dans le coffret (`discover`).
+- **Sons** synthétisés (`Sound`) + vibrations Android (coupées avec le son).
+- **Accueil** : présentation de la mascotte, prénom, « tout effacer » (oublie aussi le prénom).
+- **Debug** 🐞 visible seulement en localhost : tout marquer comme réalisé. `?all` dans l'URL ouvre tout.
+- **Hors-ligne** : `sw.js` (réseau d'abord, copie en cache sinon). **Changer `CACHE` à chaque publication.**
+- **Auto-vérification** des questions dans la console (`selfTest`).
+- `fitScreen` : la zone de jeu rétrécit sur téléphone pour tenir sans défiler.
+
+## 4. Ce qu'on jette (propre à la chimie)
+
+- `game.js` : `ELEMENTS`, formules (`parseFormula`, `parseSpecies`…), bijoux SVG (`jewelGeometry`), écran équation, atelier des molécules, atelier des atomes, tableau périodique, compteur de perles, rappels et indices chimiques, `transformAnimation`, `glowMolecule`, `glowAtom`.
+- `compounds.js`, `scenes.js` entiers.
+- `levels.js` : toutes les questions (on garde la **structure** : `Q`, `ISLANDS` avec `stages`, `STAGES`, construction de `LEVELS`, boss = dernière question de l'île).
+- `DECOR` des îles, `PATH_DECO`, textes de Pearlie, couleurs de `style.css`.
+
+## 5. Plan de travail conseillé
+
+1. **Découper `game.js`** en un moteur qui ne sait rien de la matière, et des types d'exercices qui se branchent tous de la même façon :
+   ```js
+   TYPES.monType = {
+     label(q),          // texte de la pierre sur le chemin
+     build(zone, q),    // dessine l'exercice dans la zone de jeu
+     check(),           // → { ok, msg }  (msg = ce que dit la mascotte)
+     hint(step),        // aide graduée ; renvoie si elle coûte une étoile
+     rappel(),          // → { t, x, h } pour la fenêtre 💡
+     winScene(q),       // dessin de la fenêtre de victoire
+     tuto,              // 1 ou 2 bulles
+   };
+   ```
+2. **Une seule question bidon**, et vérifier toute la boucle : carte → île → exercice → victoire → pièces → boss → région suivante.
+3. **Habiller** : mascotte, couleurs, décors des îles (`DECOR`), logo, icônes, textes d'accueil.
+4. Écrire les **types d'exercices de maths** un par un, puis les questions île par île.
+5. Tester sur téléphone (360 × 640) à chaque étape.
+
+## 6. Règles reprises d'ArchiPerles
+
+- Bulles d'aide : **1 ou 2 d'affilée, idéalement**, 4-5 grand maximum ; elles restent en place ; on ne répète pas les « ok t'as compris ».
+- Le tout premier exercice doit être très simple, puis on retire les indices petit à petit.
+- Ne jamais réinitialiser la progression des joueuses lors d'une mise à jour (ids permanents, version de sauvegarde).
+- Publication : dépôt `ebann/Calculiles`, GitHub Pages depuis `main`, adresse https://ebann.github.io/Calculiles/.
+- Lancer en local : `python -m http.server 8643` (configuration `calculiles` dans `.claude/launch.json`).
