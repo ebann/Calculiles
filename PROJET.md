@@ -15,9 +15,11 @@ La clé de sauvegarde (`calculiles.v1`) et le nom du cache hors-ligne (`calculil
 - **Boss** de chaque île = un **coffre à cadenas à code** : la bonne réponse est la combinaison ; le coffre s'ouvre et libère des pierres précieuses.
 
 ### Mascotte
-**Pépite**, une petite pierre précieuse avec des yeux (dans l'esprit de Pearlie).
+**Pépite**, une petite pierre précieuse rose, à facettes, avec des yeux et des joues.
 
-Comme Pearlie : elle se présente en 3 bulles à la première visite, puis demande le prénom.
+Elle se présente en 3 bulles à la première visite, puis demande le prénom.
+
+Son dessin vit dans `pepite` (`game.js`). `VISAGES` contient ses quatre humeurs : `normal`, `happy`, `sad` et `oh`. En pion sur la carte et le chemin, elle porte un contour blanc.
 
 ### Récompenses
 | ArchiPerles | Calculîles |
@@ -101,7 +103,7 @@ Dans `game.js`, sauf mention :
 - **Sauvegarde** : identifiants de question permanents (ne jamais réutiliser un id publié), champ `v` de version, `open` pour ne jamais reverrouiller ce qui a été ouvert.
 - **Étoiles** : 3 − indice payant − (2 erreurs ou plus), minimum 1.
 - **Boss** : chrono, couronne, jamais de défaite (`startBoss`, `stopBoss`).
-- **Carte** (`renderMap`) : îles en taches, routes, brouillard + nuage endormi, déblocage par `after: '<id d'étape>'`, écran « ☀️ Nouvelle région découverte ! » (`regionReveal`), boussole, baleine, bateau. Deux mises en page : `wide` (ordinateur) et `tall` (téléphone).
+- **Carte** (`renderMap`) : îles en taches, routes, brouillard + nuage endormi, déblocage par `after: '<id d'étape>'`, écran « ☀️ Nouvelle île découverte ! » (`regionReveal`), boussole, baleine, bateau. Deux mises en page : `wide` (ordinateur) et `tall` (téléphone).
 - **Chemin d'une île** (`showIsland`) : pierres, panneaux d'étape, décor emoji par île (`PATH_DECO`), ⛵ Départ / 🏰 arrivée, pion qui saute (`hop`).
 - **Transitions** zoom (`vt`, View Transitions API), intro sous les nuages, remise à zéro du zoom à chaque écran.
 - **Mascotte** (`say` + humeurs), bulle qui se déplie.
@@ -162,6 +164,8 @@ Dans `game.js`, sauf mention :
    - `types/partage.js` : `{ id, type: 'partage', mode: 'montrer' | 'egale' | 'collection', name, texte, cible: '3/4', parts, indices, rappel, fact }`. `parts` est le nombre de parts à obtenir (`egale`) ou de pièces (`collection`). Pour un coach : `.pt-moins`, `.pt-nombre`, `.pt-plus`, et `.pt-part`, qui a `aria-pressed="true"` quand elle est prise.
 2. **Une seule question bidon**, et vérifier toute la boucle : carte → île → exercice → victoire → pièces → boss → région suivante.
 3. **Habiller** : mascotte, couleurs, décors des îles (`DECOR`), logo, icônes, textes d'accueil.
+   - Les couleurs vivent dans les variables de `style.css`. Un texte prend `--ink`, `--ink2`, `--lagon`, `--rose` ou `--or` : ils se lisent sur le blanc et sur le sable. `--pink` et `--gold` servent aux décors, pas aux textes.
+   - Les icônes se dessinent dans `icons/icon.svg` et `icons/icon-maskable.svg`. Après une retouche, on en exporte les PNG aux mêmes noms et aux mêmes tailles.
 4. Écrire les **types d'exercices de maths** un par un, puis les questions île par île.
 5. Tester sur téléphone (360 × 640) à chaque étape.
 
