@@ -252,8 +252,10 @@
     } catch (e) { delete d.dataset.vt; fn(); }
   }
   const centerXY = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
-  function goHome() { const from = currentIsland; stopBoss(); closeWin(); showScreen('home'); showMap(from); }
-  function goIsland(ii) { stopBoss(); closeWin(); showScreen('home'); showIsland(ii); }
+  // sans question en cours, tout ce qui attendait encore (victoire, tuto) s'arrête
+  function leaveGame() { stopBoss(); closeWin(); state = null; $('#exercice').innerHTML = ''; $('#discover').hidden = true; showScreen('home'); }
+  function goHome() { const from = currentIsland; leaveGame(); showMap(from); }
+  function goIsland(ii) { leaveGame(); showIsland(ii); }
 
   function updateTotals() {
     // seules les questions du jeu comptent : une vieille sauvegarde peut contenir d'autres étoiles
@@ -774,6 +776,7 @@
     $('#rappel-extra').innerHTML = r.x || '';
     $('#rappel-list').innerHTML = r.h.map((x, i) => `<li style="--k:${i}">${x}</li>`).join('');
     $('#rappel-modal').hidden = false;
+    $('#rappel-modal .primary').focus({ preventScroll: true });
     Sound.pop(2);
     say('📖 Un petit rappel, puis à toi ! Si tu bloques encore, rappuie sur 💡 pour un indice.', 'oh');
   }
@@ -808,18 +811,7 @@
     const crown = !!bossTimer;      // chrono encore en cours
     stopBoss();
 
-    say(msg, 'happy');
-    await sleep(700);
-    if (state !== mine) return;     // le joueur est parti entre-temps
-
-    Sound.win();
-    const cols = ['#ff6fb5', '#ffd23f', state.level.color];
-    const [cx, cy] = centerOf($('#exercice'));
-    FX.burst(cx, cy, { n: 60, speed: 12, size: [4, 9], colors: cols });
-    FX.burst(innerWidth * .2, innerHeight * .6, { n: 30, speed: 13, size: [4, 8], colors: cols, spread: 1, angle: -Math.PI / 2.6 });
-    FX.burst(innerWidth * .8, innerHeight * .6, { n: 30, speed: 13, size: [4, 8], colors: cols, spread: 1, angle: -Math.PI / 1.6 });
-    setTimeout(() => FX.rain(cols, crown ? 200 : 110), 300);
-
+    // tout est enregistré avant l'animation : on peut la quitter sans rien perdre
     let stars = 3;
     const notes = [];
     if (state.hintUsed) { stars--; notes.push('indice utilisé'); }
@@ -834,8 +826,21 @@
     if (crown) save.crowns[id] = 1;
     const pierres = gagnePierres();
     rememberOpen();
-    updateTotals();
     const unlocks = { nx, stage: !!nx && nx[0] !== state.li && !nxBefore && isUnlocked(...nx), islands: ISLANDS.filter((_, i) => !openBefore[i] && islandOpen(i)) };
+    revealIslands = unlocks.islands.map(i => i.id);
+
+    say(msg, 'happy');
+    await sleep(700);
+    if (state !== mine) return;     // le joueur est parti entre-temps
+
+    Sound.win();
+    const cols = ['#ff6fb5', '#ffd23f', state.level.color];
+    const [cx, cy] = centerOf($('#exercice'));
+    FX.burst(cx, cy, { n: 60, speed: 12, size: [4, 9], colors: cols });
+    FX.burst(innerWidth * .2, innerHeight * .6, { n: 30, speed: 13, size: [4, 8], colors: cols, spread: 1, angle: -Math.PI / 2.6 });
+    FX.burst(innerWidth * .8, innerHeight * .6, { n: 30, speed: 13, size: [4, 8], colors: cols, spread: 1, angle: -Math.PI / 1.6 });
+    setTimeout(() => { if (state === mine) FX.rain(cols, crown ? 200 : 110); }, 300);
+    updateTotals();
 
     await sleep(1300);
     if (state !== mine) return;
@@ -846,12 +851,12 @@
 
   function showWin(stars, notes, crown, unlocks) {
     const modal = $('#win-modal');
-    const q = state.q, type = types[q.type];
+    const mine = state, q = state.q, type = types[q.type];
     const titles = ['Bravo !', 'Super !', 'Génial !', 'Magnifique !', 'Bien joué !', 'Trop fort !'];
     if (save.name) titles.push(`Bravo ${save.name} !`, `Bien joué ${save.name} !`);
     $('.win-title', modal).textContent = crown ? 'Boss vaincu ! 👑' : titles[(Math.random() * titles.length) | 0];
     $('#win-eq').innerHTML = type.winText(q);
-    let note = notes.length ? `(${notes.join(', ')})` : 'Parfait, du premier coup ! 🌟';
+    let note = notes.length ? `(${notes.join(', ')})` : state.wrong ? 'Bien rattrapé ! 💪' : 'Parfait, du premier coup ! 🌟';
     if (unlocks.stage) note += `<br><b>🔓 Étape suivante : ${LEVELS[unlocks.nx[0]].title} !</b>`;
     if (unlocks.islands.length) note += `<br><b>☀️ Les nuages s'en vont : ${unlocks.islands.map(i => i.emoji + ' ' + i.short).join(', ')} !</b>`;
     $('#win-note').innerHTML = note;
@@ -870,9 +875,9 @@
     const starEls = $$('.star', modal);
     starEls.forEach(s => s.classList.remove('on'));
     modal.hidden = false;
-    state.winShown = true;
     starEls.forEach((s, i) => {
       if (i < stars) setTimeout(() => {
+        if (state !== mine) return;
         s.classList.add('on');
         Sound.star(i);
         const [x, y] = centerOf(s);
@@ -960,7 +965,7 @@
   // une nouvelle île : les nuages s'écartent, en grand
   let revealIslands = [];
   async function regionReveal(isls) {
-    const ov = $('#discover');
+    const ov = $('#discover'), mine = state;
     ov.innerHTML = `<div class="dc-title">☀️ Nouvelle île découverte !</div>
       <div class="rg-items">${isls.map((i, k) => `<div class="rg-card" style="--ic:${i.color};--land:${i.land};--k:${k}">
         <div class="rg-emoji">${i.emoji}</div><b>${i.name}</b><p>${i.about}</p>
@@ -971,10 +976,9 @@
     let skip = false;
     ov.onclick = () => { skip = true; };
     Sound.whoosh();
-    setTimeout(() => { Sound.win(); FX.rain(isls.map(i => i.color).concat(['#ffd23f', '#fff', '#ff6fb5']), 120); }, 700);
+    setTimeout(() => { if (state !== mine) return; Sound.win(); FX.rain(isls.map(i => i.color).concat(['#ffd23f', '#fff', '#ff6fb5']), 120); }, 700);
     const t0 = performance.now();
-    while (!skip && performance.now() - t0 < 4200) await sleep(40);
-    revealIslands = isls.map(i => i.id);
+    while (!skip && state === mine && performance.now() - t0 < 4200) await sleep(40);
     ov.classList.add('bye');
     await sleep(320);
     ov.hidden = true; ov.innerHTML = ''; ov.onclick = null;
@@ -1041,10 +1045,11 @@
     $('#check-btn').addEventListener('click', check);
     $('#hint-btn').addEventListener('click', () => { $('#hint-btn').classList.remove('call'); hint(); });
     $('#reset-btn').addEventListener('click', () => { if (!state.busy) { Sound.init(); Sound.unpop(); startQuestion(state.li, state.qi); } });
-    $('#back-btn').addEventListener('click', () => { Sound.init(); Sound.click(); vt('out', () => goIsland(islandOf(state.li))); });
+    const backToIsland = () => { const ii = islandOf(state.li); vt('out', () => goIsland(ii)); };
+    $('#back-btn').addEventListener('click', () => { Sound.init(); Sound.click(); backToIsland(); });
     $('#logo-btn').addEventListener('click', () => vt('out', goHome));
     $('#replay-btn').addEventListener('click', () => { closeWin(); startQuestion(state.li, state.qi); });
-    $('#levels-btn').addEventListener('click', () => vt('out', () => goIsland(islandOf(state.li))));
+    $('#levels-btn').addEventListener('click', backToIsland);
     $('#next-btn').addEventListener('click', () => {
       if (!state.next) return;
       const nx = state.next;
@@ -1068,7 +1073,8 @@
       });
     }
     const rappel = $('#rappel-modal');
-    rappel.addEventListener('click', () => { Sound.click(); rappel.hidden = true; });
+    const closeRappel = () => { Sound.click(); rappel.hidden = true; $('#hint-btn').focus(); };
+    rappel.addEventListener('click', closeRappel);
     $('#tuto-again').addEventListener('click', e => { e.stopPropagation(); Sound.click(); rappel.hidden = true; if (state) tutorial(state.q.type); });
     $('#player-btn').addEventListener('click', () => { Sound.init(); Sound.click(); welcome({ rename: true }).then(syncName); });
     const sb = $('#sound-btn');
@@ -1109,9 +1115,15 @@
     if (document.fonts) document.fonts.ready.then(fitScreen);
 
     document.addEventListener('keydown', e => {
+      // Entrée maintenue ouvrirait le rappel, le fermerait, puis prendrait un indice payant
+      if (e.repeat && e.key === 'Enter') e.preventDefault();
+      if (!rappel.hidden) {
+        const ok = e.key === 'Enter' || e.key === ' ';      // dans la fenêtre, le bouton qui a le focus répond déjà
+        if (e.key === 'Escape' || (ok && !rappel.contains(document.activeElement))) { e.preventDefault(); closeRappel(); }
+        return;
+      }
       if (e.key !== 'Escape') return;
-      if (!rappel.hidden) rappel.hidden = true;
-      else if (!resetModal.hidden) resetModal.hidden = true;
+      if (!resetModal.hidden) resetModal.hidden = true;
       else if (!coffret.hidden) coffret.hidden = true;
       else if (!$('#win-modal').hidden) goIsland(islandOf(state.li));
     });
@@ -1203,9 +1215,8 @@
   /* =========================================================
      MISE À JOUR : le jeu ouvert se recharge seul, au calme
      ========================================================= */
-  // sur la carte ou une île, sans fenêtre, animation ni victoire en cours
-  // (quitter une victoire en cours ne l'arrête pas : ses étoiles arrivent un peu après)
-  const isCalm = () => !$('#screen-home').hidden && !(state && state.busy && !state.winShown) && !FX.running
+  // sur la carte ou une île, sans fenêtre ni animation en cours
+  const isCalm = () => !$('#screen-home').hidden && !FX.running
     && !$('.modal:not([hidden]), #discover:not([hidden]), #tuto:not([hidden]), #clouds')
     && !document.getAnimations().some(a => a.playState === 'running' && a.effect.getComputedTiming().endTime !== Infinity);
   function reloadWhenCalm() {
