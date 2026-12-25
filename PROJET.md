@@ -15,9 +15,8 @@ Joueuse visée : une fille de 12 ans, qui pourra y jouer jusqu'en 3e.
 - La joueuse est une petite exploratrice. Chaque île cache un trésor ; chaque exercice réussi révèle un **morceau de la carte au trésor**.
 - **Boss** de chaque île = un **coffre à cadenas à code** : la bonne réponse est la combinaison ; le coffre s'ouvre et libère des pierres précieuses.
 
-### Mascotte (à choisir)
-- **Plume**, une petite perroquette exploratrice ronde et rose, avec un sac et une loupe ;
-- ou **Pépite**, une petite pierre précieuse avec des yeux (dans l'esprit de Pearlie).
+### Mascotte
+**Pépite**, une petite pierre précieuse avec des yeux (dans l'esprit de Pearlie).
 
 Comme Pearlie : elle se présente en 3 bulles à la première visite, puis demande le prénom.
 
