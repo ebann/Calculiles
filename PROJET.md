@@ -107,7 +107,7 @@ Dans `game.js`, sauf mention :
 - **Mascotte** (`say` + humeurs), bulle qui se déplie.
 - **Tutos** (`TUTOS`, `tutorial`) : 1 ou 2 bulles max à la 1re rencontre d'un type d'exercice, bulle fixe en bas/haut, « 💡 + ✓ » présentés une seule fois ; mode **coach** pas à pas (`ask` = question à choix, `wait` = attend un geste).
 - **Aide** : gros bouton 💡 à côté de ✓, qui pulse après 2 erreurs ou 60 s ; rappel contextuel (`showRappel`), puis indices payants (−1 ★).
-- **Victoire** : confettis (`FX`), étoiles une par une, « Le savais-tu ? », découverte qui s'envole dans le futur écrin (`discover`).
+- **Victoire** : confettis (`FX`), étoiles une par une, « Le savais-tu ? », pierre qui s'envole dans l'écrin (`discover`).
 - **Sons** synthétisés (`Sound`) + vibrations Android (coupées avec le son).
 - **Accueil** : présentation de la mascotte, prénom, « tout effacer » (oublie aussi le prénom).
 - **Debug** 🐞 visible seulement en localhost : tout marquer comme réalisé. `?all` dans l'URL ouvre tout.
@@ -120,12 +120,15 @@ Dans `game.js`, sauf mention :
 
 ## 4. Les îles et les questions dans le code
 
-- `levels.js` contient les questions (`QUESTIONS`), les îles (`ISLANDS`) et les étapes (`STAGES` : `5e`, `4e`, `3e`).
+- `levels.js` contient les notions (`NOTIONS`), les questions (`QUESTIONS`), les îles (`ISLANDS`) et les étapes (`STAGES` : `5e`, `4e`, `3e`).
 - L'id d'une étape est `<île>-<classe>` (`nombres-5e`), celui d'une question `<île>-<classe>-<numéro>` (`nombres-5e-01`).
 - Une île s'ouvre quand l'étape `after` est finie. Une île sans question reste sous les nuages, même avec `?all`.
 - Le boss est la dernière question de l'étape 3e. Une île sans étape 3e n'a pas de boss.
 - Le total affiché ne compte que les questions qui existent.
-- `selfTest` signale une question mal écrite, rangée dans aucune île ou dans deux.
+- Une notion : `{ id, ile, nom, fiche, exemple }`. Son id est permanent. La fiche tient en deux ou trois phrases, avec un exemple résolu. Chaque question porte `notion: '<id>'`.
+- Quand toutes les questions d'une notion sont réussies, sa pierre est notée dans `save.collection`. Elle ne se perd jamais, même si la notion reçoit d'autres questions.
+- `PIERRES`, dans `game.js`, dessine la pierre de chaque île.
+- `selfTest` signale une question mal écrite, rangée dans aucune île ou dans deux, sans notion ou de notion inconnue, et une notion sans question.
 - Dans `game.js` : `MAP` et `LINKS` placent les îles, `DECOR` dessine leur décor sur la carte, `PATH_DECO` celui de leur chemin.
 
 ## 5. Plan de travail conseillé
