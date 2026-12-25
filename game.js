@@ -14,13 +14,20 @@
      SAUVEGARDE
      ========================================================= */
   const { LEVELS, ISLANDS, QUESTIONS } = window;
-  const SAVE_KEY = 'calculiles.v1';
+  const SAVE_KEY = 'calculiles.v1', BACKUP_KEY = SAVE_KEY + '.secours';
   const blank = () => ({ stars: {}, crowns: {}, collection: {}, open: {}, muted: false, name: '', v: 0, tuto: {} });
   const save = (() => {
-    try { return Object.assign(blank(), JSON.parse(localStorage.getItem(SAVE_KEY))); }
-    catch (e) { return blank(); }
+    let text = null;
+    try { text = localStorage.getItem(SAVE_KEY); return Object.assign(blank(), JSON.parse(text)); }
+    catch (e) {
+      // le premier enregistrement va écraser ce texte illisible : on en garde une copie
+      try { if (text) localStorage.setItem(BACKUP_KEY, text); } catch (e2) { /* ignore */ }
+      return blank();
+    }
   })();
   const persist = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) { /* ignore */ } };
+  // le jeu ouvert dans deux onglets : sans ça, le plus ancien écraserait la progression de l'autre
+  addEventListener('storage', e => { if (e.key === SAVE_KEY && e.newValue) Object.assign(save, JSON.parse(e.newValue)); });
   const UNLOCK_ALL = /[?&]all\b/.test(location.search);
 
   const qid = (li, qi) => LEVELS[li].questions[qi].id;
@@ -848,6 +855,7 @@
     const starEls = $$('.star', modal);
     starEls.forEach(s => s.classList.remove('on'));
     modal.hidden = false;
+    state.winShown = true;
     starEls.forEach((s, i) => {
       if (i < stars) setTimeout(() => {
         s.classList.add('on');
@@ -1036,6 +1044,7 @@
       Object.keys(save).forEach(k => delete save[k]);
       Object.assign(save, blank(), { muted });
       persist();
+      localStorage.removeItem(BACKUP_KEY);
       resetModal.hidden = true;
       Sound.unpop();
       FX.burst(innerWidth / 2, innerHeight / 3, { n: 40, speed: 9, colors: DECO_COLORS, shapes: ['bead'] });
@@ -1143,6 +1152,41 @@
     setTimeout(() => c.remove(), 2000);
   }
 
+  /* =========================================================
+     MISE À JOUR : le jeu ouvert se recharge seul, au calme
+     ========================================================= */
+  // sur la carte ou une île, sans fenêtre, animation ni victoire en cours
+  // (quitter une victoire en cours ne l'arrête pas : ses étoiles arrivent un peu après)
+  const isCalm = () => !$('#screen-home').hidden && !(state && state.busy && !state.winShown) && !FX.running
+    && !$('.modal:not([hidden]), #discover:not([hidden]), #tuto:not([hidden]), #clouds')
+    && !document.getAnimations().some(a => a.playState === 'running' && a.effect.getComputedTiming().endTime !== Infinity);
+  function reloadWhenCalm() {
+    let calm = 0;
+    const timer = setInterval(() => {
+      calm = isCalm() ? calm + 1 : 0;
+      if (calm < 4) return;      // une petite pause peut précéder une animation (le saut de la perle)
+      clearInterval(timer);
+      persist();
+      location.reload();
+    }, 250);
+  }
+  function autoUpdate() {
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+    if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;
+    const sw = navigator.serviceWorker;
+    let installed = !!sw.controller, waiting = false;
+    sw.addEventListener('controllerchange', () => {
+      if (!installed) { installed = true; return; }      // première installation : la page est déjà à jour
+      if (!waiting) { waiting = true; reloadWhenCalm(); }
+    });
+    sw.register('sw.js', { updateViaCache: 'none' }).then(reg => {
+      const look = () => reg.update().catch(() => {});
+      look();
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) look(); });
+      setInterval(look, 30 * 60 * 1000);
+    }).catch(() => {});
+  }
+
   // auto-vérification des questions (console)
   function selfTest() {
     const placees = LEVELS.flatMap(l => l.questions);
@@ -1164,4 +1208,5 @@
   showMap();
   syncName();
   intro();
+  autoUpdate();
 })();
