@@ -24,7 +24,7 @@
     <div class="topbar-right">
       <button class="btn player-btn" id="player-btn" title="Mon prénom" aria-label="Mon prénom">🙂 <span id="player-name"></span></button>
       <span class="total-stars" id="total-stars">★ 0</span>
-      <button class="btn coffret-btn" id="coffret-btn" title="Mon coffret" aria-label="Mon coffret" hidden>💎</button>
+      <button class="btn coffret-btn" id="coffret-btn" title="Mon écrin" aria-label="Mon écrin">💍 <small>0</small></button>
       <button class="icon-btn debug-btn" id="debug-btn" title="Debug : tout débloquer" aria-label="Debug : tout débloquer" hidden>🐞</button>
       <button class="icon-btn" id="sound-btn" title="Son" aria-label="Son">🔊</button>
     </div>
@@ -125,11 +125,11 @@
     </div>
   </div>
 
-  <!-- ====== COFFRET ====== -->
+  <!-- ====== ÉCRIN ====== -->
   <div class="modal" id="coffret-modal" hidden>
     <div class="modal-card wide">
-      <h2 class="reset-title" id="coffret-title">💎 Mon coffret</h2>
-      <p class="reset-text">Touche une découverte pour voir sa fiche.</p>
+      <h2 class="reset-title" id="coffret-title">💍 Mon écrin</h2>
+      <p class="reset-text">Touche une pierre pour revoir sa fiche.</p>
       <div class="fiche" id="fiche" hidden></div>
       <div id="coffret-grid"></div>
       <div class="modal-actions"><button class="btn primary round" id="coffret-close" title="Fermer" aria-label="Fermer">✖</button></div>
@@ -173,7 +173,7 @@
     <div class="modal-card">
       <div class="reset-icon">😮</div>
       <h2 class="reset-title">Tout recommencer ?</h2>
-      <p class="reset-text">Tes étoiles, les régions débloquées, ton coffret et ton prénom seront effacés. On ne pourra pas revenir en arrière !</p>
+      <p class="reset-text">Tes étoiles, les régions débloquées, ton écrin et ton prénom seront effacés. On ne pourra pas revenir en arrière !</p>
       <div class="modal-actions">
         <button class="btn primary" id="reset-cancel-btn">Non, je garde tout</button>
         <button class="btn danger" id="reset-confirm-btn">Oui, tout effacer</button>
