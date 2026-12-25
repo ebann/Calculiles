@@ -156,6 +156,7 @@ Dans `game.js`, sauf mention :
      - `touches: ',-/'` ajoute au pavé la virgule, le moins ou la barre de fraction. Chiffres seuls par défaut.
      - `pieges: { '<réponse fausse>': '<message>' }` : le message de la mascotte pour une erreur classique.
    - `types/sentier.js` : `{ id, type: 'sentier', mode: 'placer' | 'calcul', name, texte, min, max, depart, pas, rep, indices, rappel, fact }`. Nombres entiers. `pas` est le déplacement signé : −2 − (−6) s'écrit `depart: -2, pas: 6`. Sans précision, le sentier va de −10 à 10 et le départ est 0.
+   - `types/partage.js` : `{ id, type: 'partage', mode: 'montrer' | 'egale' | 'collection', name, texte, cible: '3/4', parts, indices, rappel, fact }`. `parts` est le nombre de parts à obtenir (`egale`) ou de pièces (`collection`). Pour un coach : `.pt-moins`, `.pt-nombre`, `.pt-plus`, et `.pt-part`, qui a `aria-pressed="true"` quand elle est prise.
 2. **Une seule question bidon**, et vérifier toute la boucle : carte → île → exercice → victoire → pièces → boss → région suivante.
 3. **Habiller** : mascotte, couleurs, décors des îles (`DECOR`), logo, icônes, textes d'accueil.
 4. Écrire les **types d'exercices de maths** un par un, puis les questions île par île.

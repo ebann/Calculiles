@@ -1,5 +1,5 @@
 /* Calculîles — hors ligne. En ligne : toujours la dernière version ; sinon : la copie gardée. */
-const CACHE = 'calculiles-v6';
+const CACHE = 'calculiles-v7';
 const FILES = [
   "./",
   "index.html",
@@ -8,6 +8,7 @@ const FILES = [
   "types/choix.js",
   "types/nombre.js",
   "types/sentier.js",
+  "types/partage.js",
   "game.js",
   "manifest.webmanifest",
   "icons/icon-192.png",
