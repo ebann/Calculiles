@@ -1618,3 +1618,34 @@ html[data-vt="next"]::view-transition-new(root) { animation-name: vtNextNew; ani
   .nombre-chiffres { grid-template-columns: repeat(3, 68px); grid-auto-rows: 48px; }
   .nombre-signes { width: 68px; }
 }
+
+/* sentier */
+.sentier { --autour: 390px; display: block; width: clamp(205px, (100dvh - var(--autour)) * 8 / 9, min(100%, 430px)); aspect-ratio: 8 / 9; margin: 0 auto; border-radius: 22px; box-shadow: var(--shadow); touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.sentier:active { cursor: grabbing; }
+.sentier-texte { margin-bottom: 14px; padding: 12px 20px; }
+.st-ciel { fill: #d9f1ff; }
+.st-grotte { fill: #6b5a94; }
+.st-herbe { stroke: #63c78a; stroke-width: 5; }
+.st-chemin { stroke: #f3d9a4; stroke-width: 14; stroke-linecap: round; }
+.st-cran { stroke: #a9793f; stroke-width: 1.5; }
+.st-cran.fort { stroke-width: 3.5; }
+.st-repere, .st-valeur { font-size: 15px; font-weight: 700; fill: var(--ink); text-anchor: end; dominant-baseline: central; }
+.st-entree, .st-depart { font-size: 12px; font-weight: 600; fill: var(--ink); }
+.st-depart { text-anchor: end; dominant-baseline: central; }
+.st-repere.nuit, .st-depart.nuit { fill: #fff; }
+.st-bouge { transition: transform .15s ease-out; }
+.st-ici { stroke: var(--pink); stroke-width: 5; stroke-linecap: round; }
+.st-valeur { font-size: 26px; text-anchor: start; stroke: #fff; stroke-width: 4; paint-order: stroke; }
+.sentier-scene { display: flex; background: linear-gradient(135deg, #fff3d6, #ffe3f1); }
+.sentier-scene svg { flex: none; width: auto; }
+.sentier-scene div { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 8px; }
+.sentier-scene b { font-size: 22px; color: var(--violet); }
+.st-trajet { fill: none; stroke: var(--pink); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; animation: stTrajet 1.6s .4s ease-in-out both; }
+.st-arrivee { fill: var(--pink); stroke: #fff; stroke-width: 2; animation: dcIn .4s 1.9s both; transform-box: fill-box; transform-origin: center; }
+@keyframes stTrajet { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .st-bouge { transition: none; } }
+@media (max-width: 600px) {
+  .sentier { --autour: 270px; }
+  .sentier-texte { margin-bottom: 8px; padding: 8px 14px; font-size: 17px; }
+  .sentier-scene b { font-size: 18px; }
+}
