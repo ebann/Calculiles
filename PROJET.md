@@ -3,8 +3,7 @@
 Mini-jeu web pour apprendre les maths du collège (5e → 4e → 3e), construit sur le moteur d'**ArchiPerles** (dépôt `ebann/PearlChem`).
 Joueuse visée : une fille de 12 ans, qui pourra y jouer jusqu'en 3e.
 
-> État actuel : **copie brute de PearlChem** (encore la chimie). Seuls la clé de sauvegarde (`calculiles.v1`), le cache hors-ligne (`calculiles-*`), le titre et le manifeste ont changé.
-> Ces deux premiers points sont **obligatoires** : les deux jeux sont publiés sur la même origine `ebann.github.io` et partagent donc le même stockage local et les mêmes caches.
+La clé de sauvegarde (`calculiles.v1`) et le nom du cache hors-ligne (`calculiles-*`) sont propres au jeu : ArchiPerles est publié sur la même origine `ebann.github.io` et partage donc le même stockage local et les mêmes caches.
 
 ---
 
@@ -85,7 +84,7 @@ Pas en 5e : multiplier ou diviser des relatifs, multiplier ou diviser des fracti
 Idée : à l'accueil, à côté du prénom, demander la **classe**. Une élève de 3e verrait les étapes de 5e déjà ouvertes, pour réviser sans devoir tout refaire.
 
 ### Types d'exercices pensés pour le thème
-- **Équations** : une balance de bijoux (le moteur sait déjà faire une balance).
+- **Équations** : une balance de bijoux.
 - **Relatifs** : un sentier gradué qui monte et descend dans la grotte.
 - **Fractions** : partager les pièces d'or entre amis.
 - **Coordonnées** : placer le « X » du trésor sur la carte.
@@ -97,7 +96,7 @@ Idée : à l'accueil, à côté du prénom, demander la **classe**. Une élève 
 
 ## 3. Ce qu'on garde du moteur ArchiPerles
 
-Réutilisable tel quel, en changeant textes et couleurs (`game.js` sauf mention) :
+Dans `game.js`, sauf mention :
 
 - **Sauvegarde** : identifiants de question permanents (ne jamais réutiliser un id publié), champ `v` de version, `open` pour ne jamais reverrouiller ce qui a été ouvert.
 - **Étoiles** : 3 − indice payant − (2 erreurs ou plus), minimum 1.
@@ -108,7 +107,7 @@ Réutilisable tel quel, en changeant textes et couleurs (`game.js` sauf mention)
 - **Mascotte** (`say` + humeurs), bulle qui se déplie.
 - **Tutos** (`TUTOS`, `tutorial`) : 1 ou 2 bulles max à la 1re rencontre d'un type d'exercice, bulle fixe en bas/haut, « 💡 + ✓ » présentés une seule fois ; mode **coach** pas à pas (`ask` = question à choix, `wait` = attend un geste).
 - **Aide** : gros bouton 💡 à côté de ✓, qui pulse après 2 erreurs ou 60 s ; rappel contextuel (`showRappel`), puis indices payants (−1 ★).
-- **Victoire** : confettis (`FX`), étoiles une par une, « Le savais-tu ? », découverte qui s'envole dans le coffret (`discover`).
+- **Victoire** : confettis (`FX`), étoiles une par une, « Le savais-tu ? », découverte qui s'envole dans le futur écrin (`discover`).
 - **Sons** synthétisés (`Sound`) + vibrations Android (coupées avec le son).
 - **Accueil** : présentation de la mascotte, prénom, « tout effacer » (oublie aussi le prénom).
 - **Debug** 🐞 visible seulement en localhost : tout marquer comme réalisé. `?all` dans l'URL ouvre tout.
@@ -119,12 +118,15 @@ Réutilisable tel quel, en changeant textes et couleurs (`game.js` sauf mention)
 - **Auto-vérification** des questions dans la console (`selfTest`).
 - `fitScreen` : la zone de jeu rétrécit sur téléphone pour tenir sans défiler.
 
-## 4. Ce qu'on jette (propre à la chimie)
+## 4. Les îles et les questions dans le code
 
-- `game.js` : `ELEMENTS`, formules (`parseFormula`, `parseSpecies`…), bijoux SVG (`jewelGeometry`), écran équation, atelier des molécules, atelier des atomes, tableau périodique, compteur de perles, rappels et indices chimiques, `transformAnimation`, `glowMolecule`, `glowAtom`.
-- `compounds.js`, `scenes.js` entiers.
-- `levels.js` : toutes les questions (on garde la **structure** : `Q`, `ISLANDS` avec `stages`, `STAGES`, construction de `LEVELS`, boss = dernière question de l'île).
-- `DECOR` des îles, `PATH_DECO`, textes de Pearlie, couleurs de `style.css`.
+- `levels.js` contient les questions (`QUESTIONS`), les îles (`ISLANDS`) et les étapes (`STAGES` : `5e`, `4e`, `3e`).
+- L'id d'une étape est `<île>-<classe>` (`nombres-5e`), celui d'une question `<île>-<classe>-<numéro>` (`nombres-5e-01`).
+- Une île s'ouvre quand l'étape `after` est finie. Une île sans question reste sous les nuages, même avec `?all`.
+- Le boss est la dernière question de l'étape 3e. Une île sans étape 3e n'a pas de boss.
+- Le total affiché ne compte que les questions qui existent.
+- `selfTest` signale une question mal écrite, rangée dans aucune île ou dans deux.
+- Dans `game.js` : `MAP` et `LINKS` placent les îles, `DECOR` dessine leur décor sur la carte, `PATH_DECO` celui de leur chemin.
 
 ## 5. Plan de travail conseillé
 
