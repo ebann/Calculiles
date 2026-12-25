@@ -85,18 +85,27 @@ Réutilisable tel quel, en changeant textes et couleurs (`game.js` sauf mention)
 
 ## 5. Plan de travail conseillé
 
-1. **Découper `game.js`** en un moteur qui ne sait rien de la matière, et des types d'exercices qui se branchent tous de la même façon :
+1. **Découper `game.js`** en un moteur qui ne sait rien de la matière, et des types d'exercices qui se branchent tous de la même façon. Un type = un fichier dans `types/`, chargé avant `game.js` dans `index.html` et ajouté à `FILES` dans `sw.js` :
    ```js
-   TYPES.monType = {
-     label(q),          // texte de la pierre sur le chemin
-     build(zone, q),    // dessine l'exercice dans la zone de jeu
-     check(),           // → { ok, msg }  (msg = ce que dit la mascotte)
-     hint(step),        // aide graduée ; renvoie si elle coûte une étoile
-     rappel(),          // → { t, x, h } pour la fenêtre 💡
-     winScene(q),       // dessin de la fenêtre de victoire
-     tuto,              // 1 ou 2 bulles
-   };
+   window.TYPES.monType = jeu => ({
+     icone,             // emoji de la pierre sur le chemin
+     label(q),          // texte sous la pierre
+     build(zone, q),    // dessine l'exercice dans la zone de jeu (#exercice)
+     check(),           // → { ok, msg, neutre } ; msg = ce que dit la mascotte
+     rappel(q),         // → { t, x, h } pour la fenêtre 💡 : titre, dessin, liste de phrases
+     hint(step),        // → le texte de l'indice numéro step, à partir de 0
+     winText(q),        // la réponse, en une ligne, dans la fenêtre de victoire
+     winScene(q),       // le dessin de la fenêtre de victoire
+     tuto,              // 1 ou 2 bulles, au format de TUTOS
+     verifie(q),        // → un message d'erreur si la question est fausse, sinon null
+   });
    ```
+   - `jeu` contient `$`, `$$`, `say`, `Sound`, `FX`, `shake`, `esc` et `etat()`, l'état de la question en cours (`q`, `busy`, `wrong`…). Rien d'autre ne passe par des variables globales.
+   - `check` renvoie `neutre: true` quand la réponse n'est pas acceptée mais ne compte pas comme une erreur (rien de choisi, saisie incomplète…).
+   - Le moteur garde ce qui est commun : erreurs, sons, étoiles, boss, sauvegarde, tuto, victoire.
+   - Le 1er appui sur 💡 ouvre `rappel` (gratuit). Les suivants appellent `hint` : ils coûtent une étoile en tout. `step` continue de monter : après le dernier indice, le type redonne le dernier.
+   - `selfTest` appelle `verifie` sur chaque question.
+   - Exemple : `types/choix.js`. Une question : `{ id, type: 'choix', name, texte, choix: […], ok: <indice>, indices: […], rappel, fact }`. Les textes acceptent du HTML, sauf `fact`.
 2. **Une seule question bidon**, et vérifier toute la boucle : carte → île → exercice → victoire → pièces → boss → région suivante.
 3. **Habiller** : mascotte, couleurs, décors des îles (`DECOR`), logo, icônes, textes d'accueil.
 4. Écrire les **types d'exercices de maths** un par un, puis les questions île par île.
