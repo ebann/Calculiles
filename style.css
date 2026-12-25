@@ -891,6 +891,46 @@ html[data-vt="next"]::view-transition-new(root) { animation-name: vtNextNew; ani
   .nombre-signes { width: 68px; }
 }
 
+/* nombre : le coffre du boss. « ouvert » : le cadenas saute, le couvercle se lève, les pierres jaillissent */
+.coffre { position: relative; width: 206px; margin: 0 auto 26px; }
+.coffre > svg { display: block; width: 100%; overflow: visible; }
+.coffre .cf-caisse { position: absolute; inset: 0; height: 100%; }
+.cf-couvercle { transform-box: fill-box; transform-origin: 0 100%; }
+.cf-lueur { opacity: 0; }
+.cf-pierres i { position: absolute; left: 50%; top: 56%; width: 34px; height: 34px; margin: -17px; opacity: 0; }
+.cf-pierres svg { display: block; width: 100%; height: 100%; }
+.cadenas { position: absolute; left: 50%; bottom: -16px; margin: 0; min-width: 104px; min-height: 0; padding: 8px 10px; gap: 5px; translate: -50% 0; border: 3px solid #b97a10; border-radius: 16px; background: linear-gradient(#ffe88f, #f4bb35); box-shadow: 0 4px 0 #9a640c, 0 8px 16px rgba(90, 60, 20, .3); }
+.cadenas::before { content: ''; position: absolute; z-index: -1; left: 50%; bottom: 100%; width: 54px; height: 34px; margin: 0 0 -4px -27px; border: 9px solid #8fa3a8; border-bottom: 0; border-radius: 28px 28px 0 0; transform-origin: 100% 100%; }
+.nombre-saisie .molette { display: grid; place-items: center; width: 34px; height: 44px; border-radius: 8px; font-size: 28px; letter-spacing: 0; color: var(--ink2); background: linear-gradient(#d9d2bd, #fffdf3 30% 70%, #d9d2bd); box-shadow: inset 0 0 0 1.5px #a8772a; }
+.nombre-saisie .molette.mise { color: var(--ink); animation: molette .18s ease-out; }
+.cadenas.wrong { background: linear-gradient(#ffb9c2, #ff8493); border-color: #c73249; }
+.cadenas.right { background: linear-gradient(#ffe88f, #f4bb35); border-color: #b97a10; }
+.cf-unite { position: absolute; left: 50%; bottom: -36px; translate: -50% 0; font-size: 13px; font-weight: 600; color: var(--ink2); white-space: nowrap; }
+.coffre:has(.cf-unite) { margin-bottom: 44px; }
+@keyframes molette { from { background-position: 0 -20px; transform: scaleY(.7); } }
+.ouvert .cadenas { animation: cfCadenas .65s both; }
+.ouvert .cadenas::before { animation: cfAnse .2s both; }
+.ouvert .cf-couvercle { animation: cfCouvercle .55s .45s cubic-bezier(.3, 1.8, .5, 1) both; }
+.ouvert .cf-lueur { animation: cfLueur .5s .5s both; }
+.ouvert .cf-pierres { position: absolute; inset: 0; z-index: 2; }
+.ouvert .cf-pierres i { animation: cfPierre .8s calc(.65s + var(--k) * 80ms) both; }
+@keyframes cfAnse { to { transform: translateY(-8px) rotate(24deg); } }
+@keyframes cfCadenas { 25% { transform: scale(1.08, .92); } 55% { transform: translateY(-34px) rotate(-10deg); opacity: 1; } 100% { transform: translate(46px, 70px) rotate(60deg); opacity: 0; } }
+@keyframes cfCouvercle { to { transform: translateY(-20%) rotate(-9deg); } }
+@keyframes cfLueur { to { opacity: 1; } }
+@keyframes cfPierre { 0% { transform: scale(.2); opacity: 0; } 15% { opacity: 1; } 45% { transform: translate(calc(var(--x) * 2.6), calc(var(--y) * 2.2 - 110px)) scale(1.2) rotate(140deg); } 100% { transform: translate(calc(var(--x) * 3.4), calc(var(--y) * 2.6)) rotate(360deg); opacity: 1; } }
+/* hors du dégradé du titre, le diadème garde ses couleurs */
+.win-title .diademe { color: var(--ink); }
+.coffre-scene { display: flex; align-items: flex-end; justify-content: center; gap: 60px; padding: 10px 14px 10px 44px; background: linear-gradient(135deg, #fff3d6, #ffe1ec); }
+.coffre-scene .coffre { width: 104px; margin: 0; }
+.coffre-scene .cf-pierres i { width: 20px; height: 20px; margin: -10px; }
+.coffre-scene b { align-self: center; font-size: 30px; color: var(--lagon); }
+@media (max-width: 600px) {
+  .coffre { width: 168px; }
+  .nombre-saisie .molette { width: 32px; height: 38px; font-size: 25px; }
+  .coffre-scene .coffre { width: 84px; }
+}
+
 /* sentier */
 .sentier { --autour: 390px; display: block; width: clamp(205px, (100dvh - var(--autour)) * 8 / 9, min(100%, 430px)); aspect-ratio: 8 / 9; margin: 0 auto; border-radius: 22px; box-shadow: var(--shadow); touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
 .sentier:active { cursor: grabbing; }

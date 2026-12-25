@@ -25,7 +25,7 @@ Son dessin vit dans `pepite` (`game.js`). `VISAGES` contient ses quatre humeurs 
 | ArchiPerles | Calculîles |
 |---|---|
 | ★ étoiles | 🪙 pièces d'or (toujours 3 par exercice) |
-| 👑 couronne du boss | 👑 diadème |
+| 👑 couronne du boss | 👑 diadème (`crowns` dans la sauvegarde) |
 | 💎 coffret (atomes, molécules, réactions) | 💍 **écrin à bijoux** : une pierre précieuse par notion maîtrisée, avec sa fiche |
 
 ---
@@ -102,7 +102,7 @@ Dans `game.js`, sauf mention :
 
 - **Sauvegarde** : identifiants de question permanents (ne jamais réutiliser un id publié), champ `v` de version, `open` pour ne jamais reverrouiller ce qui a été ouvert.
 - **Étoiles** : 3 − indice payant − (2 erreurs ou plus), minimum 1.
-- **Boss** : chrono, couronne, jamais de défaite (`startBoss`, `stopBoss`).
+- **Boss** : chrono, diadème, jamais de défaite (`startBoss`, `stopBoss`).
 - **Carte** (`renderMap`) : îles en taches, routes, brouillard + nuage endormi, déblocage par `after: '<id d'étape>'`, écran « ☀️ Nouvelle île découverte ! » (`regionReveal`), boussole, baleine, bateau. Deux mises en page : `wide` (ordinateur) et `tall` (téléphone).
 - **Chemin d'une île** (`showIsland`) : pierres, panneaux d'étape, décor emoji par île (`PATH_DECO`), ⛵ Départ / 🏰 arrivée, pion qui saute (`hop`).
 - **Transitions** zoom (`vt`, View Transitions API), intro sous les nuages, remise à zéro du zoom à chaque écran.
@@ -126,6 +126,7 @@ Dans `game.js`, sauf mention :
 - L'id d'une étape est `<île>-<classe>` (`nombres-5e`), celui d'une question `<île>-<classe>-<numéro>` (`nombres-5e-01`).
 - Une île s'ouvre quand l'étape `after` est finie. Une île sans question reste sous les nuages, même avec `?all`.
 - Le boss est la dernière question de l'étape 3e. Une île sans étape 3e n'a pas de boss.
+- Un boss est une question `nombre` dont la réponse est un entier positif : `selfTest` signale les autres. `types/nombre.js` l'habille en coffre à cadenas, avec une molette par chiffre. Le pavé n'a alors ni virgule, ni moins, ni barre de fraction.
 - Le total affiché ne compte que les questions qui existent.
 - Une notion : `{ id, ile, nom, fiche, exemple }`. Son id est permanent. La fiche tient en deux ou trois phrases, avec un exemple résolu. Chaque question porte `notion: '<id>'`.
 - Quand toutes les questions d'une notion sont réussies, sa pierre est notée dans `save.collection`. Elle ne se perd jamais, même si la notion reçoit d'autres questions.
