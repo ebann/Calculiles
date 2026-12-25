@@ -112,7 +112,10 @@ Réutilisable tel quel, en changeant textes et couleurs (`game.js` sauf mention)
 - **Sons** synthétisés (`Sound`) + vibrations Android (coupées avec le son).
 - **Accueil** : présentation de la mascotte, prénom, « tout effacer » (oublie aussi le prénom).
 - **Debug** 🐞 visible seulement en localhost : tout marquer comme réalisé. `?all` dans l'URL ouvre tout.
-- **Hors-ligne** : `sw.js` (réseau d'abord, copie en cache sinon). **Changer `CACHE` à chaque publication.**
+- **Hors-ligne** : `sw.js` (réseau d'abord, copie en cache sinon). **Changer `CACHE` à chaque publication** : c'est ce qui signale une mise à jour.
+  - Le jeu ouvert cherche une mise à jour au démarrage, au retour au premier plan et toutes les 30 minutes (`autoUpdate`).
+  - Il se recharge seul, une fois, sur la carte ou le chemin d'une île ; jamais pendant un exercice, une victoire, une animation ou avec une fenêtre ouverte.
+  - La progression reste. Une sauvegarde illisible est copiée dans `calculiles.v1.secours`.
 - **Auto-vérification** des questions dans la console (`selfTest`).
 - `fitScreen` : la zone de jeu rétrécit sur téléphone pour tenir sans défiler.
 
