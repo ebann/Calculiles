@@ -262,7 +262,7 @@
 
   /* ---------- la carte de l'archipel ---------- */
   const MAP = {
-    wide: { w: 1000, h: 640, R: 84, pos: { nombres: [165, 335], lettres: [395, 175], proportions: [420, 460], formes: [660, 165], hasard: [670, 440], algo: [870, 310] } },
+    wide: { w: 1000, h: 640, R: 84, pos: { nombres: [180, 330], lettres: [395, 172], proportions: [410, 465], formes: [640, 165], hasard: [645, 445], algo: [834, 305] } },
     tall: { w: 600, h: 1000, R: 92, pos: { nombres: [165, 835], proportions: [430, 710], lettres: [160, 540], hasard: [435, 415], formes: [160, 245], algo: [440, 125] } },
   };
   let currentIsland = null, mapKind = null;
@@ -339,7 +339,7 @@
   const LINKS = [['nombres', 'lettres'], ['nombres', 'proportions'], ['lettres', 'proportions'], ['lettres', 'formes'], ['proportions', 'hasard'], ['formes', 'hasard'], ['hasard', 'algo']];
   const MAP_EXTRA = {
     wide: { compass: [935, 90], whale: [85, 85], islets: [[45, 600, 18], [960, 560, 20]] },
-    tall: { compass: [545, 905], whale: [300, 50], islets: [[572, 555, 14], [50, 965, 11]] },
+    tall: { compass: [545, 905], whale: [95, 55], islets: [[572, 555, 14], [50, 965, 11]] },
   };
   const compass = (x, y) => `<g transform="translate(${x} ${y})"><g><animateTransform attributeName="transform" type="rotate" values="-6;6;-6" dur="5s" repeatCount="indefinite"/>
     <circle r="30" fill="#fff" opacity=".55"/><path d="M0 -27 L6 0 L0 27 L-6 0Z" fill="#ff6fb5"/><path d="M-27 0 L0 6 L27 0 L0 -6Z" fill="#8b5cf6"/><circle r="4" fill="#fff"/></g>
@@ -370,7 +370,7 @@
     }
     // la terre : de grandes taches qui se touchent, avec la plage et les hauts-fonds autour
     const land = [...ISLANDS.map((isl, ii) => [pos[isl.id], R * 1.42, ii * 1.7 + .4]),
-      ...LINKS.map(([a, b], k) => [[(pos[a][0] + pos[b][0]) / 2, (pos[a][1] + pos[b][1]) / 2], R * .95, k * 2.3 + 1])]
+      ...LINKS.map(([a, b], k) => [[(pos[a][0] + pos[b][0]) / 2, (pos[a][1] + pos[b][1]) / 2], R * 1.14, k * 2.3 + 1])]
       .map(([[x, y], r, seed]) => `<path d="${blobPath(r, seed)}" transform="translate(${f0(x)} ${f0(y)})"/>`).join('');
     s += `<g fill="#c4f0ff" stroke="#c4f0ff" stroke-width="46" stroke-linejoin="round" opacity=".8">${land}</g>
       <g fill="#ffe2a8" stroke="#ffe2a8" stroke-width="16" stroke-linejoin="round">${land}</g>
