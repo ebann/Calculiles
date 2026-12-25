@@ -377,7 +377,7 @@
     }
     // la terre : de grandes taches qui se touchent, avec la plage et les hauts-fonds autour
     const land = [...ISLANDS.map((isl, ii) => [pos[isl.id], R * 1.42, ii * 1.7 + .4]),
-      ...LINKS.map(([a, b], k) => [[(pos[a][0] + pos[b][0]) / 2, (pos[a][1] + pos[b][1]) / 2], R * 1.14, k * 2.3 + 1])]
+      ...LINKS.map(([a, b], k) => [[(pos[a][0] + pos[b][0]) / 2, (pos[a][1] + pos[b][1]) / 2], R * 1.2, k * 2.3 + 1])]
       .map(([[x, y], r, seed]) => `<path d="${blobPath(r, seed)}" transform="translate(${f0(x)} ${f0(y)})"/>`).join('');
     s += `<g fill="#c4f0ff" stroke="#c4f0ff" stroke-width="46" stroke-linejoin="round" opacity=".8">${land}</g>
       <g fill="#ffe2a8" stroke="#ffe2a8" stroke-width="16" stroke-linejoin="round">${land}</g>
