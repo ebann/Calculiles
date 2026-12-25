@@ -180,9 +180,9 @@
         'Pour changer le nombre du bas, on multiplie le haut et le bas par le même nombre.'] },
       indices: ['Découpe ton lingot en 6. Une part du modèle vaut alors deux des tiennes.', 'Prends des parts jusqu\'à avoir la même longueur que le modèle.'],
       fact: 'Maintenant, c\'est facile de comparer : 4 parts sur 6, c\'est moins que 5 parts sur 6. Donc 2/3 est plus petit que 5/6.' },
-    { id: 'nombres-5e-15', type: 'choix', notion: 'comparer-fractions', name: 'Les deux lampes',
-      texte: `Deux lampes pareilles : la rouge est pleine aux ${fr(3, 4)}, la bleue aux ${fr(5, 8)}. Laquelle a le plus d'huile ?`,
-      choix: ['la bleue', 'la rouge', 'autant dans les deux'], ok: 1,
+    { id: 'nombres-5e-15', type: 'choix', notion: 'comparer-fractions', name: 'La pesée de l\'or',
+      texte: `Zoé a ${fr(3, 4)}\u00a0kg d'or et Léo ${fr(5, 8)}\u00a0kg. Qui en a le plus ?`,
+      choix: ['Léo', 'Zoé', 'ils en ont autant'], ok: 1,
       rappel: { t: '⚖️ Comparer deux fractions', x: `<span>${calcul(`${fr(1, 3)} = ${fr(3, 9)}`)}, donc ${calcul(`${fr(1, 3)} &lt; ${fr(4, 9)}`)}</span>`, h: [
         'On écrit les deux fractions avec le même nombre en bas.',
         'Puis on compare les nombres du haut.'] },
