@@ -636,6 +636,7 @@ html[data-vt="next"]::view-transition-new(root) { animation-name: vtNextNew; ani
   -webkit-mask: radial-gradient(circle, #000 25%, transparent 68%); mask: radial-gradient(circle, #000 25%, transparent 68%);
   animation: sSpin 9s linear infinite;
 }
+@keyframes sSpin { to { transform: rotate(360deg); } }
 @keyframes dcIn { from { transform: scale(0) rotate(-20deg); opacity: 0; } }
 .dc-chest { width: 150px; animation: dcIn .6s cubic-bezier(.3, 1.6, .5, 1) .3s both; }
 .chest-svg { width: 100%; display: block; overflow: visible; }
