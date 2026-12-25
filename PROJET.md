@@ -35,12 +35,52 @@ Une île par grand domaine du programme. Dans chaque île, les **étapes montent
 
 | Île | Domaine | Étape 5e | Étape 4e | Étape 3e | Trésor |
 |---|---|---|---|---|---|
-| 💎 La Crique des Nombres | nombres | relatifs (+/−), fractions simples | puissances, fractions (× et ÷) | racines carrées, nombres premiers, PGCD | rubis |
-| 🌴 La Jungle des Lettres | calcul littéral | expressions, substitution | développer, réduire, équations simples | factoriser, identités remarquables, inéquations | émeraudes |
-| 🌊 La Baie des Proportions | proportions, fonctions | proportionnalité, pourcentages | vitesses, échelles, graphiques | fonctions linéaires et affines | saphirs |
-| 🏛️ Le Temple des Formes | géométrie | angles, triangles, symétries | Pythagore, cosinus, translations | Thalès, trigonométrie, homothéties | diamants |
-| 🍀 La Grotte du Hasard | données, hasard | moyenne, diagrammes | médiane, étendue | probabilités | améthystes |
-| 🗼 Le Phare des Algorithmes (bonus) | algorithmique | blocs façon Scratch à remettre dans l'ordre | boucles | conditions | le collier final |
+| 💎 La Crique des Nombres | nombres | relatifs (+ et −), fractions (comparer, + et −), priorités, multiples et diviseurs, carrés et cubes | relatifs et fractions (× et ÷), puissances d'exposant positif, racine carrée (définition, encadrement) | fractions irréductibles, facteurs premiers, exposants négatifs et notation scientifique, équations x² = a | rubis |
+| 🌴 La Jungle des Lettres | calcul littéral | formules, substitution, distributivité simple, équations ax = c et x + b = c | développer, factoriser, équations ax + b = c et ax + b = cx + d | double distributivité, identités remarquables, équations produit nul, inéquations | émeraudes |
+| 🌊 La Baie des Proportions | proportions, fonctions | proportionnalité, pourcentages, échelles, vitesse moyenne, tableaux de valeurs, graphiques | ratios, quatrième proportionnelle, hausses et baisses en %, formule et graphique d'une grandeur en fonction d'une autre | image et antécédent, fonctions linéaires et affines | saphirs |
+| 🏛️ Le Temple des Formes | géométrie | repérage, angles et parallèles, triangles, symétrie centrale, parallélogrammes, aires et volumes | Pythagore, droite des milieux, translations, pyramides et cônes | Thalès, trigonométrie (cosinus, sinus, tangente), vecteurs, boule | diamants |
+| 🍀 La Grotte du Hasard | données, hasard | diagrammes, fréquences, moyenne, premières probabilités | moyenne pondérée, médiane, étendue, probabilités (évènement contraire, deux épreuves) | quartiles, boites à moustaches, probabilités (réunion et intersection) | améthystes |
+| 🗼 Le Phare des Algorithmes (bonus) | algorithmique | blocs façon Scratch à remettre dans l'ordre, boucles « répéter n fois » | conditions, variables | conditions composées, boucles « répéter jusqu'à » | le collier final |
+
+Le tableau suit le [programme de mathématiques du cycle 4](https://www.education.gouv.fr/bo/2026/Hebdo10/MENE2602912A) (annexe 2, Bulletin officiel n° 10 du 5 mars 2026) pour les trois classes. Une notion absente du programme n'y entre pas : ni PGCD, ni homothéties.
+
+### Notions de la Crique, étape 5e
+
+À revoir (rubrique « Automatismes » du programme) :
+- Fractions égales.
+- Fraction simple d'une quantité.
+- Fraction lue sur une droite graduée, ou écrite comme un entier plus une fraction plus petite que 1.
+- Fractions simples en écriture décimale.
+
+Nombres relatifs :
+- Reconnaitre un nombre positif ou négatif, dans une température ou une altitude par exemple.
+- Trouver l'opposé et la valeur absolue d'un nombre.
+- Lire et placer un relatif sur une droite graduée.
+- Comparer et ranger des relatifs, entiers ou décimaux.
+- Additionner deux relatifs, puis plusieurs.
+- Soustraire un relatif.
+- Enchainer additions et soustractions, et enlever les parenthèses inutiles.
+
+Fractions :
+- Comparer deux fractions.
+- Additionner et soustraire des fractions, même de dénominateurs différents.
+
+Opérations :
+- Diviser par un nombre décimal.
+- Respecter les priorités et les parenthèses.
+- Écrire un problème ou un programme de calcul en une seule expression.
+- Nommer un calcul : somme ou produit, termes ou facteurs.
+- Utiliser la distributivité sur des nombres.
+- Utiliser multiples et diviseurs, et les critères de divisibilité par 3 et par 9.
+
+Carrés et cubes :
+- Lire et écrire une puissance 2 ou 3.
+- Connaitre les carrés de 0 à 12 et le cube de 10.
+- Calculer une expression qui contient un carré ou un cube.
+
+Pas en 5e : multiplier ou diviser des relatifs, multiplier ou diviser des fractions (4e).
+
+### Classe à l'accueil
 
 Idée : à l'accueil, à côté du prénom, demander la **classe**. Une élève de 3e verrait les étapes de 5e déjà ouvertes, pour réviser sans devoir tout refaire.
 
