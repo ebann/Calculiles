@@ -1654,7 +1654,7 @@ html[data-vt="next"]::view-transition-new(root) { animation-name: vtNextNew; ani
 .partage { max-width: 640px; margin: 0 auto; text-align: center; }
 .partage small { display: block; margin: 6px 0; font-size: 15px; font-weight: 600; color: var(--ink2); }
 .partage-texte { margin-bottom: 18px; }
-.pt-lingot { display: flex; height: 130px; border: 3px solid #b9822a; border-radius: 16px; background: #b9822a; }
+.pt-lingot { display: flex; height: 116px; border: 3px solid #b9822a; border-radius: 16px; background: #b9822a; }
 .pt-lingot > * { flex: 1; min-width: 0; padding: 0; border: 0; background: #fff3cf; }
 .pt-lingot > * + * { border-left: 2px solid #b9822a; }
 .pt-lingot > :first-child { border-radius: 12px 0 0 12px; }
