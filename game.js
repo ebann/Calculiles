@@ -13,7 +13,7 @@
   /* =========================================================
      SAUVEGARDE
      ========================================================= */
-  const { LEVELS, ISLANDS, QUESTIONS } = window;
+  const { LEVELS, ISLANDS, QUESTIONS, NOTIONS } = window;
   const SAVE_KEY = 'calculiles.v1', BACKUP_KEY = SAVE_KEY + '.secours';
   const blank = () => ({ stars: {}, crowns: {}, collection: {}, open: {}, muted: false, name: '', v: 0, tuto: {} });
   const save = (() => {
@@ -260,6 +260,7 @@
     const t = QUESTIONS.reduce((n, q) => n + (save.stars[q.id] || 0), 0);
     const c = QUESTIONS.filter(q => save.crowns[q.id]).length;
     $('#total-stars').textContent = '★ ' + t + (c ? ` · 👑 ${c}` : '');
+    $('#coffret-btn small').textContent = NOTIONS.filter(n => save.collection[n.id]).length;
   }
 
   function islandStats(ii) {
@@ -819,12 +820,14 @@
     hopFrom = id;
     save.stars[id] = Math.max(save.stars[id] || 0, stars);
     if (crown) save.crowns[id] = 1;
+    const pierres = gagnePierres();
     rememberOpen();
     updateTotals();
     const unlocks = { nx, stage: !!nx && nx[0] !== state.li && !nxBefore && isUnlocked(...nx), islands: ISLANDS.filter((_, i) => !openBefore[i] && islandOpen(i)) };
 
     await sleep(1300);
     if (state !== mine) return;
+    if (pierres.length) { await discover(pierres); if (state !== mine) return; }
     if (unlocks.islands.length) { await regionReveal(unlocks.islands); if (state !== mine) return; }
     showWin(stars, notes, crown, unlocks);
   }
@@ -869,28 +872,57 @@
   function closeWin() { $('#win-modal').hidden = true; }
 
   /* =========================================================
-     COFFRET : le futur écrin à bijoux (son bouton est masqué en attendant)
+     ÉCRIN : une pierre par notion maîtrisée
      ========================================================= */
-  // l'écrin se remplit par sections : { titre, cles, gagne(k), dessin(k), fiche(k) → [dessin, texte] }
-  function openCoffret(sections = []) {
+  // une pierre taillée, vue de dessus : la lumière vient d'en haut à gauche
+  const taille = (c, bords) => {
+    const table = bords.map(([x, y]) => [50 + (x - 50) * .56, 50 + (y - 50) * .56]), trace = pts => 'M' + pts.join(' L') + 'Z';
+    return `<path d="${trace(bords)}" fill="${c}"/>${bords.map((p, i) => {
+      const j = (i + 1) % bords.length, x = p[0] + bords[j][0] - 100, y = p[1] + bords[j][1] - 100, l = -(x + y) / Math.hypot(x, y) / 1.42;
+      return `<path d="${trace([p, bords[j], table[j], table[i]])}" fill="${l > 0 ? '#fff' : '#1a0a3a'}" opacity="${(Math.abs(l) * (l > 0 ? .6 : .4)).toFixed(2)}"/>`;
+    }).join('')}<path d="${trace(table)}" fill="#fff" opacity=".25"/><path d="${trace(bords)}" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" opacity=".55"/>`;
+  };
+  const PIERRES = {
+    nombres: ['Rubis', () => taille('#f0284f', [...Array(12)].map((_, k) => [50 + 42 * Math.cos((k + .5) * Math.PI / 6), 50 + 37 * Math.sin((k + .5) * Math.PI / 6)].map(Math.round)))],
+    lettres: ['Émeraude', () => taille('#12b76a', [[32, 8], [68, 8], [82, 22], [82, 78], [68, 92], [32, 92], [18, 78], [18, 22]])],
+    proportions: ['Saphir', () => taille('#2563eb', [[50, 5], [64, 24], [78, 46], [82, 64], [74, 82], [58, 92], [42, 92], [26, 82], [18, 64], [22, 46], [36, 24]])],
+    formes: ['Diamant', () => `<path d="M26 18 H74 L94 42 L50 90 L6 42Z" fill="#7fdcff"/><path d="M26 18 L36 42 H6Z M50 18 L64 42 H36Z M36 42 H64 L50 90Z" fill="#fff" opacity=".65"/><path d="M74 18 L94 42 H64Z M64 42 H94 L50 90Z" fill="#2f86e0" opacity=".3"/><path d="M26 18 H74 L94 42 L50 90 L6 42Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" opacity=".7"/>`],
+    hasard: ['Améthyste', () => taille('#a855f7', [[50, 5], [82, 27], [82, 73], [50, 95], [18, 73], [18, 27]])],
+    algo: ['Perle dorée', () => '<circle cx="50" cy="50" r="40" fill="#d99a2b"/><circle cx="47" cy="47" r="35" fill="#f2bf4e"/><circle cx="43" cy="43" r="26" fill="#ffdc85"/><ellipse cx="36" cy="33" rx="12" ry="8" fill="#fff" opacity=".85" transform="rotate(-35 36 33)"/>'],
+  };
+  const pierre = ({ ile }) => `<svg viewBox="0 0 100 100" aria-hidden="true">${PIERRES[ile][1]()}<g transform="translate(76 20) scale(1.6)">${sparkle(0, 0, .3, '#fff')}</g></svg>`;
+
+  // note les pierres gagnées et renvoie les nouvelles ; une pierre notée ne se perd jamais
+  function gagnePierres() {
+    const neuves = NOTIONS.filter(({ id }) => {
+      const qs = QUESTIONS.filter(q => q.notion === id);
+      return !save.collection[id] && qs.length && qs.every(q => save.stars[q.id]);
+    });
+    neuves.forEach(n => { save.collection[n.id] = 1; });
+    return neuves;
+  }
+
+  function openCoffret() {
     const host = $('#coffret-grid'), f = $('#fiche');
     host.innerHTML = '';
     f.hidden = true;
-    sections.forEach(({ titre, cles, gagne, dessin, fiche }) => {
+    ISLANDS.forEach(isl => {
+      const notions = NOTIONS.filter(n => n.ile === isl.id);
+      if (!notions.length) return;
       const h = document.createElement('h3');
       h.className = 'cof-sec';
-      h.innerHTML = `${titre} <small>${cles.filter(gagne).length} / ${cles.length}</small>`;
+      h.innerHTML = `${isl.emoji} ${isl.name} <small>${notions.filter(n => save.collection[n.id]).length} / ${notions.length}</small>`;
       const grid = document.createElement('div');
       grid.className = 'coffret-grid';
-      cles.forEach(k => {
-        const has = gagne(k), b = document.createElement('button');
+      notions.forEach(n => {
+        const has = save.collection[n.id], b = document.createElement('button');
         b.className = 'gem' + (has ? '' : ' locked');
-        b.innerHTML = has ? dessin(k) : '<b>?</b>';
+        b.innerHTML = pierre(n) + (has ? '' : '<b>?</b>');
+        b.setAttribute('aria-label', has ? `${PIERRES[n.ile][0]} : ${n.nom}` : 'Pierre à gagner');
         b.addEventListener('click', () => {
           if (!has) { Sound.nope(); return; }
           Sound.pop(3);
-          const [art, texte] = fiche(k);
-          f.innerHTML = `<div class="fiche-art">${art}</div><div class="fiche-text">${texte}</div>`;
+          f.innerHTML = `<div class="fiche-art">${pierre(n)}</div><div class="fiche-text"><b>${n.nom}</b><p>${n.fiche}</p><p class="fiche-ex">✏️ ${n.exemple}</p></div>`;
           f.hidden = false;
           f.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
         });
@@ -901,7 +933,7 @@
     $('#coffret-modal').hidden = false;
   }
 
-  // l'animation « nouvelle découverte », pour l'écrin : le coffret s'ouvre et avale la trouvaille
+  // l'animation « nouvelle pierre » : l'écrin s'ouvre et avale la pierre
   const CHEST = `<svg viewBox="0 0 160 130" class="chest-svg" aria-hidden="true">
     <ellipse cx="80" cy="124" rx="62" ry="6" fill="rgba(58,37,86,.25)"/>
     <g class="dc-body"><rect x="14" y="56" width="132" height="66" rx="14" fill="#c77dff"/><rect x="14" y="56" width="132" height="14" fill="#a259e6"/>
@@ -936,21 +968,24 @@
     ov.hidden = true; ov.innerHTML = ''; ov.onclick = null;
   }
 
-  async function discover(items) {
-    const ov = $('#discover');
-    ov.innerHTML = `<div class="dc-title">✨ Nouvelle découverte !</div>
-      <div class="dc-items">${items.map((it, k) => `<div class="dc-item" style="--k:${k}"><div class="dc-rays"></div><div class="dc-art">${it.art}</div><small>${it.kind}</small><b>${it.name}</b></div>`).join('')}</div>
+  async function discover(notions) {
+    const ov = $('#discover'), mine = state;
+    ov.innerHTML = `<div class="dc-title">✨ Nouvelle pierre !</div>
+      <div class="dc-items">${notions.map((n, k) => `<div class="dc-item" style="--k:${k}"><div class="dc-rays"></div><div class="dc-art">${pierre(n)}</div><small>${PIERRES[n.ile][0]}</small><b>${n.nom}</b></div>`).join('')}</div>
       <div class="dc-chest">${CHEST}</div><div class="dc-skip">Touche pour continuer</div>`;
     ov.className = 'discover';
     ov.hidden = false;
     let skip = false;
     ov.onclick = () => { skip = true; };
-    const wait = async ms => { const t0 = performance.now(); while (!skip && performance.now() - t0 < ms) await sleep(40); };
+    const close = () => { ov.hidden = true; ov.innerHTML = ''; ov.onclick = null; };
+    // la joueuse est partie entre-temps : l'envol s'arrête, la pierre est déjà notée
+    const wait = async ms => { const t0 = performance.now(); while (!skip && state === mine && performance.now() - t0 < ms) await sleep(40); return state === mine; };
     Sound.star(0); setTimeout(() => Sound.star(1), 160);
-    await wait(1700 + items.length * 150);
+    if (!await wait(1700 + notions.length * 150)) return close();
     ov.classList.add('open');
     Sound.whoosh();
     await sleep(380);
+    if (state !== mine) return close();
     const [cx, cy] = centerXY($('.dc-chest', ov));
     const els = $$('.dc-item', ov);
     els.forEach((it, k) => {
@@ -963,16 +998,16 @@
       setTimeout(() => Sound.pop(3 + k), 700 + k * 140);
     });
     await sleep(760 + (els.length - 1) * 140);
+    if (state !== mine) return close();
     FX.burst(cx, cy - 20, { n: 40, speed: 8, size: [2, 6], colors: ['#ffd23f', '#ff6fb5', '#fff', '#c77dff'], shapes: ['star', 'spark', 'bead'] });
     ov.classList.remove('open');
     ov.classList.add('shut');
     await sleep(650);
     const cb = $('#coffret-btn');
     cb.classList.remove('bump'); void cb.offsetWidth; cb.classList.add('bump');
-    updateTotals();
     ov.classList.add('bye');
     await sleep(320);
-    ov.hidden = true; ov.innerHTML = ''; ov.onclick = null;
+    close();
   }
 
   /* =========================================================
@@ -1197,13 +1232,16 @@
       if (n !== 1) bad(n ? `rangée ${n} fois dans les îles` : 'rangée dans aucune île');
       const erreur = types[q.type] ? types[q.type].verifie(q) : `type inconnu « ${q.type} »`;
       if (erreur) bad(erreur);
+      if (!NOTIONS.some(n => n.id === q.notion)) bad(q.notion ? `notion inconnue « ${q.notion} »` : 'sans notion');
     });
+    NOTIONS.forEach(n => { if (!QUESTIONS.some(q => q.notion === n.id)) console.error(`Notion ${n.id} : sans question`); });
   }
 
   FX.init();
   bubbles();
   wire();
   selfTest();
+  gagnePierres();
   rememberOpen();
   showMap();
   syncName();
