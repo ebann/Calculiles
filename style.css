@@ -930,6 +930,13 @@ html[data-vt="next"]::view-transition-new(root) { animation-name: vtNextNew; ani
   .nombre-saisie .molette { width: 32px; height: 38px; font-size: 25px; }
   .coffre-scene .coffre { width: 84px; }
 }
+@media (min-width: 601px) {
+  .exercice:has(.coffre) { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; column-gap: 80px; }
+  .exercice:has(.coffre) .choix-texte { grid-column: span 2; justify-self: center; }
+  .exercice .coffre { width: 240px; }
+  .exercice .cf-pierres i { width: 42px; height: 42px; margin: -21px; }
+  .exercice .nombre-pave { margin: 0; }
+}
 
 /* sentier */
 .sentier { --autour: 390px; display: block; width: clamp(205px, (100dvh - var(--autour)) * 8 / 9, min(100%, 430px)); aspect-ratio: 8 / 9; margin: 0 auto; border-radius: 22px; box-shadow: var(--shadow); touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
