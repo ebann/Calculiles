@@ -24,7 +24,7 @@
     <div class="topbar-right">
       <button class="btn player-btn" id="player-btn" title="Mon prénom" aria-label="Mon prénom">🙂 <span id="player-name"></span></button>
       <span class="total-stars" id="total-stars">★ 0</span>
-      <button class="btn coffret-btn" id="coffret-btn" title="Mon coffret" aria-label="Mon coffret">💎 <small id="coffret-count"></small></button>
+      <button class="btn coffret-btn" id="coffret-btn" title="Mon coffret" aria-label="Mon coffret" hidden>💎</button>
       <button class="icon-btn debug-btn" id="debug-btn" title="Debug : tout débloquer" aria-label="Debug : tout débloquer" hidden>🐞</button>
       <button class="icon-btn" id="sound-btn" title="Son" aria-label="Son">🔊</button>
     </div>
@@ -58,25 +58,17 @@
           <div class="level-name" id="level-name">…</div>
         </div>
         <div class="tools">
-          <button class="btn tool" id="reveal-btn" title="Voir toutes les perles" aria-label="Voir toutes les perles">🔍</button>
-          <button class="btn tool" id="count-btn" aria-pressed="false" title="Compter les perles" aria-label="Compter les perles">🧮</button>
           <button class="btn tool" id="reset-btn" title="Recommencer" aria-label="Recommencer">🔄</button>
         </div>
       </div>
 
       <div class="boss-bar" id="boss-bar" hidden><div class="boss-fill" id="boss-fill"></div><span id="boss-text"></span></div>
-      <div class="legend game-legend" id="game-legend"></div>
       </div>
 
       <div class="play-area">
       <div class="play-fit" id="play-fit">
 
-      <div id="equation" class="equation"></div>
-      <div id="workshop" class="workshop" hidden></div>
-      <div id="atomlab" class="atomlab" hidden></div>
       <div id="exercice" class="exercice" hidden></div>
-
-      <div id="counter" class="counter" hidden></div>
 
       </div>
 
@@ -189,8 +181,6 @@
     </div>
   </div>
 
-  <script src="scenes.js"></script>
-  <script src="compounds.js"></script>
   <script src="levels.js"></script>
   <script>window.TYPES = {};</script>
   <script src="types/choix.js"></script>
