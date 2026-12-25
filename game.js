@@ -351,7 +351,7 @@
   };
   const compass = (x, y) => `<g transform="translate(${x} ${y})"><g><animateTransform attributeName="transform" type="rotate" values="-6;6;-6" dur="5s" repeatCount="indefinite"/>
     <circle r="30" fill="#fff" opacity=".55"/><path d="M0 -27 L6 0 L0 27 L-6 0Z" fill="#ff6fb5"/><path d="M-27 0 L0 6 L27 0 L0 -6Z" fill="#19b5c4"/><circle r="4" fill="#fff"/></g>
-    <text y="-34" font-size="13" font-weight="700" fill="#2b6cb0">N</text></g>`;
+    <text y="-34" font-size="13" font-weight="700" fill="#17414f">N</text></g>`;
   const whale = (x, y) => `<g transform="translate(${x} ${y})"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 5;0 0" dur="2.6s" repeatCount="indefinite"/>
     <path d="M-32 8 Q-32 -22 0 -22 Q26 -22 30 0 Q40 -6 46 -16 Q50 4 34 12 Q18 20 -8 18 Q-32 18 -32 8Z" fill="#7aa8ff"/>
     <path d="M-28 10 Q0 22 28 10 Q0 16 -28 10Z" fill="#cfe0ff"/>

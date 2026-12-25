@@ -162,6 +162,8 @@ Dans `game.js`, sauf mention :
    - `types/partage.js` : `{ id, type: 'partage', mode: 'montrer' | 'egale' | 'collection', name, texte, cible: '3/4', parts, indices, rappel, fact }`. `parts` est le nombre de parts à obtenir (`egale`) ou de pièces (`collection`). Pour un coach : `.pt-moins`, `.pt-nombre`, `.pt-plus`, et `.pt-part`, qui a `aria-pressed="true"` quand elle est prise.
 2. **Une seule question bidon**, et vérifier toute la boucle : carte → île → exercice → victoire → pièces → boss → région suivante.
 3. **Habiller** : mascotte, couleurs, décors des îles (`DECOR`), logo, icônes, textes d'accueil.
+   - Les couleurs vivent dans les variables de `style.css`. Un texte prend `--ink`, `--ink2`, `--lagon`, `--rose` ou `--or` : ils se lisent sur le blanc et sur le sable. `--pink` et `--gold` servent aux décors, pas aux textes.
+   - Les icônes se dessinent dans `icons/icon.svg` et `icons/icon-maskable.svg`. Après une retouche, on en exporte les PNG aux mêmes noms et aux mêmes tailles.
 4. Écrire les **types d'exercices de maths** un par un, puis les questions île par île.
 5. Tester sur téléphone (360 × 640) à chaque étape.
 

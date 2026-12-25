@@ -10,10 +10,10 @@
 :root {
   /* texte : --ink, --ink2, --lagon, --rose et --or se lisent sur le blanc et sur le sable (4,5 pour 1) */
   --ink: #17414f;
-  --ink2: #41636e;
+  --ink2: #3a5a65;
   --lagon: #0b6b7d;
   --rose: #b8236a;
-  --or: #805300;
+  --or: #7a4f00;
   /* fonds et décors */
   --lagon-vif: linear-gradient(135deg, #7deadf, #35c8d2);
   --lagon-pale: #e6f8f5;
@@ -434,7 +434,7 @@ body.in-game { display: flex; flex-direction: column; min-height: 100vh; min-hei
   background: var(--ic); color: #fff; font-weight: 600; font-size: 17px;
   box-shadow: 0 4px 0 color-mix(in srgb, var(--ic), #000 25%);
 }
-.stage-banner small { opacity: .85; margin-left: 6px; }
+.stage-banner small { margin-left: 6px; }
 .stage-note { text-align: center; color: var(--ink2); margin: 0 auto 8px; font-size: 14px; max-width: 460px; background: rgba(255, 255, 255, .75); border-radius: 12px; padding: 4px 10px; }
 .stones { display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 22px; }
 .stone {
@@ -879,7 +879,7 @@ html[data-vt="next"]::view-transition-new(root) { animation-name: vtNextNew; ani
 /* nombre */
 .nombre-saisie { display: flex; align-items: center; justify-content: center; gap: 10px; width: fit-content; min-width: 200px; min-height: 62px; margin: 0 auto 18px; padding: 6px 24px; border: 4px solid #ffd23f; border-radius: 20px; background: #fff; font-size: 34px; }
 .nombre-saisie b { letter-spacing: 1px; }
-.nombre-saisie.vide b { opacity: .3; }
+.nombre-saisie.vide b { opacity: .75; }
 .nombre-saisie span { font-size: .7em; color: var(--ink2); }
 .nombre-saisie.wrong { border-color: #ff5a6e; background: #ffd6dc; }
 .nombre-saisie.right { border-color: #1fa85a; background: #d3f8e0; }
