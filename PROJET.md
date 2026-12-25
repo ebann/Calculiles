@@ -129,7 +129,7 @@ Dans `game.js`, sauf mention :
 - Un boss est une question `nombre` dont la réponse est un entier positif : `selfTest` signale les autres. `types/nombre.js` l'habille en coffre à cadenas, avec une molette par chiffre. Le pavé n'a alors ni virgule, ni moins, ni barre de fraction.
 - Le total affiché ne compte que les questions qui existent.
 - Une notion : `{ id, ile, nom, fiche, exemple }`. Son id est permanent. La fiche tient en deux ou trois phrases, avec un exemple résolu. Chaque question porte `notion: '<id>'`.
-- Quand toutes les questions d'une notion sont réussies, sa pierre est notée dans `save.collection`. Elle ne se perd jamais, même si la notion reçoit d'autres questions.
+- Quand toutes les questions d'une notion sont réussies, sa pierre est notée dans `save.collection`. L'écrin écrit le nom de la notion sous la pierre. Elle ne se perd jamais, même si la notion reçoit d'autres questions.
 - `PIERRES`, dans `game.js`, dessine la pierre de chaque île.
 - `selfTest` signale une question mal écrite, rangée dans aucune île ou dans deux, sans notion ou de notion inconnue, et une notion sans question.
 - Dans `game.js` : `MAP` et `LINKS` placent les îles, `DECOR` dessine leur décor sur la carte, `PATH_DECO` celui de leur chemin.

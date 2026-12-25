@@ -945,14 +945,14 @@
       notions.forEach(n => {
         const has = save.collection[n.id], b = document.createElement('button');
         b.className = 'gem' + (has ? '' : ' locked');
-        b.innerHTML = pierre(n) + (has ? '' : '<b>?</b>');
+        b.innerHTML = `<span class="gem-art">${pierre(n)}${has ? '' : '<b>?</b>'}</span>${has ? `<small>${n.nom}</small>` : ''}`;
         b.setAttribute('aria-label', has ? `${PIERRES[n.ile][0]} : ${n.nom}` : 'Pierre à gagner');
         b.addEventListener('click', () => {
           if (!has) { Sound.nope(); return; }
           Sound.pop(3);
           f.innerHTML = `<div class="fiche-art">${pierre(n)}</div><div class="fiche-text"><b>${n.nom}</b><p>${n.fiche}</p><p class="fiche-ex">✏️ ${n.exemple}</p></div>`;
           f.hidden = false;
-          f.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          $('#coffret-modal .modal-card').scrollTo({ top: 0, behavior: 'smooth' });
         });
         grid.appendChild(b);
       });
