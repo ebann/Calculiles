@@ -150,7 +150,7 @@
       };
       resize(); addEventListener('resize', resize);
     },
-    burst(x, y, { n = 20, colors = ['#ff6fb5', '#8b5cf6', '#3fb5ff', '#ffd23f'], speed = 6, size = [3, 7],
+    burst(x, y, { n = 20, colors = ['#ff6fa8', '#19b5c4', '#8ff0e6', '#ffd23f'], speed = 6, size = [3, 7],
       gravity = .22, life = [50, 90], angle = -Math.PI / 2, spread = Math.PI * 2, shapes = ['bead', 'star', 'spark'] } = {}) {
       for (let i = 0; i < n; i++) {
         const a = angle + (Math.random() - .5) * spread, s = rand(speed * .35, speed);
@@ -349,7 +349,7 @@
     tall: { compass: [545, 905], whale: [95, 55], islets: [[572, 555, 14], [50, 965, 11]] },
   };
   const compass = (x, y) => `<g transform="translate(${x} ${y})"><g><animateTransform attributeName="transform" type="rotate" values="-6;6;-6" dur="5s" repeatCount="indefinite"/>
-    <circle r="30" fill="#fff" opacity=".55"/><path d="M0 -27 L6 0 L0 27 L-6 0Z" fill="#ff6fb5"/><path d="M-27 0 L0 6 L27 0 L0 -6Z" fill="#8b5cf6"/><circle r="4" fill="#fff"/></g>
+    <circle r="30" fill="#fff" opacity=".55"/><path d="M0 -27 L6 0 L0 27 L-6 0Z" fill="#ff6fb5"/><path d="M-27 0 L0 6 L27 0 L0 -6Z" fill="#19b5c4"/><circle r="4" fill="#fff"/></g>
     <text y="-34" font-size="13" font-weight="700" fill="#2b6cb0">N</text></g>`;
   const whale = (x, y) => `<g transform="translate(${x} ${y})"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 5;0 0" dur="2.6s" repeatCount="indefinite"/>
     <path d="M-32 8 Q-32 -22 0 -22 Q26 -22 30 0 Q40 -6 46 -16 Q50 4 34 12 Q18 20 -8 18 Q-32 18 -32 8Z" fill="#7aa8ff"/>
@@ -978,7 +978,7 @@
   /* =========================================================
      DÉCOR + BRANCHEMENTS
      ========================================================= */
-  const DECO_COLORS = ['#f3f1ff', '#ff4f6d', '#3f7bff', '#2fd27a', '#c77dff', '#ffb703', '#ff77c8', '#5fd0d6'];
+  const DECO_COLORS = ['#7fe3dc', '#ffffff', '#ffd23f', '#35c8d2', '#ff9cc4', '#a9ecff'];
   function bubbles() {
     const host = $('#bg-bubbles');
     for (let i = 0; i < 16; i++) {
@@ -1072,7 +1072,7 @@
   function syncName() {
     $('#player-name').textContent = save.name || '';
     $('#player-btn').classList.toggle('noname', !save.name);
-    $('#hello').innerHTML = save.name ? `Bonjour <b>${esc(save.name)}</b> ! Touche une région pour l'explorer.` : 'Atomes, molécules et réactions : touche une région pour l\'explorer !';
+    $('#hello').innerHTML = save.name ? `Bonjour <b>${esc(save.name)}</b> ! Touche une île pour partir à la chasse au trésor !` : 'Touche une île pour partir à la chasse au trésor !';
   }
 
   // première visite (ou mise à jour) : le prénom, et que faire de l'ancienne progression

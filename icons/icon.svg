@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Source de icon-512.png, icon-192.png et apple-touch-icon.png (180 px). -->
+  <defs>
+    <linearGradient id="lagon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ff0e6"/><stop offset="1" stop-color="#19b5c4"/></linearGradient>
+  </defs>
+  <path d="M0 0H512V512H0Z" fill="url(#lagon)"/>
+  <path d="M0 414 Q128 376 256 392 T512 398 V512 H0Z" fill="#ffe9bd"/>
+  <g transform="translate(256 256) scale(1.12) translate(-256 -246)">
+    <ellipse cx="256" cy="428" rx="172" ry="20" fill="#b98a3e" opacity=".45"/>
+    <!-- intérieur qui brille -->
+    <path d="M112 212 L400 176 V300 H112Z" fill="#5a2f14"/>
+    <!-- couvercle, relevé -->
+    <g transform="rotate(-7 106 226)">
+      <path d="M100 218 V176 Q100 74 202 74 H310 Q412 74 412 176 V218Z" fill="#c9803f"/>
+      <path d="M118 150 Q128 94 204 92 H308 Q384 94 394 150Z" fill="#e3a05c"/>
+      <path d="M146 80 H184 V212 H146Z M328 80 H366 V212 H328Z" fill="#ffd23f"/>
+      <path d="M106 194 H406 V218 H106Z" fill="#ffd23f"/>
+      <path d="M100 218 V176 Q100 74 202 74 H310 Q412 74 412 176 V218Z" fill="none" stroke="#6b3d1c" stroke-width="12" stroke-linejoin="round"/>
+    </g>
+    <ellipse cx="256" cy="282" rx="136" ry="50" fill="#ffe98a"/>
+    <!-- pierre rose -->
+    <g stroke-linejoin="round">
+      <path d="M166 214 L206 160 H306 L346 214 L256 330Z" fill="#ff5fa8" stroke="#a81c60" stroke-width="12"/>
+      <path d="M172 214 L206 166 L222 214Z" fill="#ffb3d6"/>
+      <path d="M206 166 H306 L290 214 H222Z" fill="#ffd9ea"/>
+      <path d="M306 166 L340 214 H290Z" fill="#ff8fc4"/>
+      <path d="M222 214 H290 L256 322Z" fill="#ff7dba"/>
+      <path d="M290 214 H340 L256 322Z" fill="#e83e8c"/>
+    </g>
+    <!-- caisse -->
+    <rect x="100" y="274" width="312" height="146" rx="26" fill="#c9803f"/>
+    <path d="M106 300 Q106 280 126 280 H386 Q406 280 406 300 V312 H106Z" fill="#ffd23f"/>
+    <path d="M146 280 H184 V414 H146Z M328 280 H366 V414 H328Z" fill="#ffd23f"/>
+    <rect x="100" y="274" width="312" height="146" rx="26" fill="none" stroke="#6b3d1c" stroke-width="12"/>
+    <rect x="222" y="292" width="68" height="70" rx="18" fill="#fff1b8" stroke="#6b3d1c" stroke-width="10"/>
+    <path d="M256 316 v20" stroke="#6b3d1c" stroke-width="13" stroke-linecap="round"/>
+  </g>
+</svg>
