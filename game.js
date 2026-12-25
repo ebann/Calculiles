@@ -253,7 +253,7 @@
   }
   const centerXY = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
   // sans question en cours, tout ce qui attendait encore (victoire, tuto) s'arrête
-  function leaveGame() { stopBoss(); closeWin(); state = null; $('#exercice').innerHTML = ''; showScreen('home'); }
+  function leaveGame() { stopBoss(); closeWin(); state = null; $('#exercice').innerHTML = ''; $('#discover').hidden = true; showScreen('home'); }
   function goHome() { const from = currentIsland; leaveGame(); showMap(from); }
   function goIsland(ii) { leaveGame(); showIsland(ii); }
 
