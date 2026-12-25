@@ -1579,3 +1579,22 @@ html[data-vt="next"]::view-transition-new(root) { animation-name: vtNextNew; ani
 .tuto-ans:disabled { opacity: .35; }
 .tuto-bubble small { color: var(--ink2); }
 @media (max-width: 600px) { .tuto-bubble { bottom: 92px; } .tuto-bubble.top { top: 60px; } }
+
+/* =========================================================
+   Types d'exercices branchables
+   ========================================================= */
+.exercice { width: 100%; }
+.exercice .shake { animation: shake .5s; }
+
+/* choix */
+.choix-texte { max-width: 640px; margin: 0 auto 24px; padding: 18px 24px; border-radius: 22px; background: var(--card); box-shadow: var(--shadow); font-size: 24px; font-weight: 600; line-height: 1.35; text-align: center; }
+.choix-liste { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.choix-liste .achoice { min-width: 96px; min-height: 52px; font-size: 20px; }
+.choix-scene { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 10px; background: linear-gradient(135deg, #fff3d6, #ffe3f1); }
+.choix-scene b { font-size: 28px; color: var(--violet); animation: dcIn .6s .3s cubic-bezier(.3, 1.6, .5, 1) both; }
+@media (max-width: 600px) {
+  .choix-texte { margin-bottom: 16px; padding: 14px 16px; font-size: 19px; }
+  .choix-liste { gap: 10px; }
+  .choix-liste .achoice { min-width: 84px; min-height: 46px; font-size: 17px; }
+  .choix-scene b { font-size: 22px; }
+}

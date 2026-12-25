@@ -149,7 +149,7 @@
     return null;
   }
 
-  const compoundsOf = q => q.type === 'build' ? [q.formula] : q.type === 'atom' ? [] : [...q.r, ...q.p];
+  const compoundsOf = q => q.type === 'build' ? [q.formula] : q.type === 'eq' ? [...q.r, ...q.p] : [];
   const ALL_COMPOUNDS = [...new Set(LEVELS.flatMap(l => l.questions.flatMap(compoundsOf)))];
   // le coffret range aussi les atomes (et ions) fabriqués, et les réactions réussies
   const atomKey = q => q.mode === 'ion' ? q.el + (q.charge > 0 ? '+' : '−') + Math.abs(q.charge) : q.el + q.A;
@@ -485,7 +485,8 @@
   }
 
   const ATOM_MODES = { meet: '👋 Fais connaissance', build: '⚛️ Fabrique l\'atome', ion: '⚡ Atome ou ion ?', who: '❓ Qui suis-je ?', hands: '✋ Combien de mains ?' };
-  const questionLabel = q => q.type === 'build' ? '🔧 Construis la molécule'
+  const questionLabel = q => types[q.type] ? types[q.type].label(q)
+    : q.type === 'build' ? '🔧 Construis la molécule'
     : q.type === 'atom' ? ATOM_MODES[q.mode]
     : `${q.r.map(formulaHTML).join(' + ')} → ${q.p.map(formulaHTML).join(' + ')}`;
 
@@ -730,7 +731,7 @@
     const open = isUnlocked(li, qi), stars = save.stars[q.id] || 0;
     const boss = !!level.bossTime && qi === level.questions.length - 1;
     const isNext = nxt && nxt[1] === li && nxt[2] === qi;
-    const ic = !open ? '🔒' : boss ? '👑' : q.mode === 'meet' ? '👋' : { atom: '⚛️', build: '🔧', eq: '⚗️' }[q.type];
+    const ic = !open ? '🔒' : boss ? '👑' : types[q.type] ? types[q.type].icone : q.mode === 'meet' ? '👋' : { atom: '⚛️', build: '🔧', eq: '⚗️' }[q.type];
     const deco = PATH_DECO[level.island.id], side = Math.sin(k * 1.05) > 0 ? 'l' : 'r';
     return `<button class="stone t-${q.type}${boss ? ' boss' : ''}${stars ? ' done' : ''}${isNext ? ' next' : ''}" data-li="${li}" data-qi="${qi}" data-id="${q.id}" style="--k:${k}" ${open ? '' : 'disabled'}>
       <span class="st-deco ${side}" aria-hidden="true">${deco[k % deco.length]}</span>
@@ -866,6 +867,13 @@
   }
 
   /* =========================================================
+     TYPES D'EXERCICES BRANCHABLES (un fichier par type dans types/)
+     Le contrat est décrit dans PROJET.md, section 5.
+     ========================================================= */
+  const jeu = { $, $$, say, Sound, FX, shake, esc, etat: () => state };
+  const types = Object.fromEntries(Object.entries(window.TYPES).map(([nom, creer]) => [nom, creer(jeu)]));
+
+  /* =========================================================
      QUESTION
      ========================================================= */
   function startQuestion(li, qi) {
@@ -875,7 +883,7 @@
     const counterOpen = !!(state && state.q === q && state.counterOpen), counterUsed = counterOpen;
     state = { li, qi, level, q, species: [], counterOpen, counterUsed, wrong: 0, wrongSay: 0, hintStep: 0, hintUsed: false, busy: false, expert: !!level.expert, tier: islandOf(li) };
     const boss = !!level.bossTime && qi === level.questions.length - 1;
-    const isBuild = q.type === 'build', isAtom = q.type === 'atom';
+    const type = types[q.type], isBuild = q.type === 'build', isAtom = q.type === 'atom', isEq = q.type === 'eq';
 
     $('#level-label').innerHTML = `<span class="lbl">${level.island.emoji} ${level.title} · </span>${qi + 1} / ${level.questions.length}`;
     const hardAtom = isAtom && (q.mode === 'build' || q.mode === 'ion') && state.tier >= 3;
@@ -883,17 +891,21 @@
     $('#boss-bar').hidden = true;
     $('#mascot').classList.toggle('boss', boss);
     $('#check-btn').disabled = false;
-    $('#reveal-btn').hidden = isBuild || isAtom;
-    $('#count-btn').hidden = isAtom;
-    $('#equation').hidden = isBuild || isAtom;
+    $('#reveal-btn').hidden = !isEq;
+    $('#count-btn').hidden = !isEq && !isBuild;
+    $('#equation').hidden = !isEq;
     $('#workshop').hidden = !isBuild;
     $('#atomlab').hidden = !isAtom;
+    $('#exercice').hidden = !type;
     document.body.classList.toggle('atom-q', isAtom);
     $('#equation').innerHTML = '';
     $('#workshop').innerHTML = '';
     $('#atomlab').innerHTML = '';
+    $('#exercice').innerHTML = '';
 
-    if (isBuild) {
+    if (type) {
+      state.elements = [];
+    } else if (isBuild) {
       state.slots = q.atoms.map(([el]) => ({ el, placed: null }));
       state.elements = [...new Set(q.atoms.map(a => a[0]))];
     } else if (isAtom) {
@@ -908,7 +920,10 @@
     }
 
     showScreen('game');
-    if (isBuild) buildWorkshop();
+    if (type) {
+      $('#game-legend').innerHTML = '';
+      type.build($('#exercice'), q);
+    } else if (isBuild) buildWorkshop();
     else if (isAtom) buildAtomLab();
     else {
       $('#game-legend').innerHTML = state.elements
@@ -916,11 +931,13 @@
         (state.expert ? `<span class="legend-item"><span class="charm-chip plus">+</span><span class="charm-chip minus">−</span> breloques de charge</span>` : '');
       buildEquation();
     }
-    if (isAtom) $('#counter').hidden = true;
+    if (type || isAtom) $('#counter').hidden = true;
     else { buildCounter(); update(true); }
     setHintLabel();
 
-    if (isAtom && q.tuto === 1) {
+    if (type) {
+      say(boss ? '👑 <b>Le boss de l\'île !</b> Réponds avant la fin du chrono pour gagner une couronne bonus.' : 'À toi de jouer ! Réponds, puis touche <b>✓</b>.', boss ? 'oh' : 'normal');
+    } else if (isAtom && q.tuto === 1) {
       say(save.tuto && save.tuto['coach-p1'] ? q.clue : 'Ouvrons un atome ! 🔍 Je te guide 👇');
     } else if (isAtom && q.note) {
       say(q.note, 'oh');
@@ -993,6 +1010,7 @@
       { sel: '#check-btn', txt: 'Ton atome est prêt : touche <b>✓</b> ! 🎉', wait: () => state.busy },
     ],
   };
+  Object.entries(types).forEach(([nom, type]) => { TUTOS[nom] = type.tuto; });
   function tutorial(kind) {
     // une cible peut réunir plusieurs morceaux : 'a|b' = le rectangle qui englobe a et b
     const parts = sel => sel.split('|').map(x => $(x)).filter(e => e && !e.hidden && e.getClientRects().length);
@@ -1870,9 +1888,19 @@
     say(msg, 'sad');
   }
 
+  function checkType(type) {
+    const { ok, neutre, msg } = type.check();
+    if (ok) { win(msg); return; }
+    if (neutre) { Sound.nope(); say(msg, 'oh'); return; }
+    state.wrong++;
+    Sound.error();
+    say(msg + (state.wrong >= 2 && !state.hintUsed ? ' Le bouton 💡 peut t\'aider.' : ''), 'sad');
+  }
+
   function check() {
     if (state.busy) return;
     Sound.init();
+    if (types[state.q.type]) { checkType(types[state.q.type]); return; }
     if (state.q.type === 'build') { checkBuild(); return; }
     if (state.q.type === 'atom') { checkAtom(); return; }
     const { L, R, qL, qR } = tally();
@@ -2021,10 +2049,23 @@
     setHintLabel();
   }
 
+  // types branchables : le rappel (gratuit), puis les indices (−1★ en tout)
+  function typeHint(type) {
+    const step = state.hintStep++;
+    if (step === 0) showRappel(type.rappel(state.q));
+    else {
+      state.hintUsed = true;
+      Sound.pop(2);
+      say(type.hint(step - 1), 'oh');
+    }
+    setHintLabel();
+  }
+
   function hint() {
     if (state.busy) return;
     Sound.init();
-    if (state.q.type === 'build') buildHint();
+    if (types[state.q.type]) typeHint(types[state.q.type]);
+    else if (state.q.type === 'build') buildHint();
     else if (state.q.type === 'atom') atomHint();
     else eqHint();
   }
@@ -2098,15 +2139,18 @@
     await sleep(900);
   }
 
-  async function win() {
+  async function win(msg) {
     const mine = state, q = state.q;
-    const isBuild = q.type === 'build', isAtom = q.type === 'atom';
+    const type = types[q.type], isBuild = q.type === 'build', isAtom = q.type === 'atom';
     state.busy = true;
     $('#check-btn').disabled = true;
     const crown = !!bossTimer;      // chrono encore en cours
     stopBoss();
 
-    if (isBuild) {
+    if (type) {
+      say(msg, 'happy');
+      await sleep(700);
+    } else if (isBuild) {
       say(`Magnifique ! Tu as fabriqué une molécule de <b>${q.name}</b> 🎉`, 'happy');
       await glowMolecule();
     } else if (isAtom) {
@@ -2123,7 +2167,7 @@
     Sound.win();
     $$('#equation .jewel').forEach((j, k) => { j.style.setProperty('--cd', (k * 50) + 'ms'); j.classList.remove('celebrate'); void j.offsetWidth; j.classList.add('celebrate'); });
     const cols = (isAtom ? ['#ff5a76', '#4fb0ff', '#c9c3dc'] : state.elements.map(e => ELEMENTS[e].color)).concat(['#ff6fb5', '#ffd23f']);
-    const [cx, cy] = centerOf(isBuild ? $('#workshop .mol') : isAtom ? ($('#atom-stage') || $('#atomlab .meet')) : $('#scale'));
+    const [cx, cy] = centerOf(type ? $('#exercice') : isBuild ? $('#workshop .mol') : isAtom ? ($('#atom-stage') || $('#atomlab .meet')) : $('#scale'));
     FX.burst(cx, cy, { n: 60, speed: 12, size: [4, 9], colors: cols });
     FX.burst(innerWidth * .2, innerHeight * .6, { n: 30, speed: 13, size: [4, 8], colors: cols, spread: 1, angle: -Math.PI / 2.6 });
     FX.burst(innerWidth * .8, innerHeight * .6, { n: 30, speed: 13, size: [4, 8], colors: cols, spread: 1, angle: -Math.PI / 1.6 });
@@ -2160,19 +2204,19 @@
     ];
     if (items.length) { await discover(items); if (state !== mine) return; }
     if (unlocks.islands.length) { await regionReveal(unlocks.islands); if (state !== mine) return; }
-    const g = isBuild || isAtom ? 1 : state.species.map(s => s.coef).reduce(gcd);
+    const g = q.type !== 'eq' ? 1 : state.species.map(s => s.coef).reduce(gcd);
     showWin(stars, notes, g, crown, items.map(i => i.name), unlocks);
   }
 
   function showWin(stars, notes, g, crown, news, unlocks) {
     const modal = $('#win-modal');
-    const q = state.q, isBuild = q.type === 'build', isAtom = q.type === 'atom', t = state.target;
+    const q = state.q, type = types[q.type], isBuild = q.type === 'build', isAtom = q.type === 'atom', t = state.target;
     const titles = ['Bravo !', 'Super !', 'Génial !', 'Magnifique !', 'Bien joué !', 'Trop fort !'];
     if (save.name) titles.push(`Bravo ${save.name} !`, `Bien joué ${save.name} !`);
     $('.win-title', modal).textContent = crown ? 'Boss vaincu ! 👑' : titles[(Math.random() * titles.length) | 0];
     const side = s => state.species.filter(sp => sp.side === s)
       .map(sp => (sp.coef > 1 ? `<span class="c">${sp.coef}</span> ` : '') + formulaHTML(sp.str)).join(' + ');
-    $('#win-eq').innerHTML = isAtom
+    $('#win-eq').innerHTML = type ? type.winText(q) : isAtom
       ? (q.mode === 'meet' ? `<span class="meet-win">${beadIcon(q.el)}</span> <span class="c">${q.el}</span> = ${zName(t.p)}`
         : q.mode === 'who' ? `<span class="c">${zName(t.p)}</span> : n°${t.p}, donc ${t.p} protons`
         : q.mode === 'hands' ? `${zName(t.p)} : <span class="c">${state.answer}</span> main${state.answer > 1 ? 's' : ''}`
@@ -2190,7 +2234,7 @@
     $('#win-fact').textContent = ' ' + q.fact;
 
     const sceneHost = $('#win-scene');
-    const draw = () => sceneHost.innerHTML = isAtom ? `<div class="atom-win"><div class="scene art-scene atom-scene">${atomSVG(t.p, t.n, t.e, { slots: q.mode === 'hands' })}</div>${atomScene(q)}</div>` : isBuild ? `<div class="scene art-scene">${Compounds.art(q.formula)}</div>` : Scenes.render(q.scene);
+    const draw = () => sceneHost.innerHTML = type ? type.winScene(q) : isAtom ? `<div class="atom-win"><div class="scene art-scene atom-scene">${atomSVG(t.p, t.n, t.e, { slots: q.mode === 'hands' })}</div>${atomScene(q)}</div>` : isBuild ? `<div class="scene art-scene">${Compounds.art(q.formula)}</div>` : Scenes.render(q.scene);
     draw();
     sceneHost.onclick = () => { Sound.click(); draw(); };
 
@@ -2385,7 +2429,7 @@
           if (q.type === 'atom') save.atoms[atomKey(q)] = 1;
         }));
         ALL_COMPOUNDS.forEach(f => { save.collection[f] = 1; });
-        save.tuto = Object.fromEntries(['eq', 'ioneq', 'build', 'atom-meet', 'atom-build', 'atom-ion', 'atom-who', 'atom-hands'].map(k => [k, 1]));
+        save.tuto = Object.fromEntries(['eq', 'ioneq', 'build', 'atom-meet', 'atom-build', 'atom-ion', 'atom-who', 'atom-hands', ...Object.keys(types)].map(k => [k, 1]));
         save.v = 3;
         persist();
         location.reload();
@@ -2537,6 +2581,11 @@
     ids.forEach((id, i) => { if (!id || ids.indexOf(id) !== i) console.error(`Identifiant de question manquant ou en double : ${id}`); });
     LEVELS.forEach((level, li) => level.questions.forEach((q, qi) => {
       const bad = msg => console.error(`${level.id}, question ${qi + 1} (${q.id}) : ${msg}`);
+      if (types[q.type]) {
+        const erreur = types[q.type].verifie(q);
+        if (erreur) bad(erreur);
+        return;
+      }
       if (q.type === 'atom') {
         const Z = zOf(q.el);
         if (Z < 1) bad('élément inconnu ' + q.el);

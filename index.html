@@ -74,6 +74,7 @@
       <div id="equation" class="equation"></div>
       <div id="workshop" class="workshop" hidden></div>
       <div id="atomlab" class="atomlab" hidden></div>
+      <div id="exercice" class="exercice" hidden></div>
 
       <div id="counter" class="counter" hidden></div>
 
@@ -191,6 +192,8 @@
   <script src="scenes.js"></script>
   <script src="compounds.js"></script>
   <script src="levels.js"></script>
+  <script>window.TYPES = {};</script>
+  <script src="types/choix.js"></script>
   <script src="game.js"></script>
   <script>
     if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js');
