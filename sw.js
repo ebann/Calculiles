@@ -7,6 +7,7 @@ const FILES = [
   "scenes.js",
   "compounds.js",
   "levels.js",
+  "types/choix.js",
   "game.js",
   "manifest.webmanifest",
   "icons/icon-192.png",
