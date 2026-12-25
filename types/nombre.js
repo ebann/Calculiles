@@ -89,14 +89,11 @@ window.TYPES.nombre = ({ $, $$, Sound, shake, etat }) => {
   // les écouteurs sont posés une fois pour toute la partie : ils n'agissent que pendant un exercice « nombre »
   const actif = () => etat() && etat().q.type === 'nombre' && !$('#screen-game').hidden;
   // un bouton touché à la souris ne garde pas le focus : Entrée recliquerait dessus au lieu de valider
-  document.addEventListener('click', e => { if (e.detail && actif() && document.activeElement.matches('button')) document.activeElement.blur(); });
+  document.addEventListener('click', e => { if (e.detail && actif() && document.activeElement.matches('button') && !document.activeElement.closest('.modal')) document.activeElement.blur(); });
   document.addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey || !actif()) return;
-    const bouton = document.activeElement.closest('button'), dessus = $('.modal:not([hidden]), #tuto:not([hidden]), #discover:not([hidden])');
-    if (dessus) {
-      if (e.key === 'Enter' && bouton && !dessus.contains(bouton)) e.preventDefault();      // pas d'indice payant derrière le rappel
-      return;
-    }
+    if ($('.modal:not([hidden]), #tuto:not([hidden]), #discover:not([hidden])')) return;
+    const bouton = document.activeElement.closest('button');
     if (e.key === 'Enter') {
       if (bouton && !e.repeat) return;      // le navigateur clique déjà sur le bouton qui a le focus
       e.preventDefault();
