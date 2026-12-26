@@ -568,7 +568,7 @@
     });
     const codes = [...QUESTIONS.map(q => q.code), ...Object.values(DEFIS).flatMap(d => Object.values(d).flatMap(Object.keys))];
     codes.forEach((c, i) => {
-      if (!/^[A-Z]\d\d$/.test(c) || codes.indexOf(c) !== i) console.error(`Code « ${c} » : absent, mal formé ou en double`);
+      if (!/^([A-Z]\d\d|D\d{3})$/.test(c) || codes.indexOf(c) !== i) console.error(`Code « ${c} » : absent, mal formé ou en double`);
     });
     LEVELS.filter(l => l.bossTime && l.questions.length).forEach(l => {
       const q = l.questions[l.questions.length - 1], erreur = q.type === 'nombre' ? types.nombre.verifieBoss(q) : `un boss est de type « nombre », pas « ${q.type} »`;
