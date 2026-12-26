@@ -15,7 +15,7 @@ La clé de sauvegarde (`calculiles.v1`) et le nom du cache hors-ligne (`calculil
 - **Boss** de chaque île = un **coffre à cadenas à code** : la bonne réponse est la combinaison ; le coffre s'ouvre et libère des pierres précieuses.
 
 ### Mascotte
-**Pépite**, une petite pierre précieuse rose, à facettes, avec des yeux et des joues.
+**Pépite**, une petite pépite d'or, toute bosselée, avec des yeux et des joues roses.
 
 Elle se présente en 3 bulles à la première visite, puis demande le prénom.
 

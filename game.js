@@ -573,7 +573,7 @@
   /* =========================================================
      MASCOTTE
      ========================================================= */
-  // Pépite : une pierre rose à facettes. Les yeux, les sourcils et la bouche changent avec l'humeur.
+  // Pépite : un bloc d'or brut, tout cabossé. Les yeux, les sourcils et la bouche changent avec l'humeur.
   const TRAIT = 'fill="none" stroke="#3a1d4d" stroke-width="4" stroke-linecap="round"';
   const yeux = (rx, ry) => [36, 64].map(x => `<ellipse cx="${x}" cy="48" rx="${rx}" ry="${ry}" fill="#3a1d4d"/><circle cx="${x + 2}" cy="${48 - ry * .4}" r="${rx * .42}" fill="#fff"/>`).join('');
   const VISAGES = {
@@ -583,13 +583,17 @@
     oh: `<g class="m-eyes">${yeux(6.5, 9)}</g><path d="M29 34 Q36 28 42 33 M71 34 Q64 28 58 33" ${TRAIT}/><ellipse cx="50" cy="66" rx="5" ry="6.5" fill="#3a1d4d"/>`,
   };
   const visage = mood => (VISAGES[mood] || VISAGES.normal) + '<ellipse cx="25" cy="58" rx="6" ry="4" fill="#d6246f" opacity=".45"/><ellipse cx="75" cy="58" rx="6" ry="4" fill="#d6246f" opacity=".45"/>';
+  const BLOC = 'M17 36 L27 19 L43 21 L55 9 L73 14 L80 29 L92 39 L88 59 L93 70 L79 84 L62 82 L47 91 L29 84 L23 72 L8 63 L12 47Z';
   // petit : en pion, un contour blanc la détache du décor
-  const pepite = (mood = 'normal', petit = false) => `${petit ? '<path d="M30 20 H70 L90 45 L50 88 L10 45Z" fill="#fff" stroke="#fff" stroke-width="24" stroke-linejoin="round"/>' : '<ellipse cx="50" cy="96" rx="20" ry="3" fill="rgba(60,40,20,.2)"/>'}
-    <g class="m-body"><path d="M30 20 H70 L90 45 L50 88 L10 45Z" fill="#ff86b9" stroke="#e2508f" stroke-width="13" stroke-linejoin="round"/>
-      <path d="M30 20 H70 L90 45 L50 88 L10 45Z" fill="#ff86b9" stroke="#ff86b9" stroke-width="7" stroke-linejoin="round"/>
-      <path d="M29 18 H71 L62 32 H38Z" fill="#ffd9ea"/><path d="M27 19 L36 33 L9 43Z" fill="#ffb9d6"/><path d="M73 19 L64 33 L91 43Z" fill="#ff9fc8"/><path d="M9 48 L36 72 L49 88Z" fill="#ff9fc8"/><path d="M91 48 L64 72 L51 88Z" fill="#f26aa4"/>
+  const pepite = (mood = 'normal', petit = false) => `${petit ? `<path d="${BLOC}" fill="#fff" stroke="#fff" stroke-width="22" stroke-linejoin="round"/>` : '<ellipse cx="50" cy="97" rx="26" ry="3" fill="rgba(60,40,20,.2)"/>'}
+    <g class="m-body" stroke-linejoin="round"><path d="${BLOC}" fill="#ffd21f" stroke="#a8690a" stroke-width="12"/><path d="${BLOC}" fill="#ffd21f" stroke="#ffd21f" stroke-width="6"/>
+      <g stroke-width="5"><path d="M88 59 L93 70 L79 84 L62 82 L47 91 L29 84 L23 72 L42 77 L58 71 L76 74Z" fill="#e8920c" stroke="#e8920c"/><path d="M80 29 L92 39 L88 59 L82 47Z M8 63 L12 47 L19 58 L23 72Z" fill="#f7b10f" stroke="#f7b10f"/>
+      <path d="M17 36 L27 19 L43 21 L32 31Z M55 9 L73 14 L69 23 L54 20Z" fill="#fff3a3" stroke="#fff3a3"/></g>
+      <path d="M43 21 L55 9 L54 20Z M73 14 L80 29 L69 23Z M47 91 L42 77 L58 71 L62 82Z" fill="#ffe25e"/>
+      <path d="M21 32 L28 23" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <path d="M86 6 Q87 15 96 16 Q87 17 86 26 Q85 17 76 16 Q85 15 86 6Z M10 74 Q11 80 17 81 Q11 82 10 88 Q9 82 3 81 Q9 80 10 74Z" fill="#fff" stroke="#e0a020"/>
       <g class="m-face">${visage(mood)}</g>
-      <path class="m-crown" d="M32 16 L35 -1 L43 8 L50 -5 L57 8 L65 -1 L68 16Z" fill="#ffd23f" stroke="#c4932c" stroke-width="2" stroke-linejoin="round"/></g>`;
+      <path class="m-crown" d="M32 16 L35 -1 L43 8 L50 -5 L57 8 L65 -1 L68 16Z" fill="#ff86b9" stroke="#b8286a" stroke-width="2"/></g>`;
   const PION = `<svg viewBox="0 0 100 100" aria-hidden="true">${pepite('normal', true)}</svg>`;
   function say(html, mood = 'normal') {
     const b = $('#bubble'), m = $('#mascot');
