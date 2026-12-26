@@ -173,7 +173,6 @@ Règles du jeu à connaître :
 - Un défi `choix` mélange ses choix à chaque tirage, et `ok` suit la bonne réponse. Un choix faux n'a pas de message particulier.
 - Un piège égal à la bonne réponse est ignoré. Un piège à virgule ne sert que si le pavé a la touche `,`. Calculer les décimaux en dixièmes entiers, et diviser à la fin.
 - Une lettre qui remplace un nombre s'écrit en italique, dans l'énoncé comme dans les choix. Dans le Marché des Proportions, une formule s'écrit avec des mots : prix = 5 + 2 × tours.
-- Les codes vont de D01 à D99 pour la Crique des Nombres, de D100 à D199 pour les Ruines des Lettres, de D200 à D299 pour le Marché des Proportions.
 - Notions qui ont des défis : fraction d'une quantité, soustraire un relatif, priorités, les douze notions de l'étape 5e des Ruines des Lettres et les onze notions de l'étape 5e du Marché des Proportions.
 
 ## 5. Plan de travail conseillé
