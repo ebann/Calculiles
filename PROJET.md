@@ -38,7 +38,7 @@ Une île par grand domaine du programme. Dans chaque île, les **étapes montent
 |---|---|---|---|---|---|
 | 💎 La Crique des Nombres | nombres | relatifs (+ et −), fractions (comparer, + et −), priorités, multiples et diviseurs, carrés et cubes | relatifs et fractions (× et ÷), puissances d'exposant positif, racine carrée (définition, encadrement) | fractions irréductibles, facteurs premiers, exposants négatifs et notation scientifique, équations x² = a | rubis |
 | 🗿 Les Ruines des Lettres | calcul littéral | motifs, formules, écrire et remplacer une lettre, réduire, développer et factoriser avec des nombres simples, tester une égalité, équations ax = c et x + b = c | développer, factoriser, équations ax + b = c et ax + b = cx + d | double distributivité, identités remarquables, équations produit nul, inéquations | émeraudes |
-| ⚖️ Le Marché des Proportions | proportions, fonctions | proportionnalité, pourcentages, échelles, vitesse moyenne, tableaux de valeurs, graphiques | ratios, quatrième proportionnelle, hausses et baisses en %, formule et graphique d'une grandeur en fonction d'une autre | image et antécédent, fonctions linéaires et affines | saphirs |
+| ⚖️ Le Marché des Proportions | proportions, fonctions | proportionnalité, pourcentages, échelles, vitesse moyenne, tableaux de valeurs, formules simples écrites avec des mots, graphiques faits de points | ratios, quatrième proportionnelle, hausses et baisses en %, formules avec une lettre et courbes d'une grandeur en fonction d'une autre | image et antécédent, fonctions linéaires et affines | saphirs |
 | 📐 Les Pyramides des Formes | géométrie | repérage, angles et parallèles, triangles, symétrie centrale, parallélogrammes, aires et volumes | Pythagore, droite des milieux, translations, pyramides et cônes | Thalès, trigonométrie (cosinus, sinus, tangente), vecteurs, boule | diamants |
 | 🎡 La Fête du Hasard | données, hasard | diagrammes, fréquences, moyenne, premières probabilités | moyenne pondérée, médiane, étendue, probabilités (évènement contraire, deux épreuves) | quartiles, boites à moustaches, probabilités (réunion et intersection) | améthystes |
 | 🗼 Le Phare des Algorithmes (bonus) | algorithmique | blocs façon Scratch à remettre dans l'ordre, boucles « répéter n fois » | conditions, variables | conditions composées, boucles « répéter jusqu'à » | le collier final |
@@ -95,6 +95,22 @@ Pas en 5e : multiplier ou diviser des relatifs, multiplier ou diviser des fracti
 
 Pas en 5e : les équations ax + b = c (4e).
 
+### Notions du Marché, étape 5e
+
+- Passer d'une quantité à une autre avec × 2, × 3 ou une addition.
+- Reconnaitre une situation proportionnelle, dans une phrase ou dans des prix affichés.
+- Passer par la valeur pour 1, puis utiliser le coefficient.
+- Prendre un pourcentage d'un nombre, et trouver un pourcentage.
+- Utiliser l'échelle d'une carte, dans les deux sens.
+- Calculer une vitesse moyenne ou une distance, avec des demi-heures aussi.
+- Remplir un tableau de valeurs avec une formule simple, et reconnaitre la bonne formule. Le programme de 5e le demande déjà. L'île s'ouvre en même temps que les Ruines : la formule s'écrit avec des mots (prix = 5 + 2 × tours), jamais avec une lettre.
+- Lire et placer un point dans un graphique.
+- Reconnaitre la proportionnalité sur un graphique : les points sont alignés avec 0.
+
+Les nombres tombent juste et se calculent de tête : aucune question ne demande de produit en croix.
+
+Pas en 5e : la quatrième proportionnelle, les ratios, les hausses et les baisses en % (4e), les fonctions linéaires (3e).
+
 ### Classe à l'accueil
 
 L'accueil demande le prénom, pas la classe : tout le monde commence en 5e.
@@ -146,7 +162,7 @@ Règles du jeu à connaître :
 - La première question d'une notion se manipule ou part d'une scène dessinée. Un choix ou un calcul convient quand aucun geste ne s'y prête.
 - `RAPPELS` range le rappel des notions dont toutes les questions prennent le même.
 - Une lettre qui tient la place d'un nombre s'écrit en italique, pour ne pas confondre x et ×. `calcul('3n + 2')` le fait seul ; dans une phrase, on écrit `<i>n</i>`. Un nom de question ou de notion et un `fact` n'acceptent pas de HTML : la lettre y reste droite.
-- Les dessins de la Crique sont dans `dessins.js`. Ceux de chaque autre île ont leur fichier et leur style dans `dessins/` (`lettres.js`, `lettres.css`) : ils complètent `DESSINS.table` avec les petites fonctions de `DESSINS.aides`.
+- Les dessins de la Crique sont dans `dessins.js`. Ceux de chaque autre île ont leur fichier et leur style dans `dessins/` (`lettres.js`, `lettres.css`, `proportions.js`, `proportions.css`) : ils complètent `DESSINS.table` avec les petites fonctions de `DESSINS.aides`.
 - Quand toutes les questions d'une notion sont réussies, sa pierre est notée dans `save.collection`. L'écrin écrit le nom de la notion sous la pierre. Elle ne se perd jamais, même si la notion reçoit d'autres questions.
 - Chaque notion a sa pierre : `coupe` donne la forme, `teinte` la couleur (`#rrggbb`). Une coupe ne sert qu'une fois par île, et les teintes d'une île restent dans la même famille. `PIERRES` donne le nom de la pierre de chaque île.
 - Une pierre a trois états, notés dans `save.collection[<notion>]` : 1 brute, 2 taillée, 3 sertie. L'état ne baisse jamais. Le jeu emploie partout ces trois mots (`ETATS`).
@@ -167,12 +183,13 @@ Règles du jeu à connaître :
 - Un défi se gagne avec 3 bonnes réponses du premier coup, sans indice (`SERIE`). Le rappel est permis. Une question ratée se termine, ne compte pas, et une autre arrive.
 - Les défis ne donnent pas de pièces : les pièces récompensent la justesse sur le chemin, la pierre montre la maîtrise.
 - `window.DEFIS` range les recettes par notion puis par niveau (`moyen`, `difficile`). `defis.js` contient celles de la Crique des Nombres et les outils communs (`window.OUTILS_DEFIS`). Chaque autre île a son fichier dans `defis/`, chargé après `defis.js` et avant `game.js`, et ajouté à `FILES` dans `sw.js`. Une recette tire ses nombres au hasard et renvoie une question. Il en faut au moins 3 par niveau, toutes différentes : une série les utilise toutes avant d'en reprendre une.
-- L'énoncé ne donne jamais la méthode. Moyen : le même savoir, sans dessin, sauf une figure qui fait partie de l'énoncé, comme un tableau à lire. Difficile : à l'envers, ou en plusieurs étapes.
+- L'énoncé ne donne jamais la méthode. Moyen : le même savoir, sans dessin, sauf une figure qui fait partie de l'énoncé, comme un tableau ou un graphique à lire. Difficile : à l'envers, ou en plusieurs étapes.
 - Le titre et le rappel viennent de la notion. Le type est `nombre`, sauf mention.
+- Les fichiers de `defis/` prennent `mesures` et `formes` dans `OUTILS_DEFIS` : un nombre reste collé à son unité, et `nombre` et `choix` écrivent les deux formes de question.
 - Un défi `choix` mélange ses choix à chaque tirage, et `ok` suit la bonne réponse. Un choix faux n'a pas de message particulier.
 - Un piège égal à la bonne réponse est ignoré. Un piège à virgule ne sert que si le pavé a la touche `,`. Calculer les décimaux en dixièmes entiers, et diviser à la fin.
-- Une lettre qui remplace un nombre s'écrit en italique, dans l'énoncé comme dans les choix.
-- Notions qui ont des défis : fraction d'une quantité, soustraire un relatif, priorités, et les douze notions de l'étape 5e des Ruines des Lettres.
+- Une lettre qui remplace un nombre s'écrit en italique, dans l'énoncé comme dans les choix. Dans le Marché des Proportions, une formule s'écrit avec des mots : prix = 5 + 2 × tours.
+- Notions qui ont des défis : fraction d'une quantité, soustraire un relatif, priorités, les douze notions de l'étape 5e des Ruines des Lettres et les onze notions de l'étape 5e du Marché des Proportions.
 
 ## 5. Plan de travail conseillé
 
@@ -211,6 +228,21 @@ Règles du jeu à connaître :
      - `gauche.x` : le nombre de pierres, de 1 à 4. `gauche.n` et `droite.n` : les poids, de 0 à 20. La réponse n'est pas écrite : le type la calcule. Pas de champ `dessin`, le type dessine la scène.
      - Premier temps : enlever autant de chaque côté, ou partager, jusqu'à garder une seule pierre. L'égalité change, mais le calcul de droite n'est jamais fait : `x = 12 − 5`. Un geste impossible ne compte pas comme une erreur. Second temps : donner la masse.
      - Pour un coach : `.bl-scene`, `.bl-compteur`, `.bl-pas`, `.bl-gestes`, `.bl-commandes`, et `.bl-masse`, présent dès que la pierre est seule.
+   - `dessin: { graphe: { x: { nom: 'jour', min: 0, max: 5, pas: 1 }, y: { nom: 'paniers', min: 0, max: 60, pas: 10 }, points: [[1, 20], [2, 50]] } }` affiche un graphique, même dans un défi. Il fait partie de l'énoncé : son `aria-label` lit tous ses points. 7 traits au plus par axe ; `relies: true` relie les points dans l'ordre écrit.
+   - `window.graphe` (`dessins.js`) trace tous les graphiques. Un dessin nommé s'en sert aussi :
+     - `graphe({ x, y, points, relies }, { l: 320, h: 160, police: 13, rayon: 5.5 })` rend un morceau de SVG de `l` sur `h`, sans la balise `<svg>`. Le second paramètre est facultatif, comme chacun de ses champs. Trois petits graphiques côte à côte : `<g transform="translate(108 20)">${graphe(g, { l: 104, h: 120, police: 11, rayon: 4 })}</g>`.
+     - `graphe.repere(g, taille)` → `{ xs, ys, gauche, droite, haut, bas, px, py }` : `px(v)` et `py(v)` donnent la place d'une valeur, pour ajouter une flèche ou une règle. Même `taille` que le graphique.
+     - `graphe.suivi(g, [9, 20], taille, valeurs)` : un point plus gros et ses deux pointillés ; avec `valeurs: true`, ses deux nombres s'affichent sur les axes.
+     - `graphe.litGraphe(g)` : le texte à voix haute. Un dessin nommé qui fait partie de l'énoncé le donne en troisième : `'mon-dessin': [160, () => graphe(g), graphe.litGraphe(g)]`.
+     - `graphe.verifie(g)` → un message d'erreur, ou null.
+   - Type `graphique` (`types/graphique.js`) : on touche un point, ou on en place un. Une question : `{ id, type: 'graphique', mode: 'lire' | 'placer', name, texte, x, y, points, relies, rep: [12, 30], indices, rappel, fact }`.
+     - `x`, `y`, `points` et `relies` s'écrivent comme dans `{ graphe }`. `rep` est le point attendu.
+     - `lire` : au moins 3 points, et la réponse en est un. `placer` : `points` montre des exemples, et la réponse est sur un croisement libre.
+     - Les pointillés vont du point choisi aux axes, sans les valeurs : elles s'affichent à la victoire. Les messages d'erreur viennent du type.
+     - Pour demander un nombre lu sur un graphique : type `nombre` avec un dessin `{ graphe }`.
+     - Chaque mode a son tuto, montré une fois (`tutoKind`). Les axes ne sont expliqués qu'au premier des deux.
+     - Pour un coach : `.gr-cadre`, `.gr-lire`, `.gr-placer`, et `.gr-bouton`, qui a `aria-pressed="true"` quand le point est choisi.
+   - `types/croisement.js` n'est pas un type : `croisement(svg, evenement, xs, ys)` donne le croisement d'un quadrillage le plus proche du doigt, sous la forme `[rang dans xs, rang dans ys]`. `xs` et `ys` sont la place des traits dans le `viewBox`. Le zoom et le défilement sont pris en compte.
    - `dessins.js` range les illustrations des types `choix`, `nombre` et `tableau`. `dessin: '<nom>'` montre la sienne entre l'énoncé et la réponse. `verifie` signale un nom inconnu.
      - `dessin: { tableau: [['Tours', '1', '2'], ['Prix (pièces)', '4', '7']] }` affiche un tableau de valeurs, même dans un défi. Il fait partie de l'énoncé : son `aria-label` lit toutes ses valeurs (`'?'` se lit « inconnu »).
      - **Un dessin montre la situation et ne donne jamais la réponse** : ni résultat écrit, ni balance penchée, ni coffre différent des autres.

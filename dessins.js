@@ -1,4 +1,5 @@
-/* Les illustrations des questions : `dessin: '<nom>'` dans levels.js, ou `dessin: { tableau: [[titre, valeurs…], …] }`.
+/* Les illustrations des questions : `dessin: '<nom>'` dans levels.js, ou `dessin: { tableau: [[titre, valeurs…], …] }`,
+   ou `dessin: { graphe: { x, y, points } }`.
    Chaque dessin montre la situation, jamais la réponse. La classe « gagne » lance l'animation de fin :
    ce qui porte « ds-apres » n'apparaît qu'à ce moment, à la place de « ds-avant ».
    Toutes les animations sont en CSS (style.css, « dessins ») : elles s'arrêtent si l'appareil demande moins de mouvement. */
@@ -21,7 +22,7 @@
     <g class="ds-fleau"><path d="M70 21 H250 V27 H70Z" fill="#ffd23f" stroke="${E}" stroke-width="2"/>${[[72, g], [248, d]].map(([x, c], k) => `<g class="ds-plateau" style="transform-origin:${x}px 24px"><path d="M${x} 24 L${x - 40} 82 M${x} 24 L${x + 40} 82" stroke="${E}" stroke-width="2"/>${c}<path d="M${x - 46} 80 H${x + 46} Q${x + 30} 96 ${x} 96 Q${x - 30} 96 ${x - 46} 80Z" fill="#ffd23f" stroke="${E}" stroke-width="2"/>${txt(x, 92, noms[k], 13)}</g>`).join('')}</g><circle cx="160" cy="24" r="8" fill="#c23b2e" stroke="${E}" stroke-width="2"/>`;
   const fleche = (x, y1, y2, c) => { const p = y2 + (y1 < y2 ? -8 : 8), d = `M${x} ${y1} V${y2} M${x - 7} ${p} L${x} ${y2} L${x + 7} ${p}`; return `<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${d}" stroke="#1d3b4a" stroke-width="8"/><path d="${d}" stroke="${c}" stroke-width="4"/></g>`; };
 
-  // chaque dessin : [hauteur, contenu], pour une largeur de 320
+  // chaque dessin : [hauteur, contenu, lu], pour une largeur de 320 ; lu : son texte à voix haute, s'il fait partie de l'énoncé
   const DESSINS = {
     'deux-coffres': [112, () => balance(coffre(72, 80, .9) + etiquette(72, 72, '4,7 kg'), coffre(248, 80, .9) + etiquette(248, 72, '4,65 kg', 64))],
     'deux-sacs': [84, () => `<g class="ds-gauche">${sac(92, 78, '35', 1.15)}</g>${avant(txt(160, 56, '+', 30))}<g class="ds-droite">${sac(228, 78, '', 1.15)}${avant(txt(228, 63, 'autant', 16))}${apres(txt(228, 63, '35', 23))}</g>${[[30, 70], [160, 78], [292, 66], [46, 40], [278, 34]].map(([x, y], k) => rubis(x, y, .9, 'ds-brille', k)).join('')}`],
@@ -83,19 +84,66 @@
     return null;
   }
 
-  // → le dessin, ou '' si la question n'en a pas ; un { tableau } fait partie de l'énoncé, il se lit donc à voix haute
+  /* ---------- un graphique : { x: { nom, min, max, pas }, y: { nom, min, max, pas }, points: [[1, 20], …], relies } ----------
+     Une seule fonction les trace tous. Elle rend un morceau de SVG de taille.l sur taille.h, sans la balise <svg> :
+     on peut donc en poser plusieurs côte à côte. */
+  const nb = v => String(v).replace('-', '−').replace('.', ',');
+  const PRES = 1e-6, traits = ({ min, max, pas }) => Array.from({ length: Math.round((max - min) / pas) + 1 }, (_, k) => +(min + k * pas).toFixed(6));
+  const TAILLE = { l: 320, h: 160, police: 13, rayon: 5.5 };
+  const large = (v, police) => nb(v).length * police * .6;
+  // où tombent les choses : les quatre bords du quadrillage, les nombres de chaque axe (xs, ys), et la place d'une valeur (px, py)
+  function repere({ x, y }, taille) {
+    const { l, h, police } = { ...TAILLE, ...taille }, xs = traits(x), ys = traits(y);
+    const gauche = Math.max(...ys.map(v => large(v, police))) + 13, droite = l - Math.max(12, large(x.max, police) / 2 + 2), haut = police + 9, bas = h - 2 * police - 10;
+    return { xs, ys, gauche, droite, haut, bas,
+      px: v => gauche + (v - x.min) / (x.max - x.min) * (droite - gauche), py: v => bas - (v - y.min) / (y.max - y.min) * (bas - haut) };
+  }
+  function graphe(g, taille) {
+    const { h, police, rayon } = { ...TAILLE, ...taille }, { xs, ys, gauche, droite, haut, bas, px, py } = repere(g, taille), { points = [] } = g;
+    const mot = (x, y, t, cl, ancre) => `<text class="${cl}" x="${x}" y="${y}" text-anchor="${ancre}" font-size="${police}">${t}</text>`;
+    return `<g class="graphe"><rect class="gr-fond" x="${gauche}" y="${haut}" width="${droite - gauche}" height="${bas - haut}"/>
+      <path class="gr-grille" d="${xs.map(v => `M${px(v)} ${haut}V${bas + 4}`).join('')}${ys.map(v => `M${gauche - 4} ${py(v)}H${droite}`).join('')}"/>
+      <path class="gr-axes" d="M${gauche} ${bas}V4m-4 6l4-6l4 6M${gauche} ${bas}H${droite + 9}m-6-4l6 4l-6 4"/>
+      ${xs.map(v => mot(px(v), bas + police + 4, nb(v), 'gr-nombre', 'middle')).join('')}${ys.map(v => mot(gauche - 9, py(v) + police * .35, nb(v), 'gr-nombre', 'end')).join('')}
+      ${mot(gauche + 9, police - 1, texte(g.y.nom), 'gr-nom', 'start')}${mot(droite, h - 4, texte(g.x.nom), 'gr-nom', 'end')}
+      ${g.relies ? `<path class="gr-ligne" d="M${points.map(([a, b]) => `${px(a)} ${py(b)}`).join('L')}"/>` : ''}${points.map(([a, b]) => `<circle class="gr-point" cx="${px(a)}" cy="${py(b)}" r="${rayon}"/>`).join('')}</g>`;
+  }
+  // un point plus gros, relié aux deux axes par des pointillés ; valeurs : ses deux nombres s'affichent sur les axes
+  function suivi(g, [a, b], taille, valeurs) {
+    const { police, rayon } = { ...TAILLE, ...taille }, { gauche, bas, px, py } = repere(g, taille), x = px(a), y = py(b);
+    const valeur = (v, cx, cy) => `<rect x="${cx - large(v, police) / 2 - 4}" y="${cy - police * .63}" width="${large(v, police) + 8}" height="${police * 1.26}" rx="5"/><text x="${cx}" y="${cy + police * .35}" text-anchor="middle" font-size="${police}">${nb(v)}</text>`;
+    return `<g class="gr-suivi"><path d="M${x} ${y}V${bas}M${x} ${y}H${gauche}"/>${valeurs ? `<g class="gr-valeurs">${valeur(a, x, bas + police * .65 + 4)}${valeur(b, gauche - 9 - large(b, police) / 2, y)}</g>` : ''}<circle cx="${x}" cy="${y}" r="${rayon + 3}"/></g>`;
+  }
+  const lit = (g, [a, b], lien = ' ') => `${texte(g.x.nom)}${lien}${nb(a)}, ${texte(g.y.nom)}${lien}${nb(b)}`;
+  const litAxes = ({ x, y }) => `Axe du bas : ${texte(x.nom)}, de ${nb(x.min)} à ${nb(x.max)}. Axe de gauche : ${texte(y.nom)}, de ${nb(y.min)} à ${nb(y.max)}.`;
+  const litGraphe = g => `Graphique. ${litAxes(g)} Points${g.relies ? ' reliés' : ''} : ${g.points.map(p => lit(g, p)).join(' ; ')}.`;
+  // → un message si le graphique ne se lit pas sur un téléphone, sinon null
+  function verifieGraphe(g) {
+    for (const [axe, nom] of [[g.x, 'du bas'], [g.y, 'de gauche']]) {
+      if (!axe || !axe.nom || !texte(axe.nom)) return `l'axe ${nom} n'a pas de nom`;
+      if (![axe.min, axe.max, axe.pas].every(Number.isFinite) || axe.pas <= 0) return `l'axe ${nom} a une borne illisible, ou un pas nul ou négatif`;
+      const n = (axe.max - axe.min) / axe.pas;
+      if (n < 1 - PRES || Math.abs(n - Math.round(n)) > PRES) return `l'axe ${nom} : l'écart entre min et max n'est pas un multiple du pas`;
+      if (Math.round(n) > 6) return `l'axe ${nom} a plus de 7 traits`;
+    }
+    const dedans = (v, { min, max }) => Number.isFinite(v) && v >= min && v <= max;
+    if (!Array.isArray(g.points) || !g.points.every(p => Array.isArray(p) && p.length === 2 && dedans(p[0], g.x) && dedans(p[1], g.y))) return 'un point du graphique est mal écrit ou hors du repère';
+    return null;
+  }
+  window.graphe = Object.assign(graphe, { repere, suivi, lit, litAxes, litGraphe, verifie: verifieGraphe });
+
+  // → le dessin, ou '' si la question n'en a pas ; un { tableau } ou un { graphe } fait partie de l'énoncé, il se lit donc à voix haute
   window.dessin = (nom, gagne) => {
     const cl = gagne ? ' gagne' : '';
     if (nom && nom.tableau) {
       const lu = nom.tableau.map(([titre, ...cases]) => `${texte(titre)} : ${cases.map(c => texte(c) === '?' ? 'inconnu' : texte(c)).join(', ')}.`).join(' ');
       return `<div class="dessin ds-tableau${cl}" role="img" aria-label="Tableau. ${lu}">${tableau(nom.tableau)}</div>`;
     }
-    if (!DESSINS[nom]) return '';
-    const [h, contenu] = DESSINS[nom];
-    return `<svg class="dessin ds-${nom}${cl}" viewBox="0 0 320 ${h}" aria-hidden="true">${contenu()}</svg>`;
+    const [h, contenu, lu] = nom && nom.graphe ? [TAILLE.h, () => graphe(nom.graphe), litGraphe(nom.graphe)] : DESSINS[nom] || [];
+    if (!contenu) return '';
+    return `<svg class="dessin ds-${nom.graphe ? 'graphe' : nom}${cl}" viewBox="0 0 320 ${h}" ${lu ? `role="img" aria-label="${lu}"` : 'aria-hidden="true"'}>${contenu()}</svg>`;
   };
-  window.dessin.existe = nom => nom && nom.tableau ? !verifieTableau(nom.tableau) : typeof nom === 'string' && nom in DESSINS;
   // → un message si le dessin d'une question ne peut pas s'afficher, sinon null
-  window.dessin.erreur = nom => !nom || window.dessin.existe(nom) ? null : nom.tableau ? verifieTableau(nom.tableau) : `dessin inconnu « ${typeof nom === 'string' ? nom : JSON.stringify(nom)} »`;
+  window.dessin.erreur = nom => !nom || (typeof nom === 'string' && nom in DESSINS) ? null : nom.tableau ? verifieTableau(nom.tableau) : nom.graphe ? verifieGraphe(nom.graphe) : `dessin inconnu « ${typeof nom === 'string' ? nom : JSON.stringify(nom)} »`;
   Object.assign(window.dessin, { tableau, long, verifieTableau, texte });
 })();
