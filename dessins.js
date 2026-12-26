@@ -1,5 +1,4 @@
-/* Les illustrations des questions : `dessin: '<nom>'` dans levels.js. Ici, celles de la Crique ;
-   chaque île suivante a son fichier dans dessins/, qui complète la même table (window.DESSINS).
+/* Les illustrations des questions : `dessin: '<nom>'` dans levels.js.
    Chaque dessin montre la situation, jamais la réponse. La classe « gagne » lance l'animation de fin :
    ce qui porte « ds-apres » n'apparaît qu'à ce moment, à la place de « ds-avant ».
    Toutes les animations sont en CSS (style.css, « dessins ») : elles s'arrêtent si l'appareil demande moins de mouvement. */
@@ -61,6 +60,7 @@
     achats: [96, () => `<g class="ds-achat" style="--k:0"><g transform="translate(50 6)"><path d="M-28 6 L-10 0 L8 6 L28 0 V44 L8 50 L-10 44 L-28 50Z" fill="#f3d899" stroke="${E}" stroke-width="2.5" stroke-linejoin="round"/><path d="M-10 0 V44 M8 6 V50" stroke="${E}" stroke-width="1.5" opacity=".5"/><path d="M-20 38 Q-6 14 6 28 T20 14" stroke="#c23b2e" stroke-width="3" stroke-dasharray="6 5" fill="none"/></g></g>${etiquette(42, 80, '3', 26)}${piece(66, 78)}
       ${txt(100, 42, '+', 24)}${[0, 1, 2, 3].map(k => `<g transform="translate(${138 + k * 48} 0)"><g class="ds-achat" style="--k:${k + 1}"><path d="M-5 32 H5 L3 62 H-3Z" fill="#8a5a3c" stroke="${E}" stroke-width="2"/><g class="ds-flamme" style="--k:${k}"><path d="M0 4 Q14 18 8 28 Q0 36 -8 28 Q-14 18 0 4Z" fill="#ff8f3f"/><path d="M0 14 Q7 22 4 28 Q0 32 -4 28 Q-7 22 0 14Z" fill="#ffe56b"/></g></g>${etiquette(-7, 80, '5', 24)}${piece(14, 78, 7)}</g>`).join('')}`],
   };
+  // ici, les dessins de la Crique ; chaque autre île a son fichier dans dessins/, qui complète la même table
   window.DESSINS = { table: DESSINS, aides: { E, txt, etiquette, avant, apres, piece, rubis, coffre, sac, balance } };
 
   // → le dessin, ou '' si la question n'en a pas
