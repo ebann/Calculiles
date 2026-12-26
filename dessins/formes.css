@@ -1,0 +1,48 @@
+/* Calculîles — le mouvement des dessins des Pyramides des Formes (dessins/formes.js).
+   Les classes ds-pose, ds-trait et ds-feuillage viennent de dessins/lettres.css, ds-fanion de dessins/proportions.css, les autres classes communes de style.css. */
+.dessin .ds-tourne { transform-box: view-box; transform-origin: var(--o); }
+.dessin .ds-remue { transform-origin: var(--o); animation: dsRemue 2.6s ease-in-out infinite; }
+.dessin .ds-oreille { transform-origin: 0 100%; animation: dsOreille 3.2s ease-in-out infinite; }
+.dessin .ds-soleil { animation: dsTourneRond 24s linear infinite; }
+.dessin .ds-cime { animation: dsRemue 5s calc(var(--k) * -1.3s) ease-in-out infinite; }
+.dessin .ds-appel { animation: dsAppel 1.8s ease-out infinite; }
+.dessin .ds-aiguille { animation: dsAiguille 5s ease-in-out infinite; }
+.dessin .ds-rayon-large { animation: dsBrille 3s ease-in-out infinite; }
+.dessin .ds-trottine { animation: dsTrottine 7s linear infinite; }
+.dessin .ds-martele { transform-origin: 0 100%; animation: dsMartele 1.4s ease-in-out infinite; }
+.dessin .ds-penche { transform-box: view-box; transform-origin: 56px 88px; transform: skewX(-36.87deg); }
+.dessin .ds-recule { transform-box: view-box; transform-origin: 0 0; }
+.dessin .ds-anneau { opacity: 0; }
+
+/* le plan se lit : il prend plus de hauteur que les autres dessins */
+@media (min-width: 601px) { .exercice .ds-chameau-plan { max-height: 36dvh; } }
+
+/* deux bâtons attachés par leur milieu : ils s'ouvrent et se referment, --s donne leur sens */
+.dessin .ds-baton { transform-box: view-box; transform-origin: 0 0; transform: rotate(calc(var(--s) * 28deg)); animation: dsBaton 6s ease-in-out infinite; }
+.dessin .ds-ouvert-un, .dessin .ds-ouvert-deux { opacity: 0; }
+
+.gagne .ds-tourne { animation: dsTourne var(--d, 1.2s) var(--t, .3s) cubic-bezier(.45, .1, .3, 1) both; }
+.gagne .ds-recule { animation: dsRecule 1.6s .2s ease-in-out both; }
+.gagne .ds-penche { animation: dsDebout 1.2s .4s cubic-bezier(.4, 1.2, .5, 1) both; }
+.gagne .ds-anneau { animation: dsAnneau .7s calc(.2s + var(--k) * .4s) ease-out both; }
+.gagne .ds-baton { animation: dsBatonFin 3s ease-in-out both; }
+.gagne .ds-ouvert-un { animation: dsOuvertUn 3s linear both; }
+.gagne .ds-ouvert-deux { animation: dsOuvertDeux 3s linear both; }
+.gagne .ds-couche { animation: dsCouche .5s calc(.5s + var(--k) * .5s) cubic-bezier(.3, 1.5, .5, 1) both; }
+
+@keyframes dsRemue { from, to { transform: rotate(-5deg); } 50% { transform: rotate(6deg); } }
+@keyframes dsOreille { 0%, 70%, 100% { transform: none; } 76%, 88% { transform: rotate(-24deg); } 82%, 94% { transform: rotate(10deg); } }
+@keyframes dsTourneRond { to { transform: rotate(360deg); } }
+@keyframes dsAppel { from { transform: scale(1); opacity: .7; } to { transform: scale(2.4); opacity: 0; } }
+@keyframes dsAiguille { 0%, 20% { transform: none; } 70%, 100% { transform: rotate(180deg); } }
+@keyframes dsTrottine { from { transform: translateX(110px); } to { transform: translateX(-240px); } }
+@keyframes dsMartele { 50% { transform: rotate(-16deg); } }
+@keyframes dsTourne { to { transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--a, 0deg)); } }
+@keyframes dsRecule { to { transform: translate(18px, 40px) scale(.142); } }
+@keyframes dsDebout { to { transform: none; } }
+@keyframes dsAnneau { from { opacity: 0; transform: scale(.75) rotate(var(--a)); } to { opacity: 1; transform: none; } }
+@keyframes dsCouche { to { transform: translateY(calc(var(--k) * -7px)); } }
+@keyframes dsBaton { from, to { transform: rotate(calc(var(--s) * 20deg)); } 50% { transform: rotate(calc(var(--s) * 66deg)); } }
+@keyframes dsBatonFin { 15%, 48% { transform: rotate(calc(var(--s) * 28deg)); } 68%, 100% { transform: rotate(calc(var(--s) * 50deg)); } }
+@keyframes dsOuvertUn { 15% { opacity: 0; } 24%, 45% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes dsOuvertDeux { 68% { opacity: 0; } 78%, 100% { opacity: 1; } }
