@@ -1,0 +1,31 @@
+/* Calculîles — le mouvement des dessins du Marché des Proportions (dessins/proportions.js).
+   Les classes ds-pose, ds-va, ds-part, ds-trait et ds-feuillage viennent de dessins/lettres.css, les autres classes communes de style.css. */
+.dessin .ds-deroule, .dessin .ds-monte, .dessin .ds-glisse, .dessin .ds-reduit { transform-box: fill-box; }
+.dessin .ds-deroule { transform-origin: 0 50%; transform: scaleX(0); }
+.dessin .ds-monte { transform-origin: 50% 100%; transform: scaleY(.12); }
+.dessin .ds-glisse { transform: translateX(var(--x)); }
+.dessin .ds-reduit { transform-box: view-box; transform-origin: 0 0; }
+.dessin .ds-fanion { transform-origin: 0 50%; animation: dsFanion 2.4s calc(var(--k) * -.7s) ease-in-out infinite; }
+.dessin .ds-tangue { transform-origin: 50% 100%; animation: dsBalance 3.4s ease-in-out infinite; }
+.dessin .ds-cheval { animation: dsNage 1.8s calc(var(--k) * -.45s) ease-in-out infinite; }
+
+.gagne .ds-cloche { animation: dsCloche .7s .1s ease-in both; }
+.gagne .ds-deroule { animation: dsDeroule 1.1s .2s ease-out both; }
+.gagne .ds-monte { animation: dsMonte .9s calc(.3s + var(--k) * .3s) ease-out both; }
+.gagne .ds-glisse { animation: dsGlisse .6s .1s ease-in-out both; }
+.gagne .ds-reduit { animation: dsReduit .7s .1s ease-in-out both; }
+.gagne .ds-avance { animation: dsAvance var(--d, 2.4s) .3s linear both; }
+.gagne .ds-roue { animation: dsRoue var(--d, 2.4s) .3s linear both; }
+.gagne .ds-vide { animation: dsVide .5s calc(.3s + var(--k) * .8s) ease-in both; }
+.gagne .ds-manege { animation: dsManege 1.6s .2s linear 2 both; }
+
+@keyframes dsFanion { from, to { transform: skewY(-5deg); } 50% { transform: skewY(6deg); } }
+@keyframes dsCloche { 40% { transform: translateY(-12px); opacity: 1; } to { transform: translateY(-34px); opacity: 0; } }
+@keyframes dsDeroule { to { transform: none; } }
+@keyframes dsMonte { to { transform: none; } }
+@keyframes dsGlisse { to { transform: none; } }
+@keyframes dsReduit { to { transform: scale(var(--s)); } }
+@keyframes dsAvance { to { transform: translateX(var(--x)); } }
+@keyframes dsRoue { to { transform: rotate(var(--a)); } }
+@keyframes dsVide { to { opacity: 0; } }
+@keyframes dsManege { to { transform: translateX(var(--x)); } }

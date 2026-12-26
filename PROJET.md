@@ -38,7 +38,7 @@ Une île par grand domaine du programme. Dans chaque île, les **étapes montent
 |---|---|---|---|---|---|
 | 💎 La Crique des Nombres | nombres | relatifs (+ et −), fractions (comparer, + et −), priorités, multiples et diviseurs, carrés et cubes | relatifs et fractions (× et ÷), puissances d'exposant positif, racine carrée (définition, encadrement) | fractions irréductibles, facteurs premiers, exposants négatifs et notation scientifique, équations x² = a | rubis |
 | 🗿 Les Ruines des Lettres | calcul littéral | motifs, formules, écrire et remplacer une lettre, réduire, développer et factoriser avec des nombres simples, tester une égalité, équations ax = c et x + b = c | développer, factoriser, équations ax + b = c et ax + b = cx + d | double distributivité, identités remarquables, équations produit nul, inéquations | émeraudes |
-| ⚖️ Le Marché des Proportions | proportions, fonctions | proportionnalité, pourcentages, échelles, vitesse moyenne, tableaux de valeurs, graphiques | ratios, quatrième proportionnelle, hausses et baisses en %, formule et graphique d'une grandeur en fonction d'une autre | image et antécédent, fonctions linéaires et affines | saphirs |
+| ⚖️ Le Marché des Proportions | proportions, fonctions | proportionnalité, pourcentages, échelles, vitesse moyenne, tableaux de valeurs, formules simples écrites avec des mots, graphiques faits de points | ratios, quatrième proportionnelle, hausses et baisses en %, formules avec une lettre et courbes d'une grandeur en fonction d'une autre | image et antécédent, fonctions linéaires et affines | saphirs |
 | 📐 Les Pyramides des Formes | géométrie | repérage, angles et parallèles, triangles, symétrie centrale, parallélogrammes, aires et volumes | Pythagore, droite des milieux, translations, pyramides et cônes | Thalès, trigonométrie (cosinus, sinus, tangente), vecteurs, boule | diamants |
 | 🎡 La Fête du Hasard | données, hasard | diagrammes, fréquences, moyenne, premières probabilités | moyenne pondérée, médiane, étendue, probabilités (évènement contraire, deux épreuves) | quartiles, boites à moustaches, probabilités (réunion et intersection) | améthystes |
 | 🗼 Le Phare des Algorithmes (bonus) | algorithmique | blocs façon Scratch à remettre dans l'ordre, boucles « répéter n fois » | conditions, variables | conditions composées, boucles « répéter jusqu'à » | le collier final |
@@ -95,6 +95,22 @@ Pas en 5e : multiplier ou diviser des relatifs, multiplier ou diviser des fracti
 
 Pas en 5e : les équations ax + b = c (4e).
 
+### Notions du Marché, étape 5e
+
+- Passer d'une quantité à une autre avec × 2, × 3 ou une addition.
+- Reconnaitre une situation proportionnelle, dans une phrase ou dans des prix affichés.
+- Passer par la valeur pour 1, puis utiliser le coefficient.
+- Prendre un pourcentage d'un nombre, et trouver un pourcentage.
+- Utiliser l'échelle d'une carte, dans les deux sens.
+- Calculer une vitesse moyenne ou une distance, avec des demi-heures aussi.
+- Remplir un tableau de valeurs avec une formule simple, et reconnaitre la bonne formule. Le programme de 5e le demande déjà. L'île s'ouvre en même temps que les Ruines : la formule s'écrit avec des mots (prix = 5 + 2 × tours), jamais avec une lettre.
+- Lire et placer un point dans un graphique.
+- Reconnaitre la proportionnalité sur un graphique : les points sont alignés avec 0.
+
+Les nombres tombent juste et se calculent de tête : aucune question ne demande de produit en croix.
+
+Pas en 5e : la quatrième proportionnelle, les ratios, les hausses et les baisses en % (4e), les fonctions linéaires (3e).
+
 ### Classe à l'accueil
 
 L'accueil demande le prénom, pas la classe : tout le monde commence en 5e.
@@ -146,7 +162,7 @@ Règles du jeu à connaître :
 - La première question d'une notion se manipule ou part d'une scène dessinée. Un choix ou un calcul convient quand aucun geste ne s'y prête.
 - `RAPPELS` range le rappel des notions dont toutes les questions prennent le même.
 - Une lettre qui tient la place d'un nombre s'écrit en italique, pour ne pas confondre x et ×. `calcul('3n + 2')` le fait seul ; dans une phrase, on écrit `<i>n</i>`. Un nom de question ou de notion et un `fact` n'acceptent pas de HTML : la lettre y reste droite.
-- Les dessins de la Crique sont dans `dessins.js`. Ceux de chaque autre île ont leur fichier et leur style dans `dessins/` (`lettres.js`, `lettres.css`) : ils complètent `DESSINS.table` avec les petites fonctions de `DESSINS.aides`.
+- Les dessins de la Crique sont dans `dessins.js`. Ceux de chaque autre île ont leur fichier et leur style dans `dessins/` (`lettres.js`, `lettres.css`, `proportions.js`, `proportions.css`) : ils complètent `DESSINS.table` avec les petites fonctions de `DESSINS.aides`.
 - Quand toutes les questions d'une notion sont réussies, sa pierre est notée dans `save.collection`. L'écrin écrit le nom de la notion sous la pierre. Elle ne se perd jamais, même si la notion reçoit d'autres questions.
 - Chaque notion a sa pierre : `coupe` donne la forme, `teinte` la couleur (`#rrggbb`). Une coupe ne sert qu'une fois par île, et les teintes d'une île restent dans la même famille. `PIERRES` donne le nom de la pierre de chaque île.
 - Une pierre a trois états, notés dans `save.collection[<notion>]` : 1 brute, 2 taillée, 3 sertie. L'état ne baisse jamais. Le jeu emploie partout ces trois mots (`ETATS`).
