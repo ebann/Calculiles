@@ -37,10 +37,10 @@ Une île par grand domaine du programme. Dans chaque île, les **étapes montent
 | Île | Domaine | Étape 5e | Étape 4e | Étape 3e | Trésor |
 |---|---|---|---|---|---|
 | 💎 La Crique des Nombres | nombres | relatifs (+ et −), fractions (comparer, + et −), priorités, multiples et diviseurs, carrés et cubes | relatifs et fractions (× et ÷), puissances d'exposant positif, racine carrée (définition, encadrement) | fractions irréductibles, facteurs premiers, exposants négatifs et notation scientifique, équations x² = a | rubis |
-| 🌴 La Jungle des Lettres | calcul littéral | formules, substitution, distributivité simple, équations ax = c et x + b = c | développer, factoriser, équations ax + b = c et ax + b = cx + d | double distributivité, identités remarquables, équations produit nul, inéquations | émeraudes |
-| 🌊 La Baie des Proportions | proportions, fonctions | proportionnalité, pourcentages, échelles, vitesse moyenne, tableaux de valeurs, graphiques | ratios, quatrième proportionnelle, hausses et baisses en %, formule et graphique d'une grandeur en fonction d'une autre | image et antécédent, fonctions linéaires et affines | saphirs |
-| 🏛️ Le Temple des Formes | géométrie | repérage, angles et parallèles, triangles, symétrie centrale, parallélogrammes, aires et volumes | Pythagore, droite des milieux, translations, pyramides et cônes | Thalès, trigonométrie (cosinus, sinus, tangente), vecteurs, boule | diamants |
-| 🍀 La Grotte du Hasard | données, hasard | diagrammes, fréquences, moyenne, premières probabilités | moyenne pondérée, médiane, étendue, probabilités (évènement contraire, deux épreuves) | quartiles, boites à moustaches, probabilités (réunion et intersection) | améthystes |
+| 🗿 Les Ruines des Lettres | calcul littéral | formules, substitution, distributivité simple, équations ax = c et x + b = c | développer, factoriser, équations ax + b = c et ax + b = cx + d | double distributivité, identités remarquables, équations produit nul, inéquations | émeraudes |
+| ⚖️ Le Marché des Proportions | proportions, fonctions | proportionnalité, pourcentages, échelles, vitesse moyenne, tableaux de valeurs, graphiques | ratios, quatrième proportionnelle, hausses et baisses en %, formule et graphique d'une grandeur en fonction d'une autre | image et antécédent, fonctions linéaires et affines | saphirs |
+| 📐 Les Pyramides des Formes | géométrie | repérage, angles et parallèles, triangles, symétrie centrale, parallélogrammes, aires et volumes | Pythagore, droite des milieux, translations, pyramides et cônes | Thalès, trigonométrie (cosinus, sinus, tangente), vecteurs, boule | diamants |
+| 🎡 La Fête du Hasard | données, hasard | diagrammes, fréquences, moyenne, premières probabilités | moyenne pondérée, médiane, étendue, probabilités (évènement contraire, deux épreuves) | quartiles, boites à moustaches, probabilités (réunion et intersection) | améthystes |
 | 🗼 Le Phare des Algorithmes (bonus) | algorithmique | blocs façon Scratch à remettre dans l'ordre, boucles « répéter n fois » | conditions, variables | conditions composées, boucles « répéter jusqu'à » | le collier final |
 
 Le tableau suit le [programme de mathématiques du cycle 4](https://www.education.gouv.fr/bo/2026/Hebdo10/MENE2602912A) (annexe 2, Bulletin officiel n° 10 du 5 mars 2026) pour les trois classes. Une notion absente du programme n'y entre pas : ni PGCD, ni homothéties.
@@ -103,7 +103,7 @@ Dans `game.js`, sauf mention :
 - **Sauvegarde** : identifiants de question permanents (ne jamais réutiliser un id publié), champ `v` de version, `open` pour ne jamais reverrouiller ce qui a été ouvert.
 - **Étoiles** : 3 − indice payant − (2 erreurs ou plus), minimum 1.
 - **Boss** : chrono, diadème, jamais de défaite (`startBoss`, `stopBoss`).
-- **Carte** (`renderMap`) : un parchemin aux bords abîmés (`parchemin`), dessiné à l'encre (`ENCRE`). Une île ouverte est en couleurs, une île fermée reste couleur papier. Routes en tirets rouges, pâles vers une île fermée, X rouge sur la dernière île, noms sur des rubans. Îles en taches, brouillard + nuage endormi, déblocage par `after: '<id d'étape>'`, écran « ☀️ Nouvelle île découverte ! » (`regionReveal`), boussole, baleine, bateau. Deux mises en page : `wide` (ordinateur) et `tall` (téléphone).
+- **Carte** (`renderMap`) : un parchemin aux bords abîmés (`parchemin`), dessiné à l'encre (`ENCRE`). Une île ouverte est en couleurs, une île fermée reste couleur papier. Routes en tirets rouges, pâles vers une île fermée, X rouge sur la dernière île, noms sur des rubans. Îles en taches, brouillard + nuage endormi, déblocage par `after: '<id d'étape>'`, écran « ☀️ Nouvelle île découverte ! » (`regionReveal`), boussole, galion, bateau. Deux mises en page : `wide` (ordinateur) et `tall` (téléphone).
 - **Chemin d'une île** (`showIsland`) : pierres, panneaux d'étape, décor emoji par île (`PATH_DECO`), ⛵ Départ / 🏰 arrivée, pion qui saute (`hop`).
 - **Transitions** zoom (`vt`, View Transitions API), intro sous les nuages, remise à zéro du zoom à chaque écran.
 - **Mascotte** (`say` + humeurs), bulle qui se déplie.
@@ -134,7 +134,7 @@ Dans `game.js`, sauf mention :
 - Chaque notion a sa pierre : `coupe` donne la forme (`COUPES` et `DESSINS`, dans `game.js`), `teinte` la couleur. Une coupe ne sert qu'une fois par île, et les teintes d'une île restent dans la même famille. `PIERRES` donne le nom de la pierre de chaque île.
 - Une pierre qui a des défis passe par trois états, notés dans `save.collection[<notion>]` : 1 brute, 2 taillée, 3 brillante. L'état ne baisse jamais. Sans défi, la pierre garde son dessin fini.
 - `selfTest` signale une question ou un défi mal écrit, un code absent ou en double, une question rangée dans aucune île ou dans deux, sans notion ou de notion inconnue, une notion sans question, et une pierre sans dessin ou déjà prise dans l'île.
-- Dans `game.js` : `MAP` et `LINKS` placent les îles, `DECOR` dessine leur décor sur la carte, `PATH_DECO` celui de leur chemin.
+- Dans `game.js` : `MAP` et `LINKS` placent les îles, `DECOR` dessine leur décor sur la carte, `PATH_DECO` celui de leur chemin. Le nom et le décor d'une île ont toujours un rapport avec ses maths.
 
 ### Les défis
 

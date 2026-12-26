@@ -275,7 +275,7 @@
      Une île sans question reste sous les nuages. */
   const ISLANDS = [
     { id: 'nombres', name: 'La Crique des Nombres', short: 'Nombres', emoji: '💎', color: '#f0587a', land: '#a8dc7c', bossTime: 120,
-      about: 'Relatifs, fractions et puissances, au bord de l\'eau et des rubis.',
+      about: 'Relatifs, fractions et puissances, dans une crique de pirates.',
       stages: { '5e': [
         'nombres-5e-01', 'nombres-5e-02', 'nombres-5e-03',
         'nombres-5e-04', 'nombres-5e-05', 'nombres-5e-06', 'nombres-5e-07', 'nombres-5e-08', 'nombres-5e-09', 'nombres-5e-10', 'nombres-5e-11',
@@ -283,14 +283,14 @@
         'nombres-5e-19', 'nombres-5e-20', 'nombres-5e-21', 'nombres-5e-22',
         'nombres-5e-23', 'nombres-5e-24',
       ] } },
-    { id: 'lettres', name: 'La Jungle des Lettres', short: 'Lettres', emoji: '🌴', color: '#1f9d5a', land: '#7ccf6d', bossTime: 120, after: 'nombres-5e',
-      about: 'Des lettres se cachent dans les calculs, sous les feuilles d\'émeraude.', stages: {} },
-    { id: 'proportions', name: 'La Baie des Proportions', short: 'Proportions', emoji: '🌊', color: '#2f86e0', land: '#a5e0b8', bossTime: 120, after: 'nombres-5e',
-      about: 'Pourcentages, vitesses et graphiques, entre les vagues et les saphirs.', stages: {} },
-    { id: 'formes', name: 'Le Temple des Formes', short: 'Formes', emoji: '🏛️', color: '#8a7bd0', land: '#c9dba0', bossTime: 120, after: 'lettres-5e',
-      about: 'Angles, triangles et volumes, autour d\'un temple en diamant.', stages: {} },
-    { id: 'hasard', name: 'La Grotte du Hasard', short: 'Hasard', emoji: '🍀', color: '#a55fe0', land: '#8fd48a', bossTime: 120, after: 'proportions-5e',
-      about: 'Moyennes et probabilités, parmi les trèfles et les améthystes.', stages: {} },
+    { id: 'lettres', name: 'Les Ruines des Lettres', short: 'Lettres', emoji: '🗿', color: '#1f9d5a', land: '#7ccf6d', bossTime: 120, after: 'nombres-5e',
+      about: 'Des lettres gravées dans la pierre cachent des nombres.', stages: {} },
+    { id: 'proportions', name: 'Le Marché des Proportions', short: 'Proportions', emoji: '⚖️', color: '#2f86e0', land: '#a5e0b8', bossTime: 120, after: 'nombres-5e',
+      about: 'Prix, pourcentages et graphiques, entre les étals.', stages: {} },
+    { id: 'formes', name: 'Les Pyramides des Formes', short: 'Formes', emoji: '📐', color: '#8a7bd0', land: '#efd592', bossTime: 120, after: 'lettres-5e',
+      about: 'Angles, triangles et volumes, au pied des pyramides.', stages: {} },
+    { id: 'hasard', name: 'La Fête du Hasard', short: 'Hasard', emoji: '🎡', color: '#a55fe0', land: '#8fd48a', bossTime: 120, after: 'proportions-5e',
+      about: 'Moyennes et probabilités, entre la grande roue et les dés.', stages: {} },
     { id: 'algo', name: 'Le Phare des Algorithmes', short: 'Algorithmes', emoji: '🗼', color: '#e8892b', land: '#cfe09a', bossTime: 120, after: 'hasard-5e',
       about: 'Des blocs à remettre dans l\'ordre pour rallumer le phare.', stages: {} },
   ];
