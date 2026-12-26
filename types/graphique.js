@@ -116,7 +116,7 @@ window.TYPES.graphique = ({ $, $$, Sound, shake, etat, save }) => {
     },
     rappel: q => q.rappel,
     hint: step => { const { indices } = etat().q; return indices[Math.min(step, indices.length - 1)]; },
-    winText: q => `Réponse : <span class="c">${graphe.lit(q, q.rep)}</span>`,
+    winText: q => `Réponse : <span class="c">${graphe.lit(q, q.rep, '\u00a0: ')}</span>`,
     winScene: q => `<div class="scene choix-scene"><svg class="dessin gagne" viewBox="0 0 320 160" aria-hidden="true">${graphe(q)}${graphe.suivi(q, q.rep, {}, true)}</svg></div>`,
     // chaque mode montre son geste une fois ; les axes ne sont expliqués qu'au premier des deux
     tutos: {

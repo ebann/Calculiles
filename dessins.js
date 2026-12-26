@@ -114,7 +114,7 @@
     const valeur = (v, cx, cy) => `<rect x="${cx - large(v, police) / 2 - 4}" y="${cy - police * .63}" width="${large(v, police) + 8}" height="${police * 1.26}" rx="5"/><text x="${cx}" y="${cy + police * .35}" text-anchor="middle" font-size="${police}">${nb(v)}</text>`;
     return `<g class="gr-suivi"><path d="M${x} ${y}V${bas}M${x} ${y}H${gauche}"/>${valeurs ? `<g class="gr-valeurs">${valeur(a, x, bas + police * .65 + 4)}${valeur(b, gauche - 9 - large(b, police) / 2, y)}</g>` : ''}<circle cx="${x}" cy="${y}" r="${rayon + 3}"/></g>`;
   }
-  const lit = (g, [a, b]) => `${texte(g.x.nom)} ${nb(a)}, ${texte(g.y.nom)} ${nb(b)}`;
+  const lit = (g, [a, b], lien = ' ') => `${texte(g.x.nom)}${lien}${nb(a)}, ${texte(g.y.nom)}${lien}${nb(b)}`;
   const litAxes = ({ x, y }) => `Axe du bas : ${texte(x.nom)}, de ${nb(x.min)} à ${nb(x.max)}. Axe de gauche : ${texte(y.nom)}, de ${nb(y.min)} à ${nb(y.max)}.`;
   const litGraphe = g => `Graphique. ${litAxes(g)} Points${g.relies ? ' reliés' : ''} : ${g.points.map(p => lit(g, p)).join(' ; ')}.`;
   // → un message si le graphique ne se lit pas sur un téléphone, sinon null
