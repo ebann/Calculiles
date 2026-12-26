@@ -72,19 +72,19 @@
         D300: () => {
           const { a, b } = tire(() => ({ a: ent(-9, 9), b: ent(-9, 9) }), x => x.a && x.b && x.a !== x.b);
           return nombre(a, `Un coffre est au point ${point(a, b)}. Quelle est son abscisse ?`,
-            ['L\'abscisse se lit sur l\'axe horizontal.'],
+            ['L\'abscisse se lit sur l\'axe horizontal.', 'C\'est le premier nombre entre les parenthèses.'],
             [[b, 'Ça, c\'est l\'<b>ordonnée</b>.'], [-a, 'Regarde bien le <b>signe</b>.']], MOINS);
         },
         D301: () => {
           const { a, b } = differents(() => ent(2, 9));
           return nombre(-a, `Tu pars du point ${point(0, 0)}. Tu avances de ${a} carreaux vers la gauche, puis de ${b} vers le haut : quelle est ton abscisse ?`,
-            ['Aller à gauche change-t-il l\'abscisse ou l\'ordonnée ?'],
+            ['Aller à gauche change-t-il l\'abscisse ou l\'ordonnée ?', 'Tu pars de 0 : de quel côté de 0 arrives-tu ?'],
             [[a, 'À gauche de 0, l\'abscisse est <b>négative</b>.'], [b, 'Ça, c\'est l\'<b>ordonnée</b>.']], MOINS);
         },
         D302: () => {
           const { a, b, c } = tire(() => ({ a: ent(-9, 9), b: ent(-5, 9), c: ent(2, 9) }), x => x.a && x.b && x.a !== x.b);
           return nombre(b - c, `Tu es au point ${point(a, b)}. Tu descends de ${c} carreaux : quelle est ton ordonnée maintenant ?`,
-            ['Descendre change seulement le second nombre.'],
+            ['Descendre change seulement le second nombre.', `Pars de ${nb(b)} et descends de ${c} : où arrives-tu ?`],
             [[b + c, 'Tu <b>descends</b> : l\'ordonnée diminue.'], [a - c, 'Descendre change l\'<b>ordonnée</b>, le second nombre.'], [b, 'Ça, c\'est ton ordonnée <b>avant</b> de descendre.']], MOINS);
         },
       },
@@ -98,14 +98,14 @@
         D304: () => {
           const { a, b, c, d } = tire(() => ({ a: ent(2, 9), b: ent(2, 9), c: ent(-9, 9), d: ent(-9, 9) }), x => x.c && x.d && x.c !== x.d && x.c !== x.a);
           return nombre(c - a, `Du trésor T, tu avances de ${a} carreaux vers la droite et de ${b} vers le bas. Tu arrives au point ${point(c, d)} : quelle est l'abscisse de T ?`,
-            ['Reviens en arrière depuis le point d\'arrivée.'],
+            ['Reviens en arrière depuis le point d\'arrivée.', `Pars de ${nb(c)} et recule de ${a} carreaux vers la gauche.`],
             [[c + a, 'Pour retrouver T, il faut aller <b>vers la gauche</b>.'], [d + b, 'Ça, c\'est l\'<b>ordonnée</b> de T.'], [c, 'Ça, c\'est l\'abscisse du point d\'<b>arrivée</b>.']], MOINS);
         },
         D305: () => {
           const a = ent(-9, -1), b = ent(-9, -1), c = ent(1, 9), d = ent(1, 9);
-          return nombre(2 * (c - a + d - b), `ABCD est un rectangle, avec A${point(a, b)}, B${point(c, b)} et C${point(c, d)}. Combien de carreaux mesure son périmètre ?`,
+          return nombre(2 * (c - a + d - b), `Un carreau mesure 1 cm de côté. ABCD est un rectangle, avec A${point(a, b)}, B${point(c, b)} et C${point(c, d)}. Quel est son périmètre ?`,
             ['Cherche d\'abord la longueur AB, puis la longueur BC.', 'Un rectangle a deux fois chaque côté.'],
-            [[c - a + d - b, 'Un rectangle a <b>quatre</b> côtés.'], [(c - a) * (d - b), 'Ça, c\'est l\'<b>aire</b>.']]);
+            [[c - a + d - b, 'Un rectangle a <b>quatre</b> côtés.'], [(c - a) * (d - b), 'Ça, c\'est l\'<b>aire</b>.']], { unite: 'cm' });
         },
       },
     },
@@ -115,19 +115,19 @@
         D306: () => {
           const k = ent(5, 60);
           return nombre(k, `Un demi-tour de centre O envoie A sur A′. OA mesure ${nb(k / 2)} m : combien mesure AA′ ?`,
-            ['O est le milieu de [AA′].'],
+            ['O est le milieu de [AA′].', 'Compare la longueur de A à O et celle de O à A′.'],
             [[k / 2, 'Ça, c\'est <b>la moitié</b> du chemin.'], [k / 4, 'OA est déjà <b>la moitié</b> du chemin.']], { unite: 'm', ...VIRGULE });
         },
         D307: () => {
           const k = tire(() => ent(11, 99), x => x % 10);
           return nombre(k / 10, `Un segment mesure ${nb(k / 10)} cm. On lui fait faire un demi-tour autour d'un point O : combien mesure son image ?`,
-            ['Un demi-tour déplace la figure sans la déformer.'],
+            ['Un demi-tour déplace la figure sans la déformer.', 'L\'image se superpose exactement au segment.'],
             [[k / 5, 'Le segment <b>tourne</b>, il ne grandit pas.'], [k / 20, 'Le segment <b>tourne</b>, il ne rétrécit pas.']], { unite: 'cm', ...VIRGULE });
         },
         D308: () => {
           const { a, b } = tire(() => ({ a: ent(-9, 9), b: ent(-9, 9) }), x => x.a && x.b && Math.abs(x.a) !== Math.abs(x.b));
           return nombre(-a, `Un demi-tour a pour centre le point ${point(0, 0)}. Quelle est l'abscisse de l'image du point ${point(a, b)} ?`,
-            [`Le point ${point(0, 0)} est le milieu entre le point et son image.`],
+            [`Le point ${point(0, 0)} est le milieu entre le point et son image.`, 'Si un point est à droite de 0, où est son image ?'],
             [[a, 'Le point passe de <b>l\'autre côté</b> du centre.'], [b, 'On demande l\'<b>abscisse</b>, le premier nombre.'], [-b, 'Ça, c\'est l\'<b>ordonnée</b> de l\'image.']], MOINS);
         },
       },
@@ -142,7 +142,7 @@
           const { a, b, e, g } = tire(() => ({ a: ent(-9, 9), b: ent(-9, 9), e: ent(-9, 9), g: ent(-9, 9) }),
             x => x.a * x.b * x.e * x.g && x.a !== x.e && x.b !== x.g && x.a + x.e && (x.a + x.e) % 2 === 0 && (x.b + x.g) % 2 === 0);
           return nombre((a + e) / 2, `Un demi-tour envoie le point A${point(a, b)} sur le point A′${point(e, g)}. Quelle est l'abscisse du centre ?`,
-            ['Où est le centre par rapport à A et à A′ ?'],
+            ['Où est le centre par rapport à A et à A′ ?', `Cherche le nombre juste au milieu de ${nb(a)} et ${nb(e)}.`],
             [[a + e, 'Le centre est au <b>milieu</b> : il manque une étape.'], [(b + g) / 2, 'Ça, c\'est l\'<b>ordonnée</b> du centre.'], [Math.abs(a - e) / 2, 'Ça, c\'est la moitié de l\'<b>écart</b>. Pars de A.']], MOINS);
         },
         D311: () => {
@@ -159,20 +159,20 @@
         D312: () => {
           const a = angle();
           return nombre(a, `Deux galeries parallèles sont coupées par un couloir. Un angle mesure ${a}° : combien mesure son angle alterne-interne ?`,
-            ['Que sait-on de deux angles alternes-internes quand les droites sont parallèles ?'],
+            ['Que sait-on de deux angles alternes-internes quand les droites sont parallèles ?', 'Sont-ils égaux, ou font-ils 180° ensemble ?'],
             [[180 - a, PAS_PLAT], [90 - a, 'Il n\'y a pas d\'angle droit ici.']], DEGRES);
         },
         D313: () => {
           const a = angle();
           return nombre(a, `Une corde coupe deux poutres parallèles. Un angle mesure ${a}° : combien mesure son angle correspondant ?`,
-            ['Cherche l\'angle placé pareil sur l\'autre poutre.'],
+            ['Cherche l\'angle placé pareil sur l\'autre poutre.', 'Fais glisser une poutre sur l\'autre : que devient l\'angle ?'],
             [[180 - a, PAS_PLAT]], DEGRES);
         },
         D314: () => {
-          const a = ent(35, 85), e = parmi([0, 0, 1, 2, 3]), reponses = ['ils sont parallèles', 'prolongés, ils se coupent'];
+          const a = ent(35, 85), e = parmi([0, ent(5, 15)]), reponses = ['ils sont parallèles', 'prolongés, ils se coupent'];
           const [juste, faux] = e ? reponses.reverse() : reponses;
           return choix(juste, [faux], `Une corde coupe deux murs droits. Deux angles ${parmi(['alternes-internes', 'correspondants'])} mesurent ${a}° et ${a + e}° : que peut-on dire des murs ?`,
-            ['Compare les deux mesures.']);
+            ['Compare les deux mesures.', 'Avec des droites parallèles, ces angles seraient égaux.']);
         },
       },
       difficile: {
@@ -194,7 +194,7 @@
         D317: () => {
           const b = ent(30, 80), e = ent(2, 25), a = b + e;
           return nombre(e, `Une corde coupe deux droites. Deux angles correspondants mesurent ${a}° et ${b}°. De combien faut-il agrandir le plus petit pour que les droites soient parallèles ?`,
-            ['Comment doivent être les deux angles si les droites sont parallèles ?'],
+            ['Comment doivent être les deux angles si les droites sont parallèles ?', `Cherche l'écart entre ${a}° et ${b}°.`],
             [[180 - a - b, 'Les deux angles doivent être <b>égaux</b>.'], [a, 'Ça, c\'est la mesure à atteindre. De combien faut-il l\'<b>agrandir</b> ?']], DEGRES);
         },
       },
@@ -205,19 +205,19 @@
         D318: () => {
           const { a, b } = tire(() => ({ a: ent(20, 100), b: ent(20, 100) }), x => x.a + x.b <= 160 && x.a + x.b !== 90);
           return nombre(180 - a - b, `Deux angles d'un triangle mesurent ${a}° et ${b}°. Combien mesure le troisième ?`,
-            ['Combien font les trois angles ensemble ?'],
+            ['Combien font les trois angles ensemble ?', `Ajoute ${a} et ${b}. Combien manque-t-il pour faire 180 ?`],
             [[a + b, 'Ça, c\'est la somme des <b>deux angles connus</b>.'], [360 - a - b, 'Dans un triangle, la somme fait <b>180°</b>.']], DEGRES);
         },
         D319: () => {
           const a = tire(() => ent(15, 75), x => x !== 45);
           return nombre(90 - a, `Un triangle a un angle droit et un angle de ${a}°. Combien mesure le troisième ?`,
-            ['Un des trois angles est droit : combien mesure-t-il ?'],
+            ['Un des trois angles est droit : combien mesure-t-il ?', 'Sans l\'angle droit, combien reste-t-il pour les deux autres ?'],
             [[180 - a, 'N\'oublie pas l\'<b>angle droit</b>.']], DEGRES);
         },
         D320: () => {
           const a = tire(() => ent(25, 80), x => x !== 60);
           return nombre(180 - 2 * a, `Un triangle a deux angles de ${a}° chacun. Combien mesure le troisième ?`,
-            ['Ajoute d\'abord les deux angles connus.'],
+            ['Ajoute d\'abord les deux angles connus.', `Ils font ${2 * a}° ensemble. Combien manque-t-il pour 180° ?`],
             [[180 - a, 'Il y a <b>deux</b> angles de cette taille.'], [2 * a, 'Ça, c\'est la somme des <b>deux angles connus</b>.']], DEGRES);
         },
       },
@@ -231,7 +231,7 @@
         D322: () => {
           const a = ent(20, 50);
           return nombre(180 - 3 * a, `Dans un triangle ABC, l'angle en B mesure ${a}° et l'angle en C mesure le double. Combien mesure l'angle en A ?`,
-            ['Calcule d\'abord l\'angle en C.'],
+            ['Calcule d\'abord l\'angle en C.', `L'angle en C mesure ${2 * a}°. Combien font B et C ensemble ?`],
             [[2 * a, 'Ça, c\'est l\'angle <b>en C</b>.'], [180 - 2 * a, 'Enlève aussi l\'angle <b>en B</b>.'], [180 - a, 'Enlève aussi l\'angle <b>en C</b>.']], DEGRES);
         },
         D323: () => {
@@ -248,19 +248,19 @@
         D324: () => {
           const { b, h } = tire(() => ({ b: ent(3, 15), h: ent(3, 12) }), x => x.b * x.h % 2 === 0);
           return nombre(b * h / 2, `Un triangle a un côté de ${b} m. La hauteur qui arrive sur ce côté mesure ${h} m : quelle est l'aire du triangle ?`,
-            ['Pense au rectangle qui entoure le triangle.'],
+            ['Pense au rectangle qui entoure le triangle.', 'Quelle part de ce rectangle le triangle occupe-t-il ?'],
             [[b * h, 'Ça, c\'est l\'aire du <b>rectangle</b>.'], [b + h, MULTIPLIER]], { unite: 'm²' });
         },
         D325: () => {
           const { a, b } = tire(() => ({ a: ent(3, 14), b: ent(3, 14) }), x => x.a * x.b % 2 === 0 && x.a !== x.b);
           return nombre(a * b / 2, `Un triangle rectangle a un angle droit entre un côté de ${a} cm et un côté de ${b} cm. Quelle est son aire ?`,
-            ['Un des deux côtés est la hauteur qui arrive sur l\'autre.'],
+            ['Un des deux côtés est la hauteur qui arrive sur l\'autre.', 'Deux triangles comme lui forment un rectangle.'],
             [[a * b, 'Ça, c\'est l\'aire du <b>rectangle</b> : prends-en la moitié.'], [a + b, MULTIPLIER]], { unite: 'cm²' });
         },
         D326: () => {
           const m = ent(2, 8), k = 2 * ent(2, 9) + 1;
           return nombre(m * k / 2, `Une voile a la forme d'un triangle. Un côté mesure ${2 * m} m et la hauteur qui arrive dessus mesure ${nb(k / 2)} m : quelle est l'aire de la voile ?`,
-            ['Prends d\'abord la moitié du côté : c\'est plus simple.'],
+            ['Prends d\'abord la moitié du côté : c\'est plus simple.', `La moitié du côté mesure ${m} m. Multiplie-la par la hauteur.`],
             [[m * k, 'Il manque une étape : un triangle est la <b>moitié</b> d\'un rectangle.']], { unite: 'm²', ...VIRGULE });
         },
       },
@@ -296,19 +296,19 @@
         D330: () => {
           const b = ent(5, 40);
           return nombre(b / 2, `${MEDIANE} BC mesure ${b} m : combien mesure BM ?`,
-            ['M est un point particulier du côté [BC].'],
+            ['M est un point particulier du côté [BC].', 'Une médiane arrive au milieu du côté.'],
             [[b, 'Ça, c\'est le côté <b>entier</b>.'], [2 * b, 'M est <b>sur</b> le côté [BC].']], { unite: 'm', ...VIRGULE });
         },
         D331: () => {
           const s = ent(10, 90);
           return nombre(s / 2, `${MEDIANE} L'aire de ABC est de ${s} m² : quelle est l'aire de ABM ?`,
-            ['Une médiane partage le triangle en deux parties. Comment sont leurs aires ?'],
+            ['Une médiane partage le triangle en deux parties. Comment sont leurs aires ?', 'Les deux parties ont la même aire.'],
             [[s, 'Ça, c\'est l\'aire du triangle <b>entier</b>.'], [s / 3, 'Une médiane fait <b>deux</b> parties.']], { unite: 'm²', ...VIRGULE });
         },
         D332: () => {
           const s = ent(5, 60);
           return nombre(s, `${MEDIANE} L'aire de ABM est de ${s} m² : quelle est l'aire de ACM ?`,
-            ['ABM et ACM sont les deux parties faites par la médiane.'],
+            ['ABM et ACM sont les deux parties faites par la médiane.', 'M est le milieu de [BC] : compare leurs aires.'],
             [[2 * s, 'Ça, c\'est l\'aire du triangle <b>entier</b>.'], [s / 2, 'Les deux parties ont la <b>même</b> aire.']], { unite: 'm²' });
         },
       },
@@ -316,7 +316,7 @@
         D333: () => {
           const s = ent(5, 80);
           return nombre(2 * s, `${MEDIANE} L'aire de ABM est de ${s} m² : quelle est l'aire de ABC ?`,
-            ['Quelle part du triangle entier ABM représente-t-il ?'],
+            ['Quelle part du triangle entier ABM représente-t-il ?', 'ABM et ACM ont la même aire.'],
             [[s, 'ABM n\'est qu\'une <b>partie</b> de ABC.'], [s / 2, 'ABC est plus <b>grand</b> que ABM.'], [3 * s, 'Une médiane fait <b>deux</b> parties.']], { unite: 'm²' });
         },
         D334: () => {
@@ -345,19 +345,19 @@
         D336: () => {
           const { a, b } = differents(() => ent(3, 25));
           return nombre(a, `ABCD est un parallélogramme, avec AB = ${a} m et BC = ${b} m. Combien mesure CD ?`,
-            ['Quel est le côté opposé à [CD] ?'],
+            ['Quel est le côté opposé à [CD] ?', 'Compare les côtés opposés d\'un parallélogramme.'],
             [[b, '[BC] touche [CD]. Cherche le côté <b>opposé</b>.'], [a + b, 'On cherche la longueur d\'<b>un seul</b> côté.']], { unite: 'm' });
         },
         D337: () => {
           const k = ent(5, 40);
           return nombre(k, `Les diagonales d'un parallélogramme ABCD se coupent en O. OB mesure ${nb(k / 2)} m : combien mesure BD ?`,
-            ['Où est O sur la diagonale [BD] ?'],
+            ['Où est O sur la diagonale [BD] ?', 'O est le milieu de [BD] : compare OB et OD.'],
             [[k / 2, 'Ça, c\'est <b>la moitié</b> de la diagonale.'], [k / 4, 'OB est déjà <b>la moitié</b> de BD.']], { unite: 'm', ...VIRGULE });
         },
         D338: () => {
           const { a, b } = differents(() => ent(3, 25));
           return nombre(2 * (a + b), `ABCD est un parallélogramme, avec AB = ${a} m et BC = ${b} m. Quel est son périmètre ?`,
-            ['Un parallélogramme a quatre côtés. Combien mesurent les deux autres ?'],
+            ['Un parallélogramme a quatre côtés. Combien mesurent les deux autres ?', `AB et BC font ${a + b} m ensemble. C'est quelle part du tour ?`],
             [[a + b, 'Il y a <b>quatre</b> côtés.'], [a * b, 'Pour un périmètre, on <b>ajoute</b> les longueurs.']], { unite: 'm' });
         },
       },
@@ -365,7 +365,7 @@
         D339: () => {
           const { a, b } = differents(() => ent(3, 25));
           return nombre(b, `Un parallélogramme ABCD a un périmètre de ${2 * (a + b)} m, et AB = ${a} m. Combien mesure BC ?`,
-            ['AB + BC, c\'est quelle part du périmètre ?'],
+            ['AB + BC, c\'est quelle part du périmètre ?', `AB + BC, c'est la moitié du périmètre : ${a + b} m.`],
             [[a + 2 * b, 'Le périmètre compte chaque côté <b>deux fois</b>.'], [2 * b, 'Ça, c\'est BC et DA <b>ensemble</b>.']], { unite: 'm' });
         },
         D340: () => {
@@ -382,7 +382,7 @@
             t => t.p !== t.q && t.x > .1 * t.c && t.x < .9 * t.c && t.y > .2 * t.c && t.y < .8 * t.c);
           const coins = [[0, 0], [c, 0], [2 * x, 2 * y], [2 * x - c, 2 * y]], f = echelle(coins, 146), [A, B, C, D] = coins.map(f), O = f([x, y]);
           return nombre(p / 2 + q / 2 + c, `Les diagonales du parallélogramme ABCD se coupent en O. AC = ${p} m, BD = ${q} m et AB = ${c} m : quel est le périmètre du triangle OAB ?`,
-            ['Combien mesurent OA et OB ?'],
+            ['Combien mesurent OA et OB ?', `OA mesure ${p / 2} m et OB mesure ${q / 2} m.`],
             [[p + q + c, 'OA et OB ne sont que <b>la moitié</b> des diagonales.'], [p / 2 + q / 2, 'N\'oublie pas le côté <b>[AB]</b>.']],
             { unite: 'm', ...figure('D341', 146, 'Un parallélogramme ABCD et ses diagonales, qui se coupent en O. Le triangle OAB est coloré.',
               forme([A, B, C, D]) + forme([O, A, B], OR) + trait(A, C) + trait(B, D) + mot(plus(O, [0, -15]), 'O') + [[A, 'A'], [B, 'B'], [C, 'C'], [D, 'D']].map(([s, n]) => nomme(s, n, O)).join('')) });
@@ -395,13 +395,13 @@
         D342: () => {
           const k = tire(() => ent(5, 50), x => x !== 8);
           return nombre(2 * k, `Un côté d'un losange mesure ${nb(k / 2)} m. Quel est le périmètre du losange ?`,
-            ['Que sait-on des quatre côtés d\'un losange ?'],
+            ['Que sait-on des quatre côtés d\'un losange ?', 'Ils ont la même longueur. Ajoute-les tous.'],
             [[k, 'Un losange a <b>quatre</b> côtés.'], [k * k / 4, 'Pour un périmètre, on <b>ajoute</b> les longueurs.']], { unite: 'm', ...VIRGULE });
         },
         D343: () => {
           const a = ent(4, 40);
           return nombre(a, `ABCD est un rectangle et AC = ${a} m. Combien mesure BD ?`,
-            ['[AC] et [BD] sont les deux diagonales du rectangle.'],
+            ['[AC] et [BD] sont les deux diagonales du rectangle.', 'Compare les deux diagonales d\'un rectangle.'],
             [[2 * a, '[AC] est déjà une diagonale <b>entière</b>.'], [a / 2, '[BD] est une diagonale <b>entière</b>.']], { unite: 'm' });
         },
         D344: () => {
@@ -409,7 +409,7 @@
           const [k, propriete] = parmi([[0, 'a un angle droit'], [1, 'a deux côtés qui se suivent de même longueur'], [1, 'a des diagonales perpendiculaires'], [0, 'a des diagonales de même longueur'],
             [2, 'a un angle droit et des diagonales perpendiculaires'], [2, 'a des diagonales perpendiculaires et de même longueur']]);
           return choix(noms[k], noms.filter((_, i) => i !== k), `Un parallélogramme ${propriete}. Quel est son nom le plus précis, à coup sûr ?`,
-            ['Dessine un exemple, puis essaie de le déformer sans perdre la propriété.']);
+            ['Dessine un exemple, puis essaie de le déformer sans perdre la propriété.', 'Est-ce une propriété du rectangle, du losange, ou des deux ?']);
         },
       },
       difficile: {
@@ -443,19 +443,19 @@
         D348: () => {
           const b = ent(4, 20), h = ent(3, 12);
           return nombre(b * h, `Un parallélogramme a un côté de ${b} m. La hauteur qui va avec mesure ${h} m : quelle est l'aire du parallélogramme ?`,
-            ['Pense au rectangle obtenu en découpant le parallélogramme.'],
+            ['Pense au rectangle obtenu en découpant le parallélogramme.', 'Ce rectangle a le même côté et la même hauteur.'],
             [[b * h / 2, POUR_TRIANGLE], [b + h, MULTIPLIER]], { unite: 'm²' });
         },
         D349: () => {
           const { b, c, h } = tire(() => ({ b: ent(8, 20), c: ent(4, 12), h: ent(3, 11) }), x => x.h < x.c && x.c < x.b);
           return nombre(b * h, `Un parallélogramme a des côtés de ${b} m et ${c} m. La hauteur qui arrive sur le côté de ${b} m mesure ${h} m : quelle est l'aire du parallélogramme ?`,
-            ['Une des trois longueurs ne sert pas.'],
+            ['Une des trois longueurs ne sert pas.', 'Avec quel côté va cette hauteur ?'],
             [[b * c, 'Il faut la <b>hauteur</b>, pas l\'autre côté.'], [c * h, 'Cette hauteur va avec l\'<b>autre</b> côté.'], [2 * (b + c), 'Ça, c\'est le <b>périmètre</b>.']], { unite: 'm²' });
         },
         D350: () => {
           const d = ent(1, 6), k = 2 * ent(3, 15) + 1;
           return nombre(5 * d * k, `Un champ a la forme d'un parallélogramme. Un côté mesure ${10 * d} m et la hauteur qui va avec mesure ${nb(k / 2)} m : quelle est l'aire du champ ?`,
-            ['On multiplie le côté par la hauteur.'],
+            ['On multiplie le côté par la hauteur.', `Calcule ${10 * d} × ${(k - 1) / 2}, puis ajoute la moitié de ${10 * d}.`],
             [[5 * d * k / 2, POUR_TRIANGLE]], { unite: 'm²', ...VIRGULE });
         },
       },
@@ -463,7 +463,7 @@
         D351: () => {
           const b = ent(4, 15), h = ent(3, 12);
           return nombre(h, `Un parallélogramme a une aire de ${b * h} m². Un de ses côtés mesure ${b} m : combien mesure la hauteur qui va avec ?`,
-            ['Quel nombre, multiplié par le côté, donne l\'aire ?'],
+            ['Quel nombre, multiplié par le côté, donne l\'aire ?', `Combien de fois ${b} y a-t-il dans ${b * h} ?`],
             [[2 * h, 'On double l\'aire pour un <b>triangle</b>, pas ici.'], [b * h - b, 'L\'aire est un <b>produit</b> : côté × hauteur.']], { unite: 'm' });
         },
         D352: () => {
@@ -489,31 +489,31 @@
         D354: () => {
           const r = ent(3, 10);
           return nombre(pi(r * r), `Un bassin rond a un rayon de ${r} m. Calcule son aire ${EN_PRENANT}`,
-            ['Calcule d\'abord rayon × rayon.'],
+            ['Calcule d\'abord rayon × rayon.', `${r} × ${r} = ${r * r}. Multiplie maintenant par 3,14.`],
             [[pi(2 * r), 'Ça, c\'est le <b>tour</b> du bassin.'], [pi(r), DEUX_FOIS], [pi(4 * r * r), 'Tu as pris le <b>diamètre</b>.']], { unite: 'm²', ...VIRGULE });
         },
         D355: () => {
           const r = ent(3, 10), d = 2 * r;
           return nombre(pi(r * r), `Un tapis rond a un diamètre de ${d} m. Calcule son aire ${EN_PRENANT}`,
-            ['Cherche d\'abord le rayon.'],
+            ['Cherche d\'abord le rayon.', `Le rayon mesure ${r} m. Calcule rayon × rayon.`],
             [[pi(d * d), `${d} m, c'est le <b>diamètre</b> : prends d'abord le rayon.`], [pi(d), 'Ça, c\'est le <b>tour</b> du tapis.'], [pi(d * r), 'C\'est le diamètre qu\'il faut diviser par 2, <b>avant</b> de multiplier.']], { unite: 'm²', ...VIRGULE });
         },
         D356: () => {
           const r = ent(3, 12);
           return nombre(r * r, `L'aire d'un disque de rayon ${r} cm s'écrit 💎 × π, en cm². Quel nombre se cache sous la pierre ?`,
-            ['Aire = π × rayon × rayon.'],
+            ['Aire = π × rayon × rayon.', `Le rayon vaut ${r}. Calcule rayon × rayon.`],
             [[2 * r, '2 × rayon × π, c\'est le <b>tour</b> du disque.'], [r, DEUX_FOIS]]);
         },
       },
       difficile: {
         D357: () => {
-          const m = ent(2, 10), r = 2 * m;
-          return nombre(pi(m * r), `Une scène a la forme d'un demi-disque de rayon ${r} m. Calcule son aire ${EN_PRENANT}`,
-            ['Calcule d\'abord l\'aire du disque entier.'],
-            [[pi(r * r), 'Ça, c\'est l\'aire du disque <b>entier</b>.'], [pi(m * m), 'C\'est l\'<b>aire</b> qu\'il faut diviser par 2, pas le rayon.']], { unite: 'm²', ...VIRGULE });
+          const [objet, u, rayons] = parmi([['Une scène', 'm', [4, 6, 8, 10, 20]], ['Un tapis', 'dm', [6, 8, 10, 20]], ['Un éventail', 'cm', [10, 20, 30, 40]]]), r = parmi(rayons), m = r / 2;
+          return nombre(pi(m * r), `${objet} a la forme d'un demi-disque de rayon ${r} ${u}. Calcule son aire ${EN_PRENANT}`,
+            ['Calcule d\'abord l\'aire du disque entier.', `Le disque entier a une aire de ${nb(pi(r * r))} ${u}².`],
+            [[pi(r * r), 'Ça, c\'est l\'aire du disque <b>entier</b>.'], [pi(m * m), 'C\'est l\'<b>aire</b> qu\'il faut diviser par 2, pas le rayon.']], { unite: `${u}²`, ...VIRGULE });
         },
         D358: () => {
-          const { r, q } = tire(() => ({ r: ent(4, 12), q: ent(2, 11) }), x => x.q < x.r && 5 * x.q >= 2 * x.r);
+          const { r, q } = tire(() => ({ r: parmi([4, 5, 6, 10]), q: parmi([2, 3, 4, 5, 6, 8]) }), x => x.q < x.r && 5 * x.q >= 2 * x.r);
           const O = [160, 71], R = 64, rond = (rayon, fond) => `<circle cx="${O[0]}" cy="${O[1]}" r="${rayon.toFixed(1)}" fill="${fond}" stroke="${TRAIT}" stroke-width="2"/>`, bord = plus(O, [-.6, .8], R * q / r), loin = plus(O, [1, 0], R);
           return nombre(pi(r * r - q * q), `Une allée fait le tour d'un bassin rond de rayon ${q} m. Ensemble, ils forment un disque de rayon ${r} m. Calcule l'aire de l'allée ${EN_PRENANT}`,
             ['Calcule l\'aire du grand disque, puis celle du bassin.', 'L\'allée, c\'est ce qui reste quand on enlève le bassin.'],
@@ -523,10 +523,10 @@
               + trait(bord, [64, 122], 'pointillés') + mot([44, 122], `${q} m`, COTE) + trait(loin, [250, 71], 'pointillés') + mot([274, 71], `${r} m`, COTE)) });
         },
         D359: () => {
-          const r = ent(3, 12);
-          return nombre(r, `Une cour ronde a une aire de ${nb(pi(r * r))} m², calculée avec 3,14 pour π. Combien mesure son rayon ?`,
+          const [objet, u, rayons] = parmi([['Une cour ronde', 'm', [3, 4, 5, 6, 10, 20, 30]], ['Un plateau rond', 'cm', [5, 6, 10, 20, 30]]]), r = parmi(rayons);
+          return nombre(r, `${objet} a une aire de ${nb(pi(r * r))} ${u}², calculée avec 3,14 pour π. Combien mesure son rayon ?`,
             ['Divise l\'aire par 3,14.', 'Quel nombre, multiplié par lui-même, donne ce résultat ?'],
-            [[r * r, 'Ça, c\'est rayon <b>× rayon</b>.'], [r * r / 2, 'Cherche le nombre qui, multiplié <b>par lui-même</b>, donne ce résultat.'], [2 * r, 'Ça, c\'est le <b>diamètre</b>.']], { unite: 'm' });
+            [[r * r, 'Ça, c\'est rayon <b>× rayon</b>.'], [r * r / 2, 'Cherche le nombre qui, multiplié <b>par lui-même</b>, donne ce résultat.'], [2 * r, 'Ça, c\'est le <b>diamètre</b>.']], { unite: u });
         },
       },
     },
@@ -536,19 +536,19 @@
         D360: () => {
           const { a, b } = tire(() => ({ a: ent(5, 12), b: ent(3, 9) }), x => x.b < x.a), h = ent(2, 9);
           return nombre(a * b * h, `Un coffre est un pavé droit de ${a} dm de long, ${b} dm de large et ${h} dm de haut. Quel est son volume ?`,
-            ['Calcule d\'abord l\'aire du fond.'],
+            ['Calcule d\'abord l\'aire du fond.', `Le fond a une aire de ${a * b} dm². Multiplie par la hauteur.`],
             [[a + b + h, VOLUME], [a * b, FOND]], { unite: 'dm³' });
         },
         D361: () => {
           const s = ent(6, 40), h = ent(3, 15);
           return nombre(s * h, `Un prisme droit a une base de ${s} cm² et une hauteur de ${h} cm. Quel est son volume ?`,
-            ['Imagine la base qui monte jusqu\'en haut.'],
+            ['Imagine la base qui monte jusqu\'en haut.', 'Volume = aire de la base × hauteur.'],
             [[s * h / 2, 'L\'aire de la base est <b>déjà</b> calculée.'], [s + h, VOLUME]], { unite: 'cm³' });
         },
         D362: () => {
-          const r = ent(3, 10), h = ent(5, 20);
+          const [r, h] = parmi([[ent(3, 6), parmi([5, 10, 20])], [10, ent(5, 9)]]);
           return nombre(pi(r * r * h), `Un tonneau est un cylindre de rayon ${r} dm et de hauteur ${h} dm. Calcule son volume ${EN_PRENANT}`,
-            ['Calcule d\'abord l\'aire du disque du fond.'],
+            ['Calcule d\'abord l\'aire du disque du fond.', `Le fond a une aire de ${nb(pi(r * r))} dm². Multiplie par la hauteur.`],
             [[pi(r * r), FOND], [pi(2 * r * h), TOUR], [pi(r * h), DEUX_FOIS]], { unite: 'dm³', ...VIRGULE });
         },
       },
@@ -556,7 +556,7 @@
         D363: () => {
           const { a, b } = tire(() => ({ a: ent(4, 12), b: ent(2, 9) }), x => x.b < x.a), h = ent(2, 9);
           return nombre(h, `Un pavé droit a un volume de ${a * b * h} m³. Il mesure ${a} m de long et ${b} m de large : quelle est sa hauteur ?`,
-            ['Calcule d\'abord l\'aire du fond.'],
+            ['Calcule d\'abord l\'aire du fond.', `Le fond a une aire de ${a * b} m². Divise le volume par cette aire.`],
             [[b * h, 'Divise aussi par la <b>largeur</b>.'], [a * h, 'Divise aussi par la <b>longueur</b>.'], [a * b * h - a * b, 'Le volume est un <b>produit</b>, pas une somme.']], { unite: 'm' });
         },
         D364: () => {
@@ -572,7 +572,7 @@
               + cote(Q, P, `${b} m`, -12) + cote([P[0], S[1]], P, `${h} m`, 14) + cote(Q2, Q, `${l} m`, -12)) });
         },
         D365: () => {
-          const r = ent(3, 6), d = 2 * r, h = ent(5, 20);
+          const r = ent(3, 6), d = 2 * r, h = parmi([5, 10, 20, 30]);
           return nombre(pi(r * r * h), `Un puits est un cylindre de ${d} m de diamètre et de ${h} m de profondeur. Calcule son volume ${EN_PRENANT}`,
             ['Cherche d\'abord le rayon.', 'Calcule l\'aire du disque, puis multiplie par la profondeur.'],
             [[pi(d * d * h), 'Il faut d\'abord trouver le <b>rayon</b>.'], [pi(r * r), FOND], [pi(d * h), TOUR]], { unite: 'm³', ...VIRGULE });
@@ -585,13 +585,13 @@
         D366: () => {
           const a = ent(2, 60);
           return nombre(100 * a, `Un mur mesure ${a} m². Combien de dm² cela fait-il ?`,
-            ['Un carré de 1 m de côté, c\'est 10 dm sur 10 dm.'],
+            ['Un carré de 1 m de côté, c\'est 10 dm sur 10 dm.', 'Combien de carrés de 1 dm de côté y a-t-il dans 1 m² ?'],
             [[10 * a, 'Dans 1 m², il y a 10 × <b>10</b> dm².'], [1000 * a, 'Ça, ce serait pour des <b>volumes</b>.']], { unite: 'dm²' });
         },
         D367: () => {
           const k = tire(() => ent(11, 99), x => x % 10);
           return nombre(100 * k, `Une citerne contient ${nb(k / 10)} m³ d'eau. Combien de litres cela fait-il ?`,
-            ['1 litre, c\'est 1 dm³.'],
+            ['1 litre, c\'est 1 dm³.', 'Un cube de 1 m de côté, c\'est 10 dm sur 10 dm sur 10 dm.'],
             [[10 * k, 'Dans 1 m³, il y a 10 × 10 × <b>10</b> dm³.'], [k, 'Dans 1 m³, il y a <b>10 × 10</b> × 10 dm³.']], { unite: 'L' });
         },
         D368: () => {
