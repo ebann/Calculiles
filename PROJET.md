@@ -167,12 +167,14 @@ Règles du jeu à connaître :
 - Un défi se gagne avec 3 bonnes réponses du premier coup, sans indice (`SERIE`). Le rappel est permis. Une question ratée se termine, ne compte pas, et une autre arrive.
 - Les défis ne donnent pas de pièces : les pièces récompensent la justesse sur le chemin, la pierre montre la maîtrise.
 - `window.DEFIS` range les recettes par notion puis par niveau (`moyen`, `difficile`). `defis.js` contient celles de la Crique des Nombres et les outils communs (`window.OUTILS_DEFIS`). Chaque autre île a son fichier dans `defis/`, chargé après `defis.js` et avant `game.js`, et ajouté à `FILES` dans `sw.js`. Une recette tire ses nombres au hasard et renvoie une question. Il en faut au moins 3 par niveau, toutes différentes : une série les utilise toutes avant d'en reprendre une.
-- L'énoncé ne donne jamais la méthode. Moyen : le même savoir, sans dessin, sauf une figure qui fait partie de l'énoncé, comme un tableau à lire. Difficile : à l'envers, ou en plusieurs étapes.
+- L'énoncé ne donne jamais la méthode. Moyen : le même savoir, sans dessin, sauf une figure qui fait partie de l'énoncé, comme un tableau ou un graphique à lire. Difficile : à l'envers, ou en plusieurs étapes.
 - Le titre et le rappel viennent de la notion. Le type est `nombre`, sauf mention.
+- Les fichiers de `defis/` prennent `mesures` et `formes` dans `OUTILS_DEFIS` : un nombre reste collé à son unité, et `nombre` et `choix` écrivent les deux formes de question.
 - Un défi `choix` mélange ses choix à chaque tirage, et `ok` suit la bonne réponse. Un choix faux n'a pas de message particulier.
 - Un piège égal à la bonne réponse est ignoré. Un piège à virgule ne sert que si le pavé a la touche `,`. Calculer les décimaux en dixièmes entiers, et diviser à la fin.
-- Une lettre qui remplace un nombre s'écrit en italique, dans l'énoncé comme dans les choix.
-- Notions qui ont des défis : fraction d'une quantité, soustraire un relatif, priorités, et les douze notions de l'étape 5e des Ruines des Lettres.
+- Une lettre qui remplace un nombre s'écrit en italique, dans l'énoncé comme dans les choix. Dans le Marché des Proportions, une formule s'écrit avec des mots : prix = 5 + 2 × tours.
+- Les codes vont de D01 à D99 pour la Crique des Nombres, de D100 à D199 pour les Ruines des Lettres, de D200 à D299 pour le Marché des Proportions.
+- Notions qui ont des défis : fraction d'une quantité, soustraire un relatif, priorités, les douze notions de l'étape 5e des Ruines des Lettres et les onze notions de l'étape 5e du Marché des Proportions.
 
 ## 5. Plan de travail conseillé
 

@@ -5,10 +5,10 @@
   'use strict';
 
   const { calcul } = window.ECRITURE;
-  const { ent, parmi, tire, nb, question } = window.OUTILS_DEFIS;
+  const { ent, parmi, tire, nb, mesures, formes } = window.OUTILS_DEFIS;
   // « l'étape 3 », « le nombre n », « 12 m » et « a-t-il » restent sur la même ligne
-  const insecable = s => window.OUTILS_DEFIS.insecable(s).replace(/(étape|nombre) (?=\d|<i>)/g, '$1\u00a0')
-    .replace(/(\d|<\/i>) (?=(?:kg|cm|m|mètres)(?![\p{L}\d]))/gu, '$1\u00a0').replace(/-t-(?=il|elle|on)/g, '\u2060-\u2060t\u2060-\u2060');
+  const colle = mesures('kg|cm|m|mètres');
+  const { nombre, choix } = formes(s => colle(s).replace(/(étape|nombre) (?=\d|<i>)/g, '$1\u00a0'));
   // un calcul en italique pour les lettres, avec la virgule des décimaux
   const ecrit = s => s.replace(/\./g, ',').replace(/[a-z]/gi, '<i>$&</i>');
   // au-delà de 28 caractères, la ligne peut se couper devant le signe =
@@ -16,12 +16,6 @@
   const mesure = (s, unite) => `${e(s)}\u00a0${unite}`;
   const [A, B, C, H, M, N, P, X] = [...'abchmnPx'].map(l => `<i>${l}</i>`);
 
-  const nombre = (rep, texte, indices, pieges, reste) => question(rep, insecable(texte), indices.map(insecable), pieges.map(([p, msg]) => [p, insecable(msg)]), reste);
-  // la bonne réponse, puis les choix faux ; ils sont mélangés à chaque tirage
-  const choix = (juste, faux, texte, indices) => {
-    const liste = [juste, ...faux].map(c => [Math.random(), c]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
-    return { type: 'choix', texte: insecable(texte), choix: liste, ok: liste.indexOf(juste), indices: indices.map(insecable) };
-  };
   const expressions = (juste, faux, texte, indices) => choix(...[juste, faux].map(l => [l].flat().map(s => ecrit(s).replace(/ /g, '\u00a0'))).map((l, k) => k ? l : l[0]), texte, indices);
   const deux = (min, max, min2 = min, max2 = max) => tire(() => ({ a: ent(min, max), b: ent(min2, max2) }), x => x.a !== x.b);
   // une égalité vraie pour tous les nombres, avec une pierre à la place d'un nombre

@@ -19,6 +19,22 @@
   const question = (rep, texte, indices, pieges, reste = {}) => ({ rep: String(rep), texte: insecable(texte), indices, ...reste,
     pieges: Object.fromEntries(pieges.filter(([p]) => p !== rep && (Number.isInteger(p) || (reste.touches || '').includes(',') && /^-?\d+\.\d{1,3}$/.test(p))).reverse()) });
 
+  /* ---------- pour les fichiers de defis/ ---------- */
+  // des textes où un nombre reste collé à son unité (unites : 'kg|cm|m'), et « a-t-il » entier
+  const mesures = unites => {
+    const suivi = new RegExp(`(\\d|</i>) (?=(?:${unites})(?![\\p{L}\\d]))`, 'gu');
+    return s => insecable(s).replace(suivi, '$1\u00a0').replace(/-t-(?=il|elle|on)/g, '\u2060-\u2060t\u2060-\u2060');
+  };
+  // les deux formes de question, dont tous les textes passent par propre()
+  const formes = propre => ({
+    nombre: (rep, texte, indices, pieges, reste) => question(rep, propre(texte), indices.map(propre), pieges.map(([p, msg]) => [p, propre(msg)]), reste),
+    // la bonne réponse, puis les choix faux ; ils sont mélangés à chaque tirage
+    choix: (juste, faux, texte, indices, reste) => {
+      const liste = [juste, ...faux].map(c => [Math.random(), propre(c)]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+      return { type: 'choix', texte: propre(texte), choix: liste, ok: liste.indexOf(propre(juste)), indices: indices.map(propre), ...reste };
+    },
+  });
+
   /* ---------- la fraction d'une quantité : a/b d'un total fait de b parts de k ---------- */
   const FRACTIONS = [[2, 3], [3, 4], [2, 5], [3, 5], [4, 5], [5, 6], [3, 8], [5, 8]];
   const partage = () => { const [a, b] = parmi(FRACTIONS); return { a, b, k: ent(4, 12) }; };
@@ -27,7 +43,7 @@
   const relatif = (rep, texte, indices, pieges, unite) => question(rep, texte, indices, pieges, { touches: '-', unite });
   const OPPOSE = 'Soustraire un nombre, c\'est ajouter son <b>opposé</b>.';
 
-  window.OUTILS_DEFIS = { ent, parmi, tire, nb, insecable, question };
+  window.OUTILS_DEFIS = { ent, parmi, tire, nb, mesures, formes };
 
   window.DEFIS = {
     'fraction-quantite': {
