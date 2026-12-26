@@ -49,6 +49,11 @@
   // un cheval de bois sur sa barre, qui va de y - 32 à y + 10
   const cheval = (x, y, f = '#fff') => `<path d="M${x} ${y - 32} V${y + 10}" stroke="#c98a12" stroke-width="2.5"/><path d="M${x - 11} ${y - 2} Q${x - 11} ${y - 11} ${x - 2} ${y - 10} L${x + 4} ${y - 20} L${x + 13} ${y - 14} L${x + 9} ${y - 10} Q${x + 8} ${y - 3} ${x + 6} ${y - 2} L${x + 8} ${y + 6} M${x - 9} ${y - 2} L${x - 11} ${y + 6} M${x - 11} ${y - 2} H${x + 6}" fill="${f}" stroke="${E}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M${x - 5} ${y - 10} q4 4 8 0" stroke="${ROSE}" stroke-width="3" fill="none"/>`;
 
+  // les graphiques, qui font partie de l'énoncé
+  const { graphe } = window;
+  const VISITEURS = { x: { nom: 'heure', min: 8, max: 12, pas: 1 }, y: { nom: 'visiteurs', min: 0, max: 50, pas: 10 }, points: [[8, 10], [9, 20], [10, 50], [11, 40], [12, 30]] };
+  const TROIS = [[[1, 3], [2, 4], [3, 5], [4, 6]], [[1, 1.5], [2, 3], [3, 4.5], [4, 6]], [[1, 1], [2, 1.5], [3, 3], [4, 6]]];
+
   Object.assign(table, {
     // des paquets de 2, tous pareils : 1 paquet, puis 2, puis 3
     'paquets-pommes': [88, () => {
@@ -159,6 +164,16 @@
       return `<rect x="3" y="3" width="314" height="72" rx="8" fill="${BOIS}" stroke="${E}" stroke-width="2.5"/>${[[9, 'Tours', CLAIR], [40, 'Prix (pièces)', CLAIR]].map(([y, t, f]) => `<rect x="9" y="${y}" width="91" height="29" fill="${f}" stroke="${E}" stroke-width="1.5"/>${txt(54.5, y + 20, t, 14)}`).join('')}
         ${T.map(([a, b], k) => [[9, a], [40, b]].map(([y, t]) => `<rect x="${C[k] - 38 + 0.5 * k}" y="${y}" width="70" height="29" fill="${CREME}" stroke="${E}" stroke-width="1.5"/>${txt(C[k] - 3, y + 21, t, 19)}`).join('')).join('')}
         ${T.map(([a], k) => pose(4 + k * 9, `<path d="M${C[k] - 3} 77 v5" stroke="${VERT}" stroke-width="3" stroke-linecap="round"/>${txt(C[k] - 3, 98, `3 × ${a} + 1`, 14.5, VERT)}`)).join('')}${avant(fanions(110, 82, 9, 22))}`;
-    }],
+    }, 'Tableau. Tours : 1, 2, 5. Prix (pièces) : 4, 7, 16.'],
+    'graphe-visiteurs': [160, () => {
+      const { px, py } = graphe.repere(VISITEURS), x = (px(9) + px(10)) / 2, trait = (c, l) => `<path d="M${x} ${py(20)} V${py(50) + 4} m-6 7 l6 -7 l6 7" fill="none" stroke="${c}" stroke-width="${l}" stroke-linecap="round" stroke-linejoin="round"/>`;
+      return `${graphe(VISITEURS)}${pose(2, graphe.suivi(VISITEURS, [9, 20], {}, true))}${pose(10, graphe.suivi(VISITEURS, [10, 50], {}, true))}${pose(18, trait('#fff', 8) + trait(VERT, 4) + etiquette(x, py(35) + 2, '+ 30', 42))}`;
+    }, graphe.litGraphe(VISITEURS)],
+    // mêmes axes pour les trois
+    'trois-graphiques': [150, () => TROIS.map((points, k) => {
+      const g = { x: { nom: 'kg', min: 0, max: 4, pas: 1 }, y: { nom: 'pièces', min: 0, max: 6, pas: 1 }, points }, t = { l: 104, h: 132, police: 11, rayon: 4 }, { px, py } = graphe.repere(g, t);
+      const droite = (c, l) => `<path d="M${px(0)} ${py(0)} L${px(4)} ${py(6)}" stroke="${c}" stroke-width="${l}" stroke-linecap="round"/>`;
+      return `<g transform="translate(${k * 108} 18)">${graphe(g, t)}${k === 1 ? pose(3, droite(E, 9) + droite(OR, 6) + [[0, 0], ...points].map(([a, b]) => `<circle class="gr-point" cx="${px(a)}" cy="${py(b)}" r="4"/>`).join('')) : ''}</g><circle cx="${k * 108 + 58}" cy="11" r="10" fill="${BLEU}"/>${txt(k * 108 + 58, 16, 'ABC'[k], 14, '#fff')}`;
+    }).join(''), TROIS.map((points, k) => `Graphique ${'ABC'[k]}, le prix en fonction de la masse : ${points.map(([a, b]) => `${a} kg, ${String(b).replace('.', ',')} pièce${b < 2 ? '' : 's'}`).join(' ; ')}.`).join(' ')],
   });
 })();

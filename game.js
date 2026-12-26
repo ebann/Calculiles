@@ -253,8 +253,8 @@
         hintCost: ({ defi }) => '−' + (defi ? '💎' : PIECE),
         hintTitle: ({ defi }) => defi ? 'Indice (la réponse ne comptera pas)' : 'Indice (−1 pièce)',
         backTitle: 'Retour à l\'île',
-        newRegion: '☀️ Nouvelle île découverte !',
-        regionWaits: 'Les nuages se sont envolés : elle t\'attend sur la carte 🗺️',
+        newRegion: '☀️ Les nuages s\'envolent !',
+        regionWaits: 'L\'aventure continue sur la carte 🗺️',
       },
     },
     hooks: {
