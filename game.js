@@ -910,15 +910,38 @@
       return `<path d="${trace([p, bords[j], table[j], table[i]])}" fill="${l > 0 ? '#fff' : '#1a0a3a'}" opacity="${(Math.abs(l) * (l > 0 ? .6 : .4)).toFixed(2)}"/>`;
     }).join('')}<path d="${trace(table)}" fill="#fff" opacity=".25"/><path d="${trace(bords)}" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" opacity=".55"/>`;
   };
-  const PIERRES = {
-    nombres: ['Rubis', () => taille('#f0284f', [...Array(12)].map((_, k) => [50 + 42 * Math.cos((k + .5) * Math.PI / 6), 50 + 37 * Math.sin((k + .5) * Math.PI / 6)].map(Math.round)))],
-    lettres: ['Émeraude', () => taille('#12b76a', [[32, 8], [68, 8], [82, 22], [82, 78], [68, 92], [32, 92], [18, 78], [18, 22]])],
-    proportions: ['Saphir', () => taille('#2563eb', [[50, 5], [64, 24], [78, 46], [82, 64], [74, 82], [58, 92], [42, 92], [26, 82], [18, 64], [22, 46], [36, 24]])],
-    formes: ['Diamant', () => `<path d="M26 18 H74 L94 42 L50 90 L6 42Z" fill="#7fdcff"/><path d="M26 18 L36 42 H6Z M50 18 L64 42 H36Z M36 42 H64 L50 90Z" fill="#fff" opacity=".65"/><path d="M74 18 L94 42 H64Z M64 42 H94 L50 90Z" fill="#2f86e0" opacity=".3"/><path d="M26 18 H74 L94 42 L50 90 L6 42Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" opacity=".7"/>`],
-    hasard: ['Améthyste', () => taille('#a855f7', [[50, 5], [82, 27], [82, 73], [50, 95], [18, 73], [18, 27]])],
-    algo: ['Perle dorée', () => '<circle cx="50" cy="50" r="40" fill="#d99a2b"/><circle cx="47" cy="47" r="35" fill="#f2bf4e"/><circle cx="43" cy="43" r="26" fill="#ffdc85"/><ellipse cx="36" cy="33" rx="12" ry="8" fill="#fff" opacity=".85" transform="rotate(-35 36 33)"/>'],
+  // un contour de n points autour du centre, à la distance rayon(angle) ; angle 0 : en haut
+  const tour = (n, rayon, demi = 0) => [...Array(n)].map((_, k) => {
+    const a = (k + demi) * 2 * Math.PI / n, [rx, ry = rx] = [rayon(a, k)].flat();
+    return [Math.round(50 + rx * Math.sin(a)), Math.round(50 - ry * Math.cos(a))];
+  });
+  const COUPES = {
+    ovale: tour(12, () => [44, 34], .5),
+    ronde: tour(16, () => 42, .5),
+    emeraude: [[32, 8], [68, 8], [82, 22], [82, 78], [68, 92], [32, 92], [18, 78], [18, 22]],
+    baguette: [[14, 28], [86, 28], [95, 37], [95, 63], [86, 72], [14, 72], [5, 63], [5, 37]],
+    carree: [[22, 12], [78, 12], [88, 22], [88, 78], [78, 88], [22, 88], [12, 78], [12, 22]],
+    goutte: [[50, 5], [64, 24], [78, 46], [82, 64], [74, 82], [58, 92], [42, 92], [26, 82], [18, 64], [22, 46], [36, 24]],
+    hexagone: [[50, 5], [82, 27], [82, 73], [50, 95], [18, 73], [18, 27]],
+    pentagone: tour(5, () => 46),
+    triangle: [[42, 10], [58, 10], [94, 74], [86, 88], [14, 88], [6, 74]],
+    losange: [[50, 4], [84, 50], [50, 96], [16, 50]],
+    navette: [[4, 50], [22, 31], [50, 22], [78, 31], [96, 50], [78, 69], [50, 78], [22, 69]],
+    coeur: [[50, 27], [60, 15], [76, 12], [90, 21], [94, 38], [87, 56], [70, 74], [50, 92], [30, 74], [13, 56], [6, 38], [10, 21], [24, 12], [40, 15]],
+    etoile: tour(10, (a, k) => k % 2 ? 26 : 47),
+    fleur: tour(20, a => 37 + 8 * Math.cos(5 * a)),
+    bouclier: [[50, 8], [84, 18], [84, 50], [72, 74], [50, 93], [28, 74], [16, 50], [16, 18]],
+    eventail: [[6, 44], [16, 26], [32, 15], [50, 11], [68, 15], [84, 26], [94, 44], [60, 88], [40, 88]],
   };
-  const pierre = ({ ile }) => `<svg viewBox="0 0 100 100" aria-hidden="true">${PIERRES[ile][1]()}<g transform="translate(76 20) scale(1.6)">${sparkle(0, 0, .3, '#fff')}</g></svg>`;
+  // deux dessins à part : le brillant, vu de profil, et la perle, sans facettes
+  const DESSINS = {
+    ...Object.fromEntries(Object.entries(COUPES).map(([nom, bords]) => [nom, c => taille(c, bords)])),
+    brillant: c => `<path d="M26 18 H74 L94 42 L50 90 L6 42Z" fill="${c}"/><path d="M26 18 L36 42 H6Z M50 18 L64 42 H36Z M36 42 H64 L50 90Z" fill="#fff" opacity=".5"/><path d="M74 18 L94 42 H64Z M64 42 H94 L50 90Z" fill="#1a0a3a" opacity=".2"/><path d="M26 18 H74 L94 42 L50 90 L6 42Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" opacity=".7"/>`,
+    perle: c => `<circle cx="50" cy="50" r="40" fill="${c}"/><circle cx="47" cy="47" r="35" fill="#fff" opacity=".25"/><circle cx="43" cy="43" r="26" fill="#fff" opacity=".4"/><ellipse cx="36" cy="33" rx="12" ry="8" fill="#fff" opacity=".85" transform="rotate(-35 36 33)"/>`,
+  };
+  // le nom de la pierre de chaque île ; sa forme et sa couleur viennent de la notion
+  const PIERRES = { nombres: 'Rubis', lettres: 'Émeraude', proportions: 'Saphir', formes: 'Diamant', hasard: 'Améthyste', algo: 'Perle dorée' };
+  const pierre = ({ coupe, teinte }) => `<svg viewBox="0 0 100 100" aria-hidden="true">${DESSINS[coupe](teinte)}<g transform="translate(76 20) scale(1.6)">${sparkle(0, 0, .3, '#fff')}</g></svg>`;
 
   // note les pierres gagnées et renvoie les nouvelles ; une pierre notée ne se perd jamais
   function gagnePierres() {
@@ -946,7 +969,7 @@
         const has = save.collection[n.id], b = document.createElement('button');
         b.className = 'gem' + (has ? '' : ' locked');
         b.innerHTML = `<span class="gem-art">${pierre(n)}${has ? '' : '<b>?</b>'}</span>${has ? `<small>${n.nom}</small>` : ''}`;
-        b.setAttribute('aria-label', has ? `${PIERRES[n.ile][0]} : ${n.nom}` : 'Pierre à gagner');
+        b.setAttribute('aria-label', has ? `${PIERRES[n.ile]} : ${n.nom}` : 'Pierre à gagner');
         b.addEventListener('click', () => {
           if (!has) { Sound.nope(); return; }
           Sound.pop(3);
@@ -998,7 +1021,7 @@
   async function discover(notions) {
     const ov = $('#discover'), mine = state;
     ov.innerHTML = `<div class="dc-title">✨ Nouvelle pierre !</div>
-      <div class="dc-items">${notions.map((n, k) => `<div class="dc-item" style="--k:${k}"><div class="dc-rays"></div><div class="dc-art">${pierre(n)}</div><small>${PIERRES[n.ile][0]}</small><b>${n.nom}</b></div>`).join('')}</div>
+      <div class="dc-items">${notions.map((n, k) => `<div class="dc-item" style="--k:${k}"><div class="dc-rays"></div><div class="dc-art">${pierre(n)}</div><small>${PIERRES[n.ile]}</small><b>${n.nom}</b></div>`).join('')}</div>
       <div class="dc-chest">${CHEST}</div><div class="dc-skip">Touche pour continuer</div>`;
     ov.className = 'discover';
     ov.hidden = false;
@@ -1273,7 +1296,13 @@
       const q = l.questions[l.questions.length - 1], erreur = q.type === 'nombre' ? types.nombre.verifieBoss(q) : `un boss est de type « nombre », pas « ${q.type} »`;
       if (erreur) console.error(`Question ${q.id} : ${erreur}`);
     });
-    NOTIONS.forEach(n => { if (!QUESTIONS.some(q => q.notion === n.id)) console.error(`Notion ${n.id} : sans question`); });
+    NOTIONS.forEach((n, i) => {
+      const bad = msg => console.error(`Notion ${n.id} : ${msg}`);
+      if (!QUESTIONS.some(q => q.notion === n.id)) bad('sans question');
+      if (!DESSINS[n.coupe]) bad(`coupe inconnue « ${n.coupe} »`);
+      if (!n.teinte) bad('sans teinte');
+      if (NOTIONS.findIndex(x => x.ile === n.ile && x.coupe === n.coupe) !== i) bad(`coupe « ${n.coupe} » déjà prise dans l'île`);
+    });
   }
 
   FX.init();
