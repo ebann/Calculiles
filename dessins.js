@@ -1,4 +1,4 @@
-/* Les illustrations des questions : `dessin: '<nom>'` dans levels.js.
+/* Les illustrations des questions : `dessin: '<nom>'` dans levels.js, ou `dessin: { tableau: [[titre, valeurs…], …] }`.
    Chaque dessin montre la situation, jamais la réponse. La classe « gagne » lance l'animation de fin :
    ce qui porte « ds-apres » n'apparaît qu'à ce moment, à la place de « ds-avant ».
    Toutes les animations sont en CSS (style.css, « dessins ») : elles s'arrêtent si l'appareil demande moins de mouvement. */
@@ -10,8 +10,8 @@
   const rubis = (x, y, s = 1, cl = '', k = 0, vers = '') => `<g transform="translate(${x} ${y}) scale(${s})"><g class="${cl}" style="--k:${k};${vers}"><path d="M-9 -4 L-5 -9 H5 L9 -4 L0 9Z" fill="#ff3d62" stroke="#fff" stroke-width="1"/><path d="M-9 -4 L-5 -9 L-3 -4Z M3 -4 L5 -9 L9 -4Z" fill="#ffb0bf"/></g></g>`;
   const avant = t => `<g class="ds-avant">${t}</g>`, apres = t => `<g class="ds-apres">${t}</g>`;
   const piece = (x, y, r = 8) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#ffd23f" stroke="#c98a12" stroke-width="2"/><circle cx="${x}" cy="${y}" r="${r * .5}" fill="#ffe88f"/>`;
-  // un petit coffre posé en (x, y), de 60 de large ; son couvercle peut se lever
-  const coffre = (x, y, s = 1, cl = '') => `<g class="${cl}"><g transform="translate(${x} ${y}) scale(${s})"><path d="M-26 -22 H26 V-8 H-26Z" fill="#5a2f14"/><g class="ds-lueur">${[-14, 0, 14].map(a => piece(a, -24, 7)).join('')}</g>
+  // un petit coffre posé en (x, y), de 60 de large ; son couvercle peut se lever sur ce qu'il y a dedans
+  const coffre = (x, y, s = 1, cl = '', dedans = [-14, 0, 14].map(a => piece(a, -24, 7)).join('')) => `<g class="${cl}"><g transform="translate(${x} ${y}) scale(${s})"><path d="M-26 -22 H26 V-8 H-26Z" fill="#5a2f14"/><g class="ds-lueur">${dedans}</g>
     <path class="ds-couvercle" d="M-29 -20 V-28 Q-29 -44 -12 -44 H12 Q29 -44 29 -28 V-20Z" fill="#c9803f" stroke="${E}" stroke-width="2.5"/>
     <rect x="-29" y="-21" width="58" height="21" rx="4" fill="#c9803f" stroke="${E}" stroke-width="2.5"/><path d="M-28 -17 H28" stroke="#ffd23f" stroke-width="4"/><rect x="-5" y="-22" width="10" height="11" rx="2" fill="#ffe88f" stroke="${E}" stroke-width="1.5"/></g></g>`;
   const sac = (x, y, t, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-14 -46 Q-34 -26 -30 -6 Q-28 2 0 2 Q28 2 30 -6 Q34 -26 14 -46Z" fill="#d7a560" stroke="${E}" stroke-width="2.5"/><path d="M-18 -56 Q0 -50 18 -56 L12 -45 H-12Z" fill="#e8c086" stroke="${E}" stroke-width="2.5" stroke-linejoin="round"/><path d="M-14 -45 H14" stroke="#c23b2e" stroke-width="4" stroke-linecap="round"/>${txt(0, -13, t, t.length > 3 ? 14 : 20)}</g>`;
@@ -60,12 +60,42 @@
     achats: [96, () => `<g class="ds-achat" style="--k:0"><g transform="translate(50 6)"><path d="M-28 6 L-10 0 L8 6 L28 0 V44 L8 50 L-10 44 L-28 50Z" fill="#f3d899" stroke="${E}" stroke-width="2.5" stroke-linejoin="round"/><path d="M-10 0 V44 M8 6 V50" stroke="${E}" stroke-width="1.5" opacity=".5"/><path d="M-20 38 Q-6 14 6 28 T20 14" stroke="#c23b2e" stroke-width="3" stroke-dasharray="6 5" fill="none"/></g></g>${etiquette(42, 80, '3', 26)}${piece(66, 78)}
       ${txt(100, 42, '+', 24)}${[0, 1, 2, 3].map(k => `<g transform="translate(${138 + k * 48} 0)"><g class="ds-achat" style="--k:${k + 1}"><path d="M-5 32 H5 L3 62 H-3Z" fill="#8a5a3c" stroke="${E}" stroke-width="2"/><g class="ds-flamme" style="--k:${k}"><path d="M0 4 Q14 18 8 28 Q0 36 -8 28 Q-14 18 0 4Z" fill="#ff8f3f"/><path d="M0 14 Q7 22 4 28 Q0 32 -4 28 Q-7 22 0 14Z" fill="#ffe56b"/></g></g>${etiquette(-7, 80, '5', 24)}${piece(14, 78, 7)}</g>`).join('')}`],
   };
+  // ici, les dessins de la Crique ; chaque autre île a son fichier dans dessins/, qui complète la même table
+  window.DESSINS = { table: DESSINS, aides: { E, txt, etiquette, avant, apres, piece, rubis, coffre, sac, balance } };
 
-  // → le dessin, ou '' si la question n'en a pas
+  /* ---------- un tableau de valeurs : [['Tours', '1', '2'], ['Prix (pièces)', '4', '7']] ----------
+     La première case d'une ligne est son titre. Les cases acceptent un peu de HTML. */
+  const page = new DOMParser();
+  // le texte pur d'un bout de HTML, prêt pour un aria-label ; une fraction se lit « 3/4 »
+  const texte = html => page.parseFromString(String(html).replace(/<span class="pt-frac"><b>(.*?)<\/b><b>(.*?)<\/b><\/span>/g, '$1/$2'), 'text/html')
+    .body.textContent.replace(/\s+/g, ' ').trim().replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  // la première ligne donne les titres des colonnes ; cellule(contenu, ligne, colonne) → ce qu'on met dans une case
+  const long = c => texte(c).length > 3 ? `<span class="tb-long">${c}</span>` : c;      // écrit plus petit
+  const tableau = (lignes, cellule = long) => `<table class="tableau">${lignes.map((ligne, i) => `<tr>${ligne.map((c, j) =>
+    j ? i ? `<td>${cellule(c, i, j)}</td>` : `<th scope="col">${cellule(c, i, j)}</th>` : `<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</table>`;
+  // → un message si les lignes ne font pas un tableau lisible sur un téléphone, sinon null
+  function verifieTableau(lignes) {
+    if (!Array.isArray(lignes) || lignes.length < 2 || lignes.length > 3) return 'un tableau a 2 ou 3 lignes';
+    if (!lignes.every(l => Array.isArray(l) && l.length >= 3 && l.length <= 6)) return 'un tableau a de 3 à 6 colonnes, titres compris';
+    if (lignes.some(l => l.length !== lignes[0].length)) return 'les lignes du tableau n\'ont pas la même longueur';
+    if (lignes.some(l => l.some(c => !['string', 'number'].includes(typeof c) || !texte(c)))) return 'une case du tableau n\'a pas de contenu';
+    if (lignes.some(l => /^\?/.test(texte(l[0])))) return 'une ligne du tableau n\'a pas de titre';
+    return null;
+  }
+
+  // → le dessin, ou '' si la question n'en a pas ; un { tableau } fait partie de l'énoncé, il se lit donc à voix haute
   window.dessin = (nom, gagne) => {
+    const cl = gagne ? ' gagne' : '';
+    if (nom && nom.tableau) {
+      const lu = nom.tableau.map(([titre, ...cases]) => `${texte(titre)} : ${cases.map(c => texte(c) === '?' ? 'inconnu' : texte(c)).join(', ')}.`).join(' ');
+      return `<div class="dessin ds-tableau${cl}" role="img" aria-label="Tableau. ${lu}">${tableau(nom.tableau)}</div>`;
+    }
     if (!DESSINS[nom]) return '';
     const [h, contenu] = DESSINS[nom];
-    return `<svg class="dessin ds-${nom}${gagne ? ' gagne' : ''}" viewBox="0 0 320 ${h}" aria-hidden="true">${contenu()}</svg>`;
+    return `<svg class="dessin ds-${nom}${cl}" viewBox="0 0 320 ${h}" aria-hidden="true">${contenu()}</svg>`;
   };
-  window.dessin.existe = nom => nom in DESSINS;
+  window.dessin.existe = nom => nom && nom.tableau ? !verifieTableau(nom.tableau) : typeof nom === 'string' && nom in DESSINS;
+  // → un message si le dessin d'une question ne peut pas s'afficher, sinon null
+  window.dessin.erreur = nom => !nom || window.dessin.existe(nom) ? null : nom.tableau ? verifieTableau(nom.tableau) : `dessin inconnu « ${typeof nom === 'string' ? nom : JSON.stringify(nom)} »`;
+  Object.assign(window.dessin, { tableau, long, verifieTableau, texte });
 })();

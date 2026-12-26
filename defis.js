@@ -1,5 +1,7 @@
 /* Calculîles — les défis : pour une notion, un niveau moyen puis un niveau difficile, à jouer depuis l'écrin.
-   Chaque niveau range ses recettes par code ('D01'), affiché dans le jeu. Un code publié est permanent. Une recette tire des nombres au hasard et renvoie une question :
+   Chaque niveau range ses recettes par code ('D01'), affiché dans le jeu. Un code publié est permanent.
+   Ici, les notions de la Crique des Nombres. Les autres îles ont leur fichier dans defis/, qui reprend les outils de celui-ci (window.OUTILS_DEFIS).
+   Une recette tire des nombres au hasard et renvoie une question :
    { texte, rep, unite, touches, pieges, indices, … }, au format de son type (« nombre » sauf mention, voir types/). */
 (() => {
   'use strict';
@@ -9,11 +11,13 @@
   const parmi = liste => liste[ent(0, liste.length - 1)];
   // retire jusqu'à ce que les nombres conviennent
   const tire = (f, ok) => { let x; do x = f(); while (!ok(x)); return x; };
-  const nb = n => String(n).replace('-', '−');
+  const nb = n => String(n).replace('-', '−').replace('.', ',');
   const par = n => n < 0 ? `(${nb(n)})` : nb(n);
-  // les pièges [réponse fausse, message] : on garde les entiers différents de la bonne réponse, le premier d'abord
-  const question = (rep, texte, indices, pieges, reste = {}) => ({ rep: String(rep), texte: texte.replace(/ ([?!:;])/g, '\u00a0$1'), indices, ...reste,
-    pieges: Object.fromEntries(pieges.filter(([p]) => Number.isInteger(p) && p !== rep).reverse()) });
+  const insecable = s => s.replace(/ ([?!:;])/g, '\u00a0$1');
+  // les pièges [réponse fausse, message] : on garde les nombres qu'on peut taper et différents de la bonne réponse, le premier d'abord.
+  // Un nombre à virgule ne sert que si le pavé a la touche ',' ; il s'arrête au plus tard aux millièmes
+  const question = (rep, texte, indices, pieges, reste = {}) => ({ rep: String(rep), texte: insecable(texte), indices, ...reste,
+    pieges: Object.fromEntries(pieges.filter(([p]) => p !== rep && (Number.isInteger(p) || (reste.touches || '').includes(',') && /^-?\d+\.\d{1,3}$/.test(p))).reverse()) });
 
   /* ---------- la fraction d'une quantité : a/b d'un total fait de b parts de k ---------- */
   const FRACTIONS = [[2, 3], [3, 4], [2, 5], [3, 5], [4, 5], [5, 6], [3, 8], [5, 8]];
@@ -22,6 +26,8 @@
   /* ---------- soustraire un relatif ---------- */
   const relatif = (rep, texte, indices, pieges, unite) => question(rep, texte, indices, pieges, { touches: '-', unite });
   const OPPOSE = 'Soustraire un nombre, c\'est ajouter son <b>opposé</b>.';
+
+  window.OUTILS_DEFIS = { ent, parmi, tire, nb, insecable, question };
 
   window.DEFIS = {
     'fraction-quantite': {
