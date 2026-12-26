@@ -8,6 +8,7 @@ self.FILES = [
   "style.css",
   "levels.js",
   "defis.js",
+  "defis/lettres.js",
   "dessins.js",
   "moteur/archipel.js",
   "types/choix.js",
