@@ -409,8 +409,7 @@ body.in-game { display: flex; flex-direction: column; min-height: 100vh; min-hei
 .map-head .subtitle { margin: 2px 0 12px; }
 .map { display: flex; justify-content: center; }
 .map-svg {
-  display: block; height: auto; aspect-ratio: var(--ar); border-radius: 28px;
-  box-shadow: 0 18px 50px rgba(40, 90, 160, .3);
+  display: block; height: auto; aspect-ratio: var(--ar); overflow: visible;
   transition: transform .55s cubic-bezier(.6, 0, .3, 1), opacity .5s ease-in;
 }
 .map-svg text { font-family: inherit; text-anchor: middle; }
@@ -421,11 +420,10 @@ body.in-game { display: flex; flex-direction: column; min-height: 100vh; min-hei
 .isl:hover .isl-body, .isl:focus-visible .isl-body { transform: scale(1.07); }
 .isl.locked { cursor: not-allowed; }
 .isl.locked .il-prog { fill: var(--ink2); }
-.isl-label rect { filter: drop-shadow(0 3px 4px rgba(40, 60, 120, .25)); }
 .map-tip {
   position: fixed; left: 50%; bottom: 24px; z-index: 30; transform: translateX(-50%);
   width: max-content; max-width: min(520px, 90vw); text-align: center;
-  background: #fff; padding: 12px 18px; border-radius: 18px; box-shadow: var(--shadow);
+  background: #fff6dc; padding: 12px 18px; border: 2px solid #8a5a2b; border-radius: 12px; box-shadow: var(--shadow);
 }
 .map-tip.pop { animation: tipIn .35s cubic-bezier(.3, 1.6, .5, 1); }
 @keyframes tipIn { from { opacity: 0; transform: translate(-50%, 20px); } }
@@ -495,7 +493,6 @@ body.in-game { display: flex; flex-direction: column; min-height: 100vh; min-hei
 @media (max-width: 600px) {
   .map-head .subtitle { display: none; }
   .map-head .title { font-size: 26px; }
-  .map-svg { border-radius: 20px; }
   .isl-head { padding: 7px 9px; gap: 8px; border-radius: 16px; }
   #map-btn { padding: 6px 10px; }
   .isl-emoji { font-size: 28px; }
@@ -562,7 +559,6 @@ html[data-vt="next"]::view-transition-new(root) { animation-name: vtNextNew; ani
 @keyframes vtNextNew { from { transform: translateX(40%) rotate(4deg); opacity: 0; } }
 
 /* ---------- la carte ---------- */
-.map-svg { box-shadow: 0 18px 50px rgba(40, 90, 160, .3), inset 0 0 0 6px #fff; }
 .isl .hit { cursor: pointer; }
 .isl.locked .hit { cursor: help; }
 .isl.nudge .isl-body { animation: nudge .45s; }
