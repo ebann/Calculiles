@@ -1,6 +1,6 @@
 /* Type « choix » : une question, plusieurs réponses. On en touche une, puis ✓.
    { id, type: 'choix', name, texte, choix: […], ok: <indice>, indices: […], rappel: { t, x, h },
-     pieges: { '<choix faux>': '<message>' }, dessin: '<nom, dans dessins.js>', fact } */
+     pieges: { '<choix faux>': '<message>' }, dessin: '<nom, dans dessins.js>' ou { tableau: […] }, fact } */
 window.TYPES.choix = ({ $, $$, Sound, shake, etat }) => {
   const { dessin } = window;
   const boutons = () => $$('#exercice .achoice');
@@ -45,7 +45,7 @@ window.TYPES.choix = ({ $, $$, Sound, shake, etat }) => {
       if (!Number.isInteger(q.ok) || q.ok < 0 || q.ok >= q.choix.length) return 'la bonne réponse est hors des choix';
       const piege = Object.keys(q.pieges || {}).find(p => q.choix.indexOf(p) < 0 || p === q.choix[q.ok]);
       if (piege) return `le piège « ${piege} » n'est pas un choix faux`;
-      if (q.dessin && !dessin.existe(q.dessin)) return `dessin inconnu « ${q.dessin} »`;
+      if (dessin.erreur(q.dessin)) return dessin.erreur(q.dessin);
       if (!q.rappel || !q.indices || !q.indices.length) return 'il manque le rappel ou un indice';
       return null;
     },

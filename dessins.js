@@ -1,4 +1,4 @@
-/* Les illustrations des questions : `dessin: '<nom>'` dans levels.js.
+/* Les illustrations des questions : `dessin: '<nom>'` dans levels.js, ou `dessin: { tableau: [[titre, valeurs…], …] }`.
    Chaque dessin montre la situation, jamais la réponse. La classe « gagne » lance l'animation de fin :
    ce qui porte « ds-apres » n'apparaît qu'à ce moment, à la place de « ds-avant ».
    Toutes les animations sont en CSS (style.css, « dessins ») : elles s'arrêtent si l'appareil demande moins de mouvement. */
@@ -63,11 +63,39 @@
   // ici, les dessins de la Crique ; chaque autre île a son fichier dans dessins/, qui complète la même table
   window.DESSINS = { table: DESSINS, aides: { E, txt, etiquette, avant, apres, piece, rubis, coffre, sac, balance } };
 
-  // → le dessin, ou '' si la question n'en a pas
+  /* ---------- un tableau de valeurs : [['Tours', '1', '2'], ['Prix (pièces)', '4', '7']] ----------
+     La première case d'une ligne est son titre. Les cases acceptent un peu de HTML. */
+  const page = new DOMParser();
+  // le texte pur d'un bout de HTML, prêt pour un aria-label ; une fraction se lit « 3/4 »
+  const texte = html => page.parseFromString(String(html).replace(/<span class="pt-frac"><b>(.*?)<\/b><b>(.*?)<\/b><\/span>/g, '$1/$2'), 'text/html')
+    .body.textContent.replace(/\s+/g, ' ').trim().replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  // la première ligne donne les titres des colonnes ; cellule(contenu, ligne, colonne) → ce qu'on met dans une case
+  const long = c => texte(c).length > 3 ? `<span class="tb-long">${c}</span>` : c;      // écrit plus petit
+  const tableau = (lignes, cellule = long) => `<table class="tableau">${lignes.map((ligne, i) => `<tr>${ligne.map((c, j) =>
+    j ? i ? `<td>${cellule(c, i, j)}</td>` : `<th scope="col">${cellule(c, i, j)}</th>` : `<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</table>`;
+  // → un message si les lignes ne font pas un tableau lisible sur un téléphone, sinon null
+  function verifieTableau(lignes) {
+    if (!Array.isArray(lignes) || lignes.length < 2 || lignes.length > 3) return 'un tableau a 2 ou 3 lignes';
+    if (!lignes.every(l => Array.isArray(l) && l.length >= 3 && l.length <= 6)) return 'un tableau a de 3 à 6 colonnes, titres compris';
+    if (lignes.some(l => l.length !== lignes[0].length)) return 'les lignes du tableau n\'ont pas la même longueur';
+    if (lignes.some(l => l.some(c => !['string', 'number'].includes(typeof c) || !texte(c)))) return 'une case du tableau n\'a pas de contenu';
+    if (lignes.some(l => /^\?/.test(texte(l[0])))) return 'une ligne du tableau n\'a pas de titre';
+    return null;
+  }
+
+  // → le dessin, ou '' si la question n'en a pas ; un { tableau } fait partie de l'énoncé, il se lit donc à voix haute
   window.dessin = (nom, gagne) => {
+    const cl = gagne ? ' gagne' : '';
+    if (nom && nom.tableau) {
+      const lu = nom.tableau.map(([titre, ...cases]) => `${texte(titre)} : ${cases.map(c => texte(c) === '?' ? 'inconnu' : texte(c)).join(', ')}.`).join(' ');
+      return `<div class="dessin ds-tableau${cl}" role="img" aria-label="Tableau. ${lu}">${tableau(nom.tableau)}</div>`;
+    }
     if (!DESSINS[nom]) return '';
     const [h, contenu] = DESSINS[nom];
-    return `<svg class="dessin ds-${nom}${gagne ? ' gagne' : ''}" viewBox="0 0 320 ${h}" aria-hidden="true">${contenu()}</svg>`;
+    return `<svg class="dessin ds-${nom}${cl}" viewBox="0 0 320 ${h}" aria-hidden="true">${contenu()}</svg>`;
   };
-  window.dessin.existe = nom => nom in DESSINS;
+  window.dessin.existe = nom => nom && nom.tableau ? !verifieTableau(nom.tableau) : typeof nom === 'string' && nom in DESSINS;
+  // → un message si le dessin d'une question ne peut pas s'afficher, sinon null
+  window.dessin.erreur = nom => !nom || window.dessin.existe(nom) ? null : nom.tableau ? verifieTableau(nom.tableau) : `dessin inconnu « ${typeof nom === 'string' ? nom : JSON.stringify(nom)} »`;
+  Object.assign(window.dessin, { tableau, long, verifieTableau, texte });
 })();
