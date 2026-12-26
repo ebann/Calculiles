@@ -235,7 +235,7 @@ main { position: relative; z-index: 1; max-width: 1400px; margin: 0 auto; paddin
   transition: transform .15s cubic-bezier(.3,1.8,.5,1);
 }
 /* --q : l'avancement de la pierre dans son niveau, de 0 à 1. Plus il est grand, plus elle est vive et nette */
-.brute { filter: saturate(calc(.6 + .45 * var(--q))) brightness(calc(.86 + .14 * var(--q))); }
+.brute { filter: saturate(calc(.75 + .3 * var(--q))) brightness(calc(1.12 - .04 * var(--q))); }
 .taillee, .bijou { filter: saturate(calc(.95 + .25 * var(--q))) brightness(calc(1 + .06 * var(--q))); }
 .fele { opacity: calc(.9 - .6 * var(--q)); }
 .branche { opacity: calc(1 - 1.7 * var(--q)); }
