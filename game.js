@@ -288,7 +288,7 @@
     A.play(q, {
       level, defi: { notion, niveau, justes, sac }, noReset: true,
       label: `${NIVEAUX[niveau].nom} <span class="defi-compte">${compteur(justes)}</span>`,
-      bubble: justes || sac.length < Object.keys(DEFIS[notion.id][niveau]).length - 1 ? 'Question suivante !' : `Trouve <b>${SERIE} réponses du premier coup</b>, sans indice. Le rappel est permis !`,
+      bubble: justes || sac.length < Object.keys(DEFIS[notion.id][niveau]).length - 1 ? 'Question suivante\u00a0!' : `Trouve <b>${SERIE} réponses du premier coup</b>, sans indice. Le rappel est permis\u00a0!`,
       back: () => quitteDefi(notion),
       onWin: winDefi,
     });

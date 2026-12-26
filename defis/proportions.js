@@ -7,7 +7,7 @@
   const { calcul } = window.ECRITURE;
   const { ent, parmi, tire, nb, mesures, formes } = window.OUTILS_DEFIS;
   // « 12 pièces », « 40 % », « 2 h 30 min », « 1 100 » et « met-elle » restent sur la même ligne
-  const colle = mesures('%|kg|km/h|km|cm|m|mL|h|min|litres|minutes|heures|pièces?');
+  const colle = mesures('%|kg|km/h|km|cm|m|mL|h|min|litres|minutes|heures?|pièces?');
   const { nombre, choix } = formes(s => colle(s).replace(/(\d\u00a0h|«) | (?=»)/g, '$1\u00a0').replace(/-(?=elle|il|on|tu|midi)/g, '\u2060-\u2060')
     .replace(/(?<![\d,])\d(?=\d{3}(?!\d))/g, '$&\u00a0'));
   const pieces = n => `${nb(n)} pièce${n > 1 ? 's' : ''}`;
