@@ -1,6 +1,6 @@
 # Contribuer
 
-À lire avant de changer quoi que ce soit. Le thème, les îles et les règles du jeu sont dans [PROJET.md](PROJET.md).
+À lire avant de changer quoi que ce soit. Le thème, les îles et les règles du jeu sont dans [PROJET.md](PROJET.md). Le contrat du moteur est dans [moteur/MOTEUR.md](moteur/MOTEUR.md).
 
 Il faut : Git, Python 3 (serveur local), et GitHub CLI (`gh`) connecté avec un accès en écriture.
 
@@ -92,6 +92,20 @@ git worktree add -b issue-12-nom-court ../Calculiles.worktrees/issue-12-nom-cour
 - Changer `CACHE` dans `sw.js` à chaque publication.
 - Tout fichier du jeu ajouté ou supprimé l'est aussi dans `FILES` de `sw.js`. Un seul fichier manquant empêche l'installation hors ligne.
 
+### Le moteur
+
+- `moteur/` est une copie du dépôt [ebann/Archipel](https://github.com/ebann/Archipel), partagée avec les autres jeux. `game.js` et `style.css` ne gardent que ce qui est propre à Calculîles.
+- Ne pas modifier `moteur/` ici. Un défaut ou un manque du moteur se règle dans Archipel, puis on met la copie à jour. Sinon, la prochaine mise à jour écrase le changement ou crée un conflit.
+- Mettre la copie à jour :
+
+```powershell
+git remote add moteur https://github.com/ebann/Archipel.git   # une seule fois par clone
+git subtree pull --prefix=moteur moteur main --squash
+```
+
+- Changer ensuite `CACHE` dans `sw.js`, ajouter à `FILES` tout nouveau fichier du moteur dont le jeu se sert, et rejouer le jeu.
+- Une PR qui ajoute ou met à jour `moteur/` se fusionne avec un commit de fusion, jamais en squash : sinon `git subtree pull` perd son repère.
+
 ### Vérifier
 
 ```powershell
@@ -124,6 +138,7 @@ gh pr create --base main --title 'Décrire le résultat' --body-file <fichier>
 
 ```powershell
 gh pr merge 34 --squash
+gh pr merge 34 --merge    # si la PR ajoute ou met à jour moteur/
 ```
 
 - Seulement quand tout le « Terminé quand » est vérifié. S'il reste un point que seul un humain peut juger, attendre sa réponse.

@@ -1,6 +1,6 @@
 # Calculîles · la chasse au trésor des maths
 
-Mini-jeu web pour apprendre les maths du collège (5e → 4e → 3e), construit sur le moteur d'**ArchiPerles** (dépôt `ebann/PearlChem`).
+Mini-jeu web pour apprendre les maths du collège (5e → 4e → 3e), construit sur le moteur commun **Archipel** (dépôt `ebann/Archipel`, copié dans `moteur/`).
 Joueuse visée : une fille de 12 ans, qui pourra y jouer jusqu'en 3e.
 
 La clé de sauvegarde (`calculiles.v1`) et le nom du cache hors-ligne (`calculiles-*`) sont propres au jeu : ArchiPerles est publié sur la même origine `ebann.github.io` et partage donc le même stockage local et les mêmes caches.
@@ -96,29 +96,27 @@ L'accueil demande le prénom, pas la classe : tout le monde commence en 5e.
 
 ---
 
-## 3. Ce qu'on garde du moteur ArchiPerles
+## 3. Le moteur et le jeu
 
-Dans `game.js`, sauf mention :
+Le jeu tourne sur **Archipel**, le moteur commun, copié dans `moteur/`. Son contrat est dans [moteur/MOTEUR.md](moteur/MOTEUR.md), la façon de le mettre à jour dans [CONTRIBUTING.md](CONTRIBUTING.md).
 
-- **Sauvegarde** : identifiants de question permanents (ne jamais réutiliser un id publié), champ `v` de version, `open` pour ne jamais reverrouiller ce qui a été ouvert.
-- **Étoiles** : 3 − indice payant − (2 erreurs ou plus), minimum 1.
-- **Boss** : chrono, diadème, jamais de défaite (`startBoss`, `stopBoss`).
-- **Carte** (`renderMap`) : un parchemin aux bords abîmés (`parchemin`), dessiné à l'encre (`ENCRE`). Une île ouverte est en couleurs, une île fermée reste couleur papier. Routes en tirets rouges, pâles vers une île fermée, X rouge sur la dernière île, noms sur des rubans. Îles en taches, brouillard + nuage endormi, déblocage par `after: '<id d'étape>'`, écran « ☀️ Nouvelle île découverte ! » (`regionReveal`), boussole, galion, bateau. Deux mises en page : `wide` (ordinateur) et `tall` (téléphone).
-- **Chemin d'une île** (`showIsland`) : pierres, panneaux d'étape, décor emoji par île (`PATH_DECO`), ⛵ Départ / 🏰 arrivée, pion qui saute (`hop`).
-- **Transitions** zoom (`vt`, View Transitions API), intro sous les nuages, remise à zéro du zoom à chaque écran.
-- **Mascotte** (`say` + humeurs), bulle qui se déplie.
-- **Tutos** (`TUTOS`, `tutorial`) : 1 ou 2 bulles max à la 1re rencontre d'un type d'exercice, bulle fixe en bas/haut, « 💡 + ✓ » présentés une seule fois ; mode **coach** pas à pas (`ask` = question à choix, `wait` = attend un geste).
-- **Aide** : gros bouton 💡 à côté de ✓, qui pulse après 2 erreurs ou 60 s ; rappel contextuel (`showRappel`), puis indices payants (−1 ★).
-- **Victoire** : confettis (`FX`), étoiles une par une, « Le savais-tu ? », pierre qui s'envole dans l'écrin (`discover`).
-- **Sons** synthétisés (`Sound`) + vibrations Android (coupées avec le son).
-- **Accueil** : présentation de la mascotte, prénom, « tout effacer » (oublie aussi le prénom).
+Le moteur fait : la carte et le brouillard, le chemin d'une île, l'écran d'exercice, les pièces, le boss, l'aide, les tutos, la victoire, les sons, la sauvegarde, l'accueil et le prénom, le hors-ligne et la mise à jour.
+
+Le jeu apporte, dans `game.js` :
+
+- **Les dessins** : la carte en parchemin aux bords abîmés (`DESSIN_CARTE`, `parchemin`), à l'encre (`ENCRE`), avec boussole et galion. Une île ouverte est en couleurs, une île fermée reste couleur papier. Routes en tirets rouges, pâles vers une île fermée ; X rouge sur la dernière île ; noms sur des rubans. Et Pépite (`pepite`).
+- **Le contrat** (`Archipel.create`) : les textes, les couleurs, les tutos et les `hooks`.
+- **L'écrin** : les pierres (`pierre`), `gagnePierres`, la fiche (`openCoffret`) et les défis (`startDefi`, `winDefi`). `decouverte` dit au moteur quoi montrer pour une nouvelle pierre.
+- **`selfTest`** : les vérifications propres au jeu, en plus de celles du moteur.
+
+Règles du jeu à connaître :
+
+- **Pièces** : 3 − indice payant − (2 erreurs ou plus), minimum 1. Dans la sauvegarde, elles s'appellent `stars`.
+- **Boss** : un chrono, un diadème, jamais de défaite.
+- **Une île dont l'étape `after` n'a pas encore de question** garde sa route, pâle : `levels.js` lui donne `from`, l'île de départ.
+- **Mise à jour** : **changer `CACHE` de `sw.js` à chaque publication**, c'est ce qui la signale. La progression reste. Une sauvegarde illisible est copiée dans `calculiles.v1.secours`.
+- **`style.css`** se charge après `moteur/archipel.css` et le corrige : une règle commune aux jeux n'y est pas répétée.
 - **Debug** 🐞 visible seulement en localhost : tout marquer comme réalisé. `?all` dans l'URL ouvre tout.
-- **Hors-ligne** : `sw.js` (réseau d'abord, copie en cache sinon). **Changer `CACHE` à chaque publication** : c'est ce qui signale une mise à jour.
-  - Le jeu ouvert cherche une mise à jour au démarrage, au retour au premier plan et toutes les 30 minutes (`autoUpdate`).
-  - Il se recharge seul, une fois, sur la carte ou le chemin d'une île ; jamais pendant un exercice, une victoire, une animation ou avec une fenêtre ouverte.
-  - La progression reste. Une sauvegarde illisible est copiée dans `calculiles.v1.secours`.
-- **Auto-vérification** des questions dans la console (`selfTest`).
-- `fitScreen` : la zone de jeu rétrécit pour tenir dans l'écran sans défiler.
 
 ## 4. Les îles et les questions dans le code
 
@@ -147,7 +145,7 @@ Dans `game.js`, sauf mention :
 ### Les défis
 
 - Le chemin fait découvrir une notion et donne la pierre brute. Le défi moyen la taille, le défi difficile la polit et la sertit.
-- Ils se lancent depuis la fiche de la pierre, dans l'écrin. La fiche dit quoi faire (`SUITES`). Dès qu'on gagne une pierre brute ou taillée, le jeu propose le défi suivant, maintenant ou plus tard, et attend la réponse (`discover`). Ils sont facultatifs et ne bloquent rien. Le difficile s'ouvre quand la pierre est taillée.
+- Ils se lancent depuis la fiche de la pierre, dans l'écrin. La fiche dit quoi faire (`SUITES`). Dès qu'on gagne une pierre brute ou taillée, le jeu propose le défi suivant, maintenant ou plus tard, et attend la réponse (`decouverte`). Ils sont facultatifs et ne bloquent rien. Le difficile s'ouvre quand la pierre est taillée.
 - Un défi se gagne avec 3 bonnes réponses du premier coup, sans indice (`SERIE`). Le rappel est permis. Une question ratée se termine, ne compte pas, et une autre arrive.
 - Les défis ne donnent pas de pièces : les pièces récompensent la justesse sur le chemin, la pierre montre la maîtrise.
 - `defis.js` range les recettes par notion puis par niveau (`moyen`, `difficile`). Une recette tire ses nombres au hasard et renvoie une question. Il en faut au moins 3 par niveau, toutes différentes : une série les utilise toutes avant d'en reprendre une.
@@ -157,7 +155,7 @@ Dans `game.js`, sauf mention :
 
 ## 5. Plan de travail conseillé
 
-1. **Découper `game.js`** en un moteur qui ne sait rien de la matière, et des types d'exercices qui se branchent tous de la même façon. Un type = un fichier dans `types/`, chargé avant `game.js` dans `index.html` et ajouté à `FILES` dans `sw.js` :
+1. **Les types d'exercices** se branchent tous de la même façon. Un type = un fichier dans `types/`, chargé entre `moteur/archipel.js` et `game.js` dans `index.html`, et ajouté à `FILES` dans `sw.js` :
    ```js
    window.TYPES.monType = jeu => ({
      icone,             // emoji de la pierre sur le chemin
@@ -168,7 +166,7 @@ Dans `game.js`, sauf mention :
      hint(step),        // → le texte de l'indice numéro step, à partir de 0
      winText(q),        // la réponse, en une ligne, dans la fenêtre de victoire
      winScene(q),       // le dessin de la fenêtre de victoire
-     tuto,              // 1 ou 2 bulles, au format de TUTOS
+     tuto,              // 1 ou 2 bulles, au format des tutos du moteur
      verifie(q),        // → un message d'erreur si la question est fausse, sinon null
    });
    ```

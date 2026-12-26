@@ -1,6 +1,6 @@
 # Calculîles
 
-La chasse au trésor des maths (5e → 3e), sur le moteur d'ArchiPerles.
+La chasse au trésor des maths (5e → 3e), sur le moteur [Archipel](https://github.com/ebann/Archipel).
 
 Jouer : https://ebann.github.io/Calculiles/
 
