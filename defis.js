@@ -20,10 +20,10 @@
     pieges: Object.fromEntries(pieges.filter(([p]) => p !== rep && (Number.isInteger(p) || (reste.touches || '').includes(',') && /^-?\d+\.\d{1,3}$/.test(p))).reverse()) });
 
   /* ---------- pour les fichiers de defis/ ---------- */
-  // des textes où un nombre reste collé à son unité (unites : 'kg|cm|m'), et « a-t-il » entier
+  // des textes où un nombre reste collé à son unité (unites : 'kg|cm|m'), et « a-t-il » ou « est-il » entiers
   const mesures = unites => {
     const suivi = new RegExp(`(\\d|</i>) (?=(?:${unites})(?![\\p{L}\\d]))`, 'gu');
-    return s => insecable(s).replace(suivi, '$1\u00a0').replace(/-t-(?=il|elle|on)/g, '\u2060-\u2060t\u2060-\u2060');
+    return s => insecable(s).replace(suivi, '$1\u00a0').replace(/-(?:t-)?(?=(?:il|elle|on|tu|ce)\b)/g, x => x.replace(/-/g, '\u2060-\u2060'));
   };
   // les deux formes de question, dont tous les textes passent par propre()
   const formes = propre => ({

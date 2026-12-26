@@ -720,7 +720,7 @@
       indices: [`Pour 0 kg, combien paie${T}on ?`, `Imagine une règle qui part de 0 : où touche${T}elle tous les points ?`],
       fact: 'Après la guerre de Crimée, l\'infirmière Florence Nightingale a montré avec des diagrammes de quoi mouraient les soldats.' },
     { id: 'proportions-5e-23', code: 'P23', type: 'nombre', notion: 'graphique-proportionnel', name: 'Le dernier code du marché', coffre: true, rep: '15',
-      texte: 'Sur un graphique, les prix du riz sont alignés avec 0. 4 kg coûtent 6 pièces : le code est le prix de 10 kg.',
+      texte: 'Sur un graphique, les prix du riz sont alignés avec 0. On paie 6 pièces pour 4 kg : le code est le prix de 10 kg.',
       pieges: { '12': '6 kg de plus, ce n\'est pas 6 pièces de plus.', '60': 'Ça, c\'est le prix de <b>40</b> kg.' },
       rappel: RAPPELS['graphique-proportionnel'],
       indices: ['Combien coûtent 2 kg ?', '10 kg, c\'est 5 fois 2 kg.'],
