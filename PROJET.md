@@ -243,21 +243,21 @@ Règles du jeu à connaître :
      - Chaque mode a son tuto, montré une fois (`tutoKind`). Les axes ne sont expliqués qu'au premier des deux.
      - Pour un coach : `.gr-cadre`, `.gr-lire`, `.gr-placer`, et `.gr-bouton`, qui a `aria-pressed="true"` quand le point est choisi.
    - Type `plan` (`types/plan.js`) : on pose un X sur un croisement, ou on touche un des ronds proposés. Une question : `{ id, type: 'plan', name, texte, min, max, axes, fond, apres, decor, cibles, rep: [3, 2], pieges, indices, rappel, fact }`.
-    - Le plan va de `min` à `max` dans les deux sens, −5 à 5 sans précision, 12 carreaux au plus. `axes: true` ajoute les axes et leurs nombres.
-    - `fond` : la figure, dessinée dans l'ordre. `apres` : les mêmes éléments, qui apparaissent l'un après l'autre à la victoire. Un lecteur d'écran lit `fond`, jamais `apres`.
-      - `['point', [-2, 3], 'A']` : le nom est facultatif, sa place est choisie pour ne rien toucher.
-      - `['segment', p, q]`, `['pointille', p, q]`, `['droite', p, q]` (prolongée jusqu'aux bords), avec une couleur facultative à la fin : `'rouge'`, `'bleu'`, `'vert'` ou `'or'`.
-      - `['polygone', [p, q, r], 'pierre']` : `'pierre'` et `'vide'` ont un contour ; `'jaune'`, `'rouge'`, `'bleu'`, `'vert'` et `'or'` n'en ont pas.
-      - `['cercle', centre, rayon]`. Le lecteur d'écran tait le centre s'il est la réponse.
-      - `['angle', sommet, p, q, 'rouge']`, `p` et `q` sur les deux côtés : `'rouge'` (double arc), `'bleu'`, `'vert'` ou `'or'`. Un angle droit se dessine en carré.
-      - `['texte', [1, 2], '180°']` : un mot centré sur ce point.
-    - `cibles: [[0, 1], [2, 2], [-2, 2]]` : les seuls endroits qu'on peut toucher, au moins 3, à 2 carreaux au moins les uns des autres. Chaque rond colorie l'angle où il est posé : le type le trouve à partir des traits de `fond`.
-    - `pieges: { '2;3': '<message>' }` : la clé est `x;y`, avec le moins du clavier et sans espace.
-    - `decor: '<nom>'` : un dessin de `DESSINS.table`, de 320 de haut, placé sous `fond`. Le type lui donne le repère : `'puits': [320, ({ px, py, pas }) => …]`. `px(x)` et `py(y)` rendent la place d'une valeur, `pas` la taille d'un carreau. Ses parties `ds-apres` apparaissent à la victoire. Son troisième élément, s'il existe, est lu à voix haute.
-    - `window.plan` (`dessins.js`) trace le plan : `plan(q)` rend un morceau de SVG de 320 sur 320, sans la balise `<svg>`, et `plan.repere(q)` son repère. Un dessin nommé peut s'en servir.
-    - Les flèches déplacent le X, ou passent d'un rond à l'autre. Le tuto montre le X ; `coach-formes-5e-05` montre les ronds.
-    - Pour un coach : `.pl-cadre`, `.pl-pose`, et `.pl-rond`, qui a `aria-pressed="true"` quand il est choisi.
-  - `types/croisement.js` n'est pas un type : `croisement(svg, evenement, xs, ys)` donne le croisement d'un quadrillage le plus proche du doigt, sous la forme `[rang dans xs, rang dans ys]`. `xs` et `ys` sont la place des traits dans le `viewBox`. Le zoom et le défilement sont pris en compte.
+     - Le plan va de `min` à `max` dans les deux sens, −5 à 5 sans précision, 12 carreaux au plus. `axes: true` ajoute les axes et leurs nombres.
+     - `fond` : la figure, dessinée dans l'ordre. `apres` : les mêmes éléments, qui apparaissent l'un après l'autre à la victoire. Un lecteur d'écran lit `fond`, jamais `apres`.
+       - `['point', [-2, 3], 'A']` : le nom est facultatif, sa place est choisie pour ne rien toucher.
+       - `['segment', p, q]`, `['pointille', p, q]`, `['droite', p, q]` (prolongée jusqu'aux bords), avec une couleur facultative à la fin : `'rouge'`, `'bleu'`, `'vert'` ou `'or'`.
+       - `['polygone', [p, q, r], 'pierre']` : `'pierre'` et `'vide'` ont un contour ; `'jaune'`, `'rouge'`, `'bleu'`, `'vert'` et `'or'` n'en ont pas.
+       - `['cercle', centre, rayon]`. Le lecteur d'écran tait le centre s'il est la réponse.
+       - `['angle', sommet, p, q, 'rouge']`, `p` et `q` sur les deux côtés : `'rouge'` (double arc), `'bleu'`, `'vert'` ou `'or'`. Un angle droit se dessine en carré.
+       - `['texte', [1, 2], '180°']` : un mot centré sur ce point.
+     - `cibles: [[0, 1], [2, 2], [-2, 2]]` : les seuls endroits qu'on peut toucher, au moins 3, à 2 carreaux au moins les uns des autres. Chaque rond colorie l'angle où il est posé : le type le trouve à partir des traits de `fond`.
+     - `pieges: { '2;3': '<message>' }` : la clé est `x;y`, avec le moins du clavier et sans espace.
+     - `decor: '<nom>'` : un dessin de `DESSINS.table`, de 320 de haut, placé sous `fond`. Le type lui donne le repère : `'puits': [320, ({ px, py, pas }) => …]`. `px(x)` et `py(y)` rendent la place d'une valeur, `pas` la taille d'un carreau. Ses parties `ds-apres` apparaissent à la victoire. Son troisième élément, s'il existe, est lu à voix haute.
+     - `window.plan` (`dessins.js`) trace le plan : `plan(q)` rend un morceau de SVG de 320 sur 320, sans la balise `<svg>`, et `plan.repere(q)` son repère. Un dessin nommé peut s'en servir.
+     - Les flèches déplacent le X, ou passent d'un rond à l'autre. Le tuto montre le X ; `coach-formes-5e-05` montre les ronds.
+     - Pour un coach : `.pl-cadre`, `.pl-pose`, et `.pl-rond`, qui a `aria-pressed="true"` quand il est choisi.
+   - `types/croisement.js` n'est pas un type : `croisement(svg, evenement, xs, ys)` donne le croisement d'un quadrillage le plus proche du doigt, sous la forme `[rang dans xs, rang dans ys]`. `xs` et `ys` sont la place des traits dans le `viewBox`. Le zoom et le défilement sont pris en compte.
    - `dessins.js` range les illustrations des types `choix`, `nombre` et `tableau`. `dessin: '<nom>'` montre la sienne entre l'énoncé et la réponse. `verifie` signale un nom inconnu.
      - `dessin: { tableau: [['Tours', '1', '2'], ['Prix (pièces)', '4', '7']] }` affiche un tableau de valeurs, même dans un défi. Il fait partie de l'énoncé : son `aria-label` lit toutes ses valeurs (`'?'` se lit « inconnu »).
      - **Un dessin montre la situation et ne donne jamais la réponse** : ni résultat écrit, ni balance penchée, ni coffre différent des autres.
