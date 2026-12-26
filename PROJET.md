@@ -124,6 +124,7 @@ Dans `game.js`, sauf mention :
 
 - `levels.js` contient les notions (`NOTIONS`), les questions (`QUESTIONS`), les îles (`ISLANDS`) et les étapes (`STAGES` : `5e`, `4e`, `3e`).
 - L'id d'une étape est `<île>-<classe>` (`nombres-5e`), celui d'une question `<île>-<classe>-<numéro>` (`nombres-5e-01`).
+- Chaque question a un `code` court, une lettre et deux chiffres, affiché en haut de l'écran pour la nommer dans un signalement. La lettre est celle de l'île (N, L, P, F, H, A). Les défis prennent D, un code par recette. Un code est permanent et jamais réutilisé.
 - Une île s'ouvre quand l'étape `after` est finie. Une île sans question reste sous les nuages, même avec `?all`.
 - Le boss est la dernière question de l'étape 3e. Une île sans étape 3e n'a pas de boss.
 - Un boss est une question `nombre` dont la réponse est un entier positif : `selfTest` signale les autres. `types/nombre.js` l'habille en coffre à cadenas, avec une molette par chiffre. Le pavé n'a alors ni virgule, ni moins, ni barre de fraction.
@@ -132,13 +133,13 @@ Dans `game.js`, sauf mention :
 - Quand toutes les questions d'une notion sont réussies, sa pierre est notée dans `save.collection`. L'écrin écrit le nom de la notion sous la pierre. Elle ne se perd jamais, même si la notion reçoit d'autres questions.
 - Chaque notion a sa pierre : `coupe` donne la forme (`COUPES` et `DESSINS`, dans `game.js`), `teinte` la couleur. Une coupe ne sert qu'une fois par île, et les teintes d'une île restent dans la même famille. `PIERRES` donne le nom de la pierre de chaque île.
 - Une pierre qui a des défis passe par trois états, notés dans `save.collection[<notion>]` : 1 brute, 2 taillée, 3 brillante. L'état ne baisse jamais. Sans défi, la pierre garde son dessin fini.
-- `selfTest` signale une question ou un défi mal écrit, une question rangée dans aucune île ou dans deux, sans notion ou de notion inconnue, une notion sans question, et une pierre sans dessin ou déjà prise dans l'île.
+- `selfTest` signale une question ou un défi mal écrit, un code absent ou en double, une question rangée dans aucune île ou dans deux, sans notion ou de notion inconnue, une notion sans question, et une pierre sans dessin ou déjà prise dans l'île.
 - Dans `game.js` : `MAP` et `LINKS` placent les îles, `DECOR` dessine leur décor sur la carte, `PATH_DECO` celui de leur chemin.
 
 ### Les défis
 
 - Le chemin fait découvrir une notion et donne la pierre brute. Le défi moyen la taille, le défi difficile la fait briller.
-- Ils se lancent depuis la fiche de la pierre, dans l'écrin. Ils sont facultatifs et ne bloquent rien. Le difficile s'ouvre quand la pierre est taillée.
+- Ils se lancent depuis la fiche de la pierre, dans l'écrin. La fiche dit quoi faire (`SUITES`). Dès qu'on gagne une pierre brute ou taillée, le jeu propose le défi suivant, maintenant ou plus tard, et attend la réponse (`discover`). Ils sont facultatifs et ne bloquent rien. Le difficile s'ouvre quand la pierre est taillée.
 - Un défi se gagne avec 3 bonnes réponses du premier coup, sans indice (`SERIE`). Le rappel est permis. Une question ratée se termine, ne compte pas, et une autre arrive.
 - Les défis ne donnent pas de pièces : les pièces récompensent la justesse sur le chemin, la pierre montre la maîtrise.
 - `defis.js` range les recettes par notion puis par niveau (`moyen`, `difficile`). Une recette tire ses nombres au hasard et renvoie une question. Il en faut au moins 3 par niveau, toutes différentes : une série les utilise toutes avant d'en reprendre une.
@@ -168,7 +169,7 @@ Dans `game.js`, sauf mention :
    - Le moteur garde ce qui est commun : erreurs, sons, étoiles, boss, sauvegarde, tuto, victoire.
    - Le 1er appui sur 💡 ouvre `rappel` (gratuit). Les suivants appellent `hint` : ils coûtent une étoile en tout. `step` continue de monter : après le dernier indice, le type redonne le dernier.
    - `selfTest` appelle `verifie` sur chaque question.
-   - Exemple : `types/choix.js`. Une question : `{ id, type: 'choix', name, texte, choix: […], ok: <indice>, indices: […], rappel, fact }`. Les textes acceptent du HTML, sauf `fact`.
+   - Exemple : `types/choix.js`. Une question : `{ id, type: 'choix', name, texte, choix: […], ok: <indice>, indices: […], rappel, pieges, fact }`. `pieges: { '<choix faux>': '<message>' }` explique une erreur. Les textes acceptent du HTML, sauf `fact`.
    - Type `nombre` (`types/nombre.js`) : on tape la réponse sur un pavé, ou au clavier d'un ordinateur. Une question : `{ id, type: 'nombre', name, texte, rep, unite, irreductible, touches, indices, rappel, pieges, fact }`.
      - `rep` : `'12'`, `'-3,5'` ou `'3/4'`. Toute écriture égale est acceptée ; avec `irreductible: true`, il faut la plus simple.
      - `touches: ',-/'` ajoute au pavé la virgule, le moins ou la barre de fraction. Chiffres seuls par défaut.
@@ -185,6 +186,7 @@ Dans `game.js`, sauf mention :
 ## 6. Règles reprises d'ArchiPerles
 
 - Bulles d'aide : **1 ou 2 d'affilée, idéalement**, 4-5 grand maximum ; elles restent en place ; on ne répète pas les « ok t'as compris ».
+- Une question se pose toujours à l'affirmative. Jamais « lequel est impossible ? » ni « lequel n'est pas… ? ».
 - Le tout premier exercice doit être très simple, puis on retire les indices petit à petit.
 - Ne jamais réinitialiser la progression des joueuses lors d'une mise à jour (ids permanents, version de sauvegarde).
 - Publication : dépôt `ebann/Calculiles`, GitHub Pages depuis `main`, adresse https://ebann.github.io/Calculiles/.

@@ -675,7 +675,7 @@
     stopBoss();
     state = { wrong: 0, wrongSay: 0, hintStep: 0, hintUsed: false, busy: false, ...suite };
     const { q, boss, defi } = state;
-    $('#level-label').innerHTML = titre;
+    $('#level-label').innerHTML = `${titre} <b class="code" title="Le code de la question">${q.code}</b>`;
     $('#level-name').textContent = q.name;
     $('#boss-bar').hidden = true;
     $('#reset-btn').hidden = !!defi;
@@ -700,21 +700,22 @@
      ========================================================= */
   const SERIE = 3;
   const NIVEAUX = {
-    moyen: { rang: 2, nom: 'Défi moyen', bouton: '⛏️ Tailler', gagne: '⛏️ Pierre taillée !' },
-    difficile: { rang: 3, nom: 'Défi difficile', bouton: '✨ Faire briller', gagne: '✨ Pierre brillante !' },
+    moyen: { rang: 2, nom: 'Défi moyen', bouton: '⛏️ Jouer le défi moyen', gagne: '⛏️ Pierre taillée !' },
+    difficile: { rang: 3, nom: 'Défi difficile', bouton: '✨ Jouer le défi difficile', gagne: '✨ Pierre brillante !' },
   };
   const compteur = justes => Array.from({ length: SERIE }, (_, k) => `<i class="${k < justes ? 'on' : ''}">💎</i>`).join('');
   // chaque recette sert une fois avant de resservir
   function tireDefi(notion, niveau, sac) {
     const recettes = DEFIS[notion.id][niveau];
-    if (!sac.length) sac.push(...recettes.map(r => [Math.random(), r]).sort((a, b) => a[0] - b[0]).map(x => x[1]));
-    return { type: 'nombre', name: notion.nom, rappel: { t: `📖 ${notion.nom}`, x: `<span>${notion.exemple}</span>`, h: [notion.fiche] }, ...sac.pop()() };
+    if (!sac.length) sac.push(...Object.keys(recettes).map(c => [Math.random(), c]).sort((a, b) => a[0] - b[0]).map(x => x[1]));
+    const code = sac.pop();
+    return { code, type: 'nombre', name: notion.nom, rappel: { t: `📖 ${notion.nom}`, x: `<span>${notion.exemple}</span>`, h: [notion.fiche] }, ...recettes[code]() };
   }
   function startDefi(notion, niveau, { justes = 0, sac = [] } = {}) {
     const q = tireDefi(notion, niveau, sac), level = LEVELS.find(l => l.island.id === notion.ile);
     poser({ li: LEVELS.indexOf(level), level, q, defi: { notion, niveau, justes, sac } },
       `${NIVEAUX[niveau].nom} <span class="defi-compte">${compteur(justes)}</span>`,
-      justes || sac.length < DEFIS[notion.id][niveau].length - 1 ? 'Question suivante !' : `Trouve <b>${SERIE} réponses du premier coup</b>, sans indice. Le rappel est permis !`);
+      justes || sac.length < Object.keys(DEFIS[notion.id][niveau]).length - 1 ? 'Question suivante !' : `Trouve <b>${SERIE} réponses du premier coup</b>, sans indice. Le rappel est permis !`);
     if (!(save.tuto || {})[q.type]) setTimeout(() => { if (state && state.q === q) tutorial(q.type); }, 750);
   }
   async function winDefi(msg) {
@@ -1035,6 +1036,10 @@
       : dessin + eclat(76, 20, 1.6, .3)}</svg>`;
   }
   const ETATS = [, 'Pierre brute', 'Pierre taillée', 'Pierre brillante'];
+  const SUITES = [,
+    `Ta pierre est encore <b>brute</b>. Gagne le défi moyen pour la <b>tailler</b> : ${SERIE} bonnes réponses du premier coup !`,
+    `Ta pierre est <b>taillée</b>. Gagne le défi difficile pour la faire <b>briller</b> : ${SERIE} bonnes réponses du premier coup !`,
+    'Ta pierre <b>brille</b> : tu maîtrises cette notion ! Tu peux rejouer ses défis.'];
 
   // note les pierres gagnées et renvoie les nouvelles ; une pierre notée ne se perd jamais
   function gagnePierres() {
@@ -1065,7 +1070,7 @@
         b.innerHTML = `<span class="gem-art">${pierre(n)}${has ? '' : '<b>?</b>'}${defis && has < 3 ? '<i class="a-tailler">⛏️</i>' : ''}</span>${has ? `<small>${n.nom}</small>` : ''}`;
         b.setAttribute('aria-label', has ? `${PIERRES[n.ile]} : ${n.nom}${defis ? `, ${ETATS[has].toLowerCase()}` : ''}` : 'Pierre à gagner');
         const montrer = () => {
-          f.innerHTML = `<div class="fiche-art">${pierre(n)}</div><div class="fiche-text"><b>${n.nom}</b><p>${n.fiche}</p><p class="fiche-ex">✏️ ${n.exemple}</p>${defis ? `<p>💎 ${ETATS[has]}</p>
+          f.innerHTML = `<div class="fiche-art">${pierre(n)}</div><div class="fiche-text"><b>${n.nom}</b><p>${n.fiche}</p><p class="fiche-ex">✏️ ${n.exemple}</p>${defis ? `<p class="fiche-suite">${SUITES[has]}</p>
             <div class="fiche-defis">${Object.entries(NIVEAUX).map(([niveau, { rang, bouton }]) => `<button class="btn${has === rang - 1 ? ' primary' : ''}" data-niveau="${niveau}" ${has < rang - 1 ? 'disabled' : ''}>${has < rang - 1 ? '🔒' : has >= rang ? '✅' : ''} ${bouton}</button>`).join('')}</div>` : ''}</div>`;
           $$('.fiche-defis .btn', f).forEach(d => d.addEventListener('click', () => {
             Sound.init(); Sound.click();
@@ -1117,20 +1122,31 @@
     ov.hidden = true; ov.innerHTML = ''; ov.onclick = null;
   }
 
+  // une pierre qui a encore un défi : on propose de le jouer tout de suite, et on attend le choix
   async function discover(notions, titre = '✨ Nouvelle pierre !') {
     const ov = $('#discover'), mine = state;
+    const aFaire = notions.find(n => DEFIS[n.id] && save.collection[n.id] < 3), brute = aFaire && save.collection[aFaire.id] === 1;
     ov.innerHTML = `<div class="dc-title">${titre}</div>
       <div class="dc-items">${notions.map((n, k) => `<div class="dc-item" style="--k:${k}"><div class="dc-rays"></div><div class="dc-art">${pierre(n)}</div><small>${PIERRES[n.ile]}</small><b>${n.nom}</b></div>`).join('')}</div>
-      <div class="dc-chest">${CHEST}</div><div class="dc-skip">${notions.some(n => DEFIS[n.id] && save.collection[n.id] === 1) ? 'Elle est encore brute : taille-la depuis ton écrin 💍<br>' : ''}Touche pour continuer</div>`;
+      <div class="dc-chest">${CHEST}</div>${aFaire ? `<div class="dc-choix">
+        <p>${brute ? 'Cette pierre est encore <b>brute</b>.' : 'Elle peut encore <b>briller</b>.'} Gagne son défi pour la ${brute ? 'tailler' : 'faire briller'} : ${SERIE} bonnes réponses du premier coup !</p>
+        <button class="btn primary" data-choix="oui">${brute ? '⛏️ Tailler' : '✨ Faire briller'} maintenant</button><button class="btn" data-choix="non">Plus tard</button></div>`
+      : '<div class="dc-skip">Touche pour continuer</div>'}`;
     ov.className = 'discover';
     ov.hidden = false;
-    let skip = false;
-    ov.onclick = () => { skip = true; };
+    let skip = false, choix = null;
+    ov.onclick = e => {
+      const b = e.target.closest('[data-choix]');
+      if (aFaire && !b) return;
+      choix = b && b.dataset.choix;
+      skip = true;
+    };
     const close = () => { ov.hidden = true; ov.innerHTML = ''; ov.onclick = null; };
     // la joueuse est partie entre-temps : l'envol s'arrête, la pierre est déjà notée
-    const wait = async ms => { const t0 = performance.now(); while (!skip && state === mine && performance.now() - t0 < ms) await sleep(40); return state === mine; };
+    const wait = async ms => { const t0 = performance.now(); while (!skip && state === mine && (aFaire || performance.now() - t0 < ms)) await sleep(40); return state === mine; };
     Sound.star(0); setTimeout(() => Sound.star(1), 160);
     if (!await wait(1700 + notions.length * 150)) return close();
+    if (choix === 'oui') { close(); startDefi(aFaire, brute ? 'moyen' : 'difficile'); return; }
     ov.classList.add('open');
     Sound.whoosh();
     await sleep(380);
@@ -1393,6 +1409,10 @@
       const erreur = types[q.type] ? types[q.type].verifie(q) : `type inconnu « ${q.type} »`;
       if (erreur) bad(erreur);
       if (!NOTIONS.some(n => n.id === q.notion)) bad(q.notion ? `notion inconnue « ${q.notion} »` : 'sans notion');
+    });
+    const codes = [...QUESTIONS.map(q => q.code), ...Object.values(DEFIS).flatMap(d => Object.values(d).flatMap(Object.keys))];
+    codes.forEach((c, i) => {
+      if (!/^[A-Z]\d\d$/.test(c) || codes.indexOf(c) !== i) console.error(`Code « ${c} » : absent, mal formé ou en double`);
     });
     LEVELS.filter(l => l.bossTime && l.questions.length).forEach(l => {
       const q = l.questions[l.questions.length - 1], erreur = q.type === 'nombre' ? types.nombre.verifieBoss(q) : `un boss est de type « nombre », pas « ${q.type} »`;
