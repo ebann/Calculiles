@@ -12,6 +12,7 @@ self.FILES = [
   "defis.js",
   "defis/lettres.js",
   "defis/proportions.js",
+  "defis/formes.js",
   "dessins.js",
   "dessins/lettres.js",
   "dessins/proportions.js",
