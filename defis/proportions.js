@@ -6,12 +6,13 @@
 
   const { calcul } = window.ECRITURE;
   const { ent, parmi, tire, nb, mesures, formes } = window.OUTILS_DEFIS;
-  // « 12 pièces », « 40 % », « 2 h 30 min » et « 1 100 » restent sur la même ligne
+  // « 12 pièces », « 40 % », « 2 h 30 min », « 1 100 » et « met-elle » restent sur la même ligne
   const colle = mesures('%|kg|km/h|km|cm|m|mL|h|min|litres|minutes|heures|pièces?');
-  const { nombre, choix } = formes(s => colle(s).replace(/(\d\u00a0h) (?=\d)/g, '$1\u00a0').replace(/(?<![\d,])\d(?=\d{3}(?!\d))/g, '$&\u00a0'));
+  const { nombre, choix } = formes(s => colle(s).replace(/(\d\u00a0h|«) | (?=»)/g, '$1\u00a0').replace(/-(?=elle|il|on|tu|midi)/g, '\u2060-\u2060')
+    .replace(/(?<![\d,])\d(?=\d{3}(?!\d))/g, '$&\u00a0'));
   const pieces = n => `${nb(n)} pièce${n > 1 ? 's' : ''}`;
-  // une formule parmi des choix : elle ne se coupe pas
-  const formule = s => s.replace(/ /g, '\u00a0');
+  // un choix, ou un morceau de choix, qui ne se coupe pas
+  const entier = s => s.replace(/ /g, '\u00a0');
   const tableau = (...lignes) => ({ dessin: { tableau: lignes.map(l => l.map(String)) } });
   const VIRGULE = { touches: ',' };
   const PIECES = { unite: 'pièces' };
@@ -107,7 +108,7 @@
         },
         D208: () => {
           const a = ent(2, 9), b = ent(2, 9), c = ent(20, 40);
-          return choix(formule(`prix = ${a} × masse`), [`prix = ${a} × masse + ${b}`, `prix = masse + ${a}`, `prix = ${c} − masse`].map(formule),
+          return choix(entier(`prix = ${a} × masse`), [`prix = ${a} × masse + ${b}`, `prix = masse + ${a}`, `prix = ${c} − masse`].map(entier),
             'Une seule de ces formules donne un prix proportionnel à la masse. Laquelle ?',
             [TOUJOURS, 'Avec chaque formule, calcule le prix de 1 kg, puis de 2 kg.']);
         },
@@ -431,7 +432,7 @@
         },
         D253: () => {
           const { a, b } = tire(() => ({ a: ent(2, 6), b: ent(2, 9) }), x => x.a !== x.b);
-          return choix(formule(`prix = ${a} × tours + ${b}`), [`prix = ${a + b} × tours`, `prix = tours + ${a + b - 1}`, `prix = ${b} × tours + ${a}`].map(formule),
+          return choix(entier(`prix = ${a} × tours + ${b}`), [`prix = ${a + b} × tours`, `prix = tours + ${a + b - 1}`, `prix = ${b} × tours + ${a}`].map(entier),
             'Le tableau donne le prix en fonction du nombre de tours. Quelle formule marche pour les trois colonnes ?',
             [REMPLACER, `De 1 à 2 tours, le prix monte de ${a} pièces.`], tableau(['Tours', 1, 2, 5], ['Prix (pièces)', ...[1, 2, 5].map(n => a * n + b)]));
         },
@@ -498,7 +499,7 @@
         },
         D262: () => {
           const u = ent(2, 9), kilos = [1, ent(2, 3), ent(4, 6)];
-          const offre = f => kilos.map((m, i) => `${m} kg : ${f(m, i)} pièces`).join(', ');
+          const offre = f => kilos.map((m, i) => entier(`${m} kg : ${f(m, i)} pièces`)).join(', ');
           return choix(offre(m => u * m), [m => u * m + 1, (m, i) => u * m - (i === 2 ? 2 : 0), m => u + m - 1].map(offre),
             'Chaque marchand trace le graphique de ses prix en fonction de la masse. Un seul a des points alignés avec 0. Lequel ?',
             [ZERO, 'Les points sont alignés avec 0 quand le prix est proportionnel à la masse.']);
