@@ -128,10 +128,10 @@ Dans `game.js`, sauf mention :
 - Le boss est la dernière question de l'étape 3e. Une île sans étape 3e n'a pas de boss.
 - Un boss est une question `nombre` dont la réponse est un entier positif : `selfTest` signale les autres. `types/nombre.js` l'habille en coffre à cadenas, avec une molette par chiffre. Le pavé n'a alors ni virgule, ni moins, ni barre de fraction.
 - Le total affiché ne compte que les questions qui existent.
-- Une notion : `{ id, ile, nom, fiche, exemple }`. Son id est permanent. La fiche tient en deux ou trois phrases, avec un exemple résolu. Chaque question porte `notion: '<id>'`.
+- Une notion : `{ id, ile, nom, coupe, teinte, fiche, exemple }`. Son id est permanent. La fiche tient en deux ou trois phrases, avec un exemple résolu. Chaque question porte `notion: '<id>'`.
 - Quand toutes les questions d'une notion sont réussies, sa pierre est notée dans `save.collection`. L'écrin écrit le nom de la notion sous la pierre. Elle ne se perd jamais, même si la notion reçoit d'autres questions.
-- `PIERRES`, dans `game.js`, dessine la pierre de chaque île.
-- `selfTest` signale une question mal écrite, rangée dans aucune île ou dans deux, sans notion ou de notion inconnue, et une notion sans question.
+- Chaque notion a sa pierre : `coupe` donne la forme (`COUPES` et `DESSINS`, dans `game.js`), `teinte` la couleur. Une coupe ne sert qu'une fois par île, et les teintes d'une île restent dans la même famille. `PIERRES` donne le nom de la pierre de chaque île.
+- `selfTest` signale une question mal écrite, rangée dans aucune île ou dans deux, sans notion ou de notion inconnue, une notion sans question, et une pierre sans dessin ou déjà prise dans l'île.
 - Dans `game.js` : `MAP` et `LINKS` placent les îles, `DECOR` dessine leur décor sur la carte, `PATH_DECO` celui de leur chemin.
 
 ## 5. Plan de travail conseillé
