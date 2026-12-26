@@ -218,6 +218,7 @@
         { sel: '#exercice .bl-commandes', txt: 'Règle le nombre sur <b>5</b>, puis enlève-les <b>de chaque côté</b>.', wait: () => $('#exercice .bl-masse') },
         { sel: '#check-btn|#exercice .bl-scene', txt: 'Compte ce qui reste à droite, règle la masse de x, puis touche <b>✓</b>.', wait: () => etat().busy },
       ],
+      'coach-formes-5e-05': [{ sel: '#exercice .pl-cadre', txt: 'Ici, touche un des <b>ronds blancs</b>.' }],
     },
     theme: {
       map: { ...MAP, extra: MAP_EXTRA, links: LINKS, linkSize: 1.15, landSize: 1.36, draw: DESSIN_CARTE },

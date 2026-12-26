@@ -39,7 +39,7 @@ Une île par grand domaine du programme. Dans chaque île, les **étapes montent
 | 💎 La Crique des Nombres | nombres | relatifs (+ et −), fractions (comparer, + et −), priorités, multiples et diviseurs, carrés et cubes | relatifs et fractions (× et ÷), puissances d'exposant positif, racine carrée (définition, encadrement) | fractions irréductibles, facteurs premiers, exposants négatifs et notation scientifique, équations x² = a | rubis |
 | 🗿 Les Ruines des Lettres | calcul littéral | motifs, formules, écrire et remplacer une lettre, réduire, développer et factoriser avec des nombres simples, tester une égalité, équations ax = c et x + b = c | développer, factoriser, équations ax + b = c et ax + b = cx + d | double distributivité, identités remarquables, équations produit nul, inéquations | émeraudes |
 | ⚖️ Le Marché des Proportions | proportions, fonctions | proportionnalité, pourcentages, échelles, vitesse moyenne, tableaux de valeurs, formules simples écrites avec des mots, graphiques faits de points | ratios, quatrième proportionnelle, hausses et baisses en %, formules avec une lettre et courbes d'une grandeur en fonction d'une autre | image et antécédent, fonctions linéaires et affines | saphirs |
-| 📐 Les Pyramides des Formes | géométrie | repérage, angles et parallèles, triangles, symétrie centrale, parallélogrammes, aires et volumes | Pythagore, droite des milieux, translations, pyramides et cônes | Thalès, trigonométrie (cosinus, sinus, tangente), vecteurs, boule | diamants |
+| 📐 Les Pyramides des Formes | géométrie | repérage, angles et parallèles, triangles, symétrie centrale, parallélogrammes, aires, volumes et unités | Pythagore, droite des milieux, translations, pyramides et cônes | Thalès, trigonométrie (cosinus, sinus, tangente), vecteurs, boule | diamants |
 | 🎡 La Fête du Hasard | données, hasard | diagrammes, fréquences, moyenne, premières probabilités | moyenne pondérée, médiane, étendue, probabilités (évènement contraire, deux épreuves) | quartiles, boites à moustaches, probabilités (réunion et intersection) | améthystes |
 | 🗼 Le Phare des Algorithmes (bonus) | algorithmique | blocs façon Scratch à remettre dans l'ordre, boucles « répéter n fois » | conditions, variables | conditions composées, boucles « répéter jusqu'à » | le collier final |
 
@@ -111,6 +111,22 @@ Les nombres tombent juste et se calculent de tête : aucune question ne demande 
 
 Pas en 5e : la quatrième proportionnelle, les ratios, les hausses et les baisses en % (4e), les fonctions linéaires (3e).
 
+### Notions des Pyramides, étape 5e
+
+- Lire et placer un point avec ses deux coordonnées, abscisse d'abord.
+- Trouver l'image d'un point par un demi-tour (symétrie centrale) : le centre est le milieu.
+- Reconnaitre des angles alternes-internes et correspondants, et dire si deux droites sont parallèles.
+- Utiliser la somme des angles d'un triangle, et voir pourquoi elle fait 180°.
+- Placer une hauteur et une médiane, et calculer l'aire d'un triangle.
+- Compléter un parallélogramme avec ses côtés opposés ou ses diagonales, et reconnaitre un rectangle, un losange ou un carré.
+- Calculer l'aire d'un parallélogramme et celle d'un disque.
+- Calculer le volume d'un pavé droit, d'un prisme droit et d'un cylindre.
+- Convertir des mètres cubes en litres.
+
+π vaut toujours 3,14, et l'énoncé le dit. Une figure est à la bonne mesure : ses angles et ses longueurs sont ceux de l'énoncé. Seule exception : un solide dessiné en perspective.
+
+Pas en 5e : le théorème de Pythagore, la droite des milieux, les translations, les pyramides et les cônes (4e).
+
 ### Classe à l'accueil
 
 L'accueil demande le prénom, pas la classe : tout le monde commence en 5e.
@@ -152,7 +168,7 @@ Règles du jeu à connaître :
 
 - `levels.js` contient les notions (`NOTIONS`), les questions (`QUESTIONS`), les îles (`ISLANDS`) et les étapes (`STAGES` : `5e`, `4e`, `3e`).
 - L'id d'une étape est `<île>-<classe>` (`nombres-5e`), celui d'une question `<île>-<classe>-<numéro>` (`nombres-5e-01`).
-- Chaque question a un `code` court, une lettre et deux chiffres, affiché en haut de l'écran pour la nommer dans un signalement. La lettre est celle de l'île (N, L, P, F, H, A). Les défis prennent D, un code par recette : D01 à D99 pour la Crique des Nombres, puis trois chiffres et une centaine par île (D100 à D199 pour les Ruines des Lettres, D200 à D299 pour le Marché des Proportions, et ainsi de suite). Un code est permanent et jamais réutilisé.
+- Chaque question a un `code` court, une lettre et deux chiffres, affiché en haut de l'écran pour la nommer dans un signalement. La lettre est celle de l'île (N, L, P, F, H, A). Les défis prennent D, un code par recette : D01 à D99 pour la Crique des Nombres, puis trois chiffres et une centaine par île (D100 à D199 pour les Ruines des Lettres, D200 à D299 pour le Marché des Proportions, D300 à D399 pour les Pyramides des Formes, et ainsi de suite). Un code est permanent et jamais réutilisé.
 - Une île s'ouvre quand l'étape `after` est finie. Une île sans question reste sous les nuages, même avec `?all`.
 - Le boss est la dernière question de l'étape 3e. Une île sans étape 3e n'a pas de boss.
 - Un boss est une question `nombre` dont la réponse est un entier positif : `selfTest` signale les autres. `types/nombre.js` montre un coffre et un digicode, avec une case par chiffre à l'écran et un voyant : rouge si le code est faux, vert s'il est bon. Le digicode n'a que des chiffres.
@@ -162,7 +178,7 @@ Règles du jeu à connaître :
 - La première question d'une notion se manipule ou part d'une scène dessinée. Un choix ou un calcul convient quand aucun geste ne s'y prête.
 - `RAPPELS` range le rappel des notions dont toutes les questions prennent le même.
 - Une lettre qui tient la place d'un nombre s'écrit en italique, pour ne pas confondre x et ×. `calcul('3n + 2')` le fait seul ; dans une phrase, on écrit `<i>n</i>`. Un nom de question ou de notion et un `fact` n'acceptent pas de HTML : la lettre y reste droite.
-- Les dessins de la Crique sont dans `dessins.js`. Ceux de chaque autre île ont leur fichier et leur style dans `dessins/` (`lettres.js`, `lettres.css`, `proportions.js`, `proportions.css`) : ils complètent `DESSINS.table` avec les petites fonctions de `DESSINS.aides`.
+- Les dessins de la Crique sont dans `dessins.js`. Ceux de chaque autre île ont leur fichier et leur style dans `dessins/` (`lettres`, `proportions` et `formes`, en `.js` et en `.css`) : ils complètent `DESSINS.table` avec les petites fonctions de `DESSINS.aides`.
 - Quand toutes les questions d'une notion sont réussies, sa pierre est notée dans `save.collection`. L'écrin écrit le nom de la notion sous la pierre. Elle ne se perd jamais, même si la notion reçoit d'autres questions.
 - Chaque notion a sa pierre : `coupe` donne la forme, `teinte` la couleur (`#rrggbb`). Une coupe ne sert qu'une fois par île, et les teintes d'une île restent dans la même famille. `PIERRES` donne le nom de la pierre de chaque île.
 - Une pierre a trois états, notés dans `save.collection[<notion>]` : 1 brute, 2 taillée, 3 sertie. L'état ne baisse jamais. Le jeu emploie partout ces trois mots (`ETATS`).
@@ -185,11 +201,12 @@ Règles du jeu à connaître :
 - `window.DEFIS` range les recettes par notion puis par niveau (`moyen`, `difficile`). `defis.js` contient celles de la Crique des Nombres et les outils communs (`window.OUTILS_DEFIS`). Chaque autre île a son fichier dans `defis/`, chargé après `defis.js` et avant `game.js`, et ajouté à `FILES` dans `sw.js`. Une recette tire ses nombres au hasard et renvoie une question. Il en faut au moins 3 par niveau, toutes différentes : une série les utilise toutes avant d'en reprendre une.
 - L'énoncé ne donne jamais la méthode. Moyen : le même savoir, sans dessin, sauf une figure qui fait partie de l'énoncé, comme un tableau ou un graphique à lire. Difficile : à l'envers, ou en plusieurs étapes.
 - Le titre et le rappel viennent de la notion. Le type est `nombre`, sauf mention.
+- Dans `defis/formes.js`, `figure(code, haut, lu, contenu)` trace une figure avec les nombres tirés, à la bonne échelle et avec ses vrais angles. Elle prend dans `DESSINS.table` la place de la précédente du même défi, sous le nom `defi-<code>`. `lu` est ce que dit un lecteur d'écran.
 - Les fichiers de `defis/` prennent `mesures` et `formes` dans `OUTILS_DEFIS` : un nombre reste collé à son unité, et `nombre` et `choix` écrivent les deux formes de question.
 - Un défi `choix` mélange ses choix à chaque tirage, et `ok` suit la bonne réponse. Un choix faux n'a pas de message particulier.
-- Un piège égal à la bonne réponse est ignoré. Un piège à virgule ne sert que si le pavé a la touche `,`. Calculer les décimaux en dixièmes entiers, et diviser à la fin.
+- Un piège égal à la bonne réponse est ignoré. Un piège à virgule ne sert que si le pavé a la touche `,`. Dans `defis/formes.js`, un piège négatif ne sert que si le pavé a la touche `-`. Calculer les décimaux en dixièmes entiers, et diviser à la fin.
 - Une lettre qui remplace un nombre s'écrit en italique, dans l'énoncé comme dans les choix. Dans le Marché des Proportions, une formule s'écrit avec des mots : prix = 5 + 2 × tours.
-- Notions qui ont des défis : fraction d'une quantité, soustraire un relatif, priorités, les douze notions de l'étape 5e des Ruines des Lettres et les onze notions de l'étape 5e du Marché des Proportions.
+- Notions qui ont des défis : fraction d'une quantité, soustraire un relatif, priorités, et toutes les notions de l'étape 5e des Ruines des Lettres, du Marché des Proportions et des Pyramides des Formes.
 
 ## 5. Plan de travail conseillé
 
@@ -242,6 +259,21 @@ Règles du jeu à connaître :
      - Pour demander un nombre lu sur un graphique : type `nombre` avec un dessin `{ graphe }`.
      - Chaque mode a son tuto, montré une fois (`tutoKind`). Les axes ne sont expliqués qu'au premier des deux.
      - Pour un coach : `.gr-cadre`, `.gr-lire`, `.gr-placer`, et `.gr-bouton`, qui a `aria-pressed="true"` quand le point est choisi.
+   - Type `plan` (`types/plan.js`) : on pose un X sur un croisement, ou on touche un des ronds proposés. Une question : `{ id, type: 'plan', name, texte, min, max, axes, fond, apres, decor, cibles, rep: [3, 2], pieges, indices, rappel, fact }`.
+     - Le plan va de `min` à `max` dans les deux sens, −5 à 5 sans précision, 12 carreaux au plus. `axes: true` ajoute les axes et leurs nombres.
+     - `fond` : la figure, dessinée dans l'ordre. `apres` : les mêmes éléments, qui apparaissent l'un après l'autre à la victoire. Un lecteur d'écran lit `fond`, jamais `apres`.
+       - `['point', [-2, 3], 'A']` : le nom est facultatif, sa place est choisie pour ne rien toucher.
+       - `['segment', p, q]`, `['pointille', p, q]`, `['droite', p, q]` (prolongée jusqu'aux bords), avec une couleur facultative à la fin : `'rouge'`, `'bleu'`, `'vert'` ou `'or'`.
+       - `['polygone', [p, q, r], 'pierre']` : `'pierre'` et `'vide'` ont un contour ; `'jaune'`, `'rouge'`, `'bleu'`, `'vert'` et `'or'` n'en ont pas.
+       - `['cercle', centre, rayon]`. Le lecteur d'écran tait le centre s'il est la réponse.
+       - `['angle', sommet, p, q, 'rouge']`, `p` et `q` sur les deux côtés : `'rouge'` (double arc), `'bleu'`, `'vert'` ou `'or'`. Un angle droit se dessine en carré.
+       - `['texte', [1, 2], '180°']` : un mot centré sur ce point.
+     - `cibles: [[0, 1], [2, 2], [-2, 2]]` : les seuls endroits qu'on peut toucher, au moins 3, à 2 carreaux au moins les uns des autres. Chaque rond colorie l'angle où il est posé : le type le trouve à partir des traits de `fond`.
+     - `pieges: { '2;3': '<message>' }` : la clé est `x;y`, avec le moins du clavier et sans espace.
+     - `decor: '<nom>'` : un dessin de `DESSINS.table`, de 320 de haut, placé sous `fond`. Le type lui donne le repère : `'puits': [320, ({ px, py, pas }) => …]`. `px(x)` et `py(y)` rendent la place d'une valeur, `pas` la taille d'un carreau. Ses parties `ds-apres` apparaissent à la victoire. S'il rend une liste de deux morceaux, `[dessous, dessus]`, le premier passe sous le quadrillage et le second par-dessus la figure. La question arrive en second paramètre. Son troisième élément, s'il existe, est lu à voix haute.
+     - `window.plan` (`dessins.js`) trace le plan : `plan(q)` rend un morceau de SVG de 320 sur 320, sans la balise `<svg>`, et `plan.repere(q)` son repère. Un dessin nommé peut s'en servir.
+     - Les flèches déplacent le X, ou passent d'un rond à l'autre. Le tuto montre le X ; `coach-formes-5e-05` montre les ronds.
+     - Pour un coach : `.pl-cadre`, `.pl-pose`, et `.pl-rond`, qui a `aria-pressed="true"` quand il est choisi.
    - `types/croisement.js` n'est pas un type : `croisement(svg, evenement, xs, ys)` donne le croisement d'un quadrillage le plus proche du doigt, sous la forme `[rang dans xs, rang dans ys]`. `xs` et `ys` sont la place des traits dans le `viewBox`. Le zoom et le défilement sont pris en compte.
    - `dessins.js` range les illustrations des types `choix`, `nombre` et `tableau`. `dessin: '<nom>'` montre la sienne entre l'énoncé et la réponse. `verifie` signale un nom inconnu.
      - `dessin: { tableau: [['Tours', '1', '2'], ['Prix (pièces)', '4', '7']] }` affiche un tableau de valeurs, même dans un défi. Il fait partie de l'énoncé : son `aria-label` lit toutes ses valeurs (`'?'` se lit « inconnu »).

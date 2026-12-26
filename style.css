@@ -484,6 +484,8 @@ body {
 /* nombre */
 .nombre-saisie { display: flex; align-items: center; justify-content: center; gap: 10px; width: fit-content; min-width: 200px; min-height: 62px; margin: 0 auto 18px; padding: 6px 24px; border: 4px solid #ffd23f; border-radius: 20px; background: #fff; font-size: 34px; }
 .nombre-saisie b { letter-spacing: 1px; }
+.nombre-saisie.colle { gap: 0; }
+.nombre-saisie.colle b { letter-spacing: 0; }
 .nombre-saisie.vide b { opacity: .75; }
 .nombre-saisie span { font-size: .7em; color: var(--ink2); }
 .nombre-saisie.wrong { border-color: #ff5a6e; background: #ffd6dc; }
@@ -716,6 +718,74 @@ body {
   /* la zone d'un point du bord dépasse du repère : elle ne doit pas faire défiler la page */
   .gr-lire { overflow: clip; }
   .exercice:has(.gr-cadre) .choix-texte { margin-bottom: 10px; padding: 9px 12px; font-size: 17px; }
+}
+
+/* un plan quadrillé (window.plan) : exercice « plan », ou figure d'une question */
+.plan { font-weight: 600; }
+.pl-grille { fill: none; stroke: #dcc48c; stroke-width: 1.2; }
+.pl-axes { fill: none; stroke: #6b3d1c; stroke-width: 3; stroke-linecap: round; }
+.pl-nombre { fill: #6b3d1c; font-size: 12px; stroke: #fdf4da; stroke-width: 3; paint-order: stroke; }
+.pl-trait, .pl-cercle { fill: none; stroke: #6b3d1c; stroke-width: 3; stroke-linecap: round; }
+.pl-pointille { stroke-width: 2.5; stroke-dasharray: 5 6; }
+/* le quadrillage se voit à travers une figure : il sert à compter */
+.pl-polygone { fill-opacity: .55; stroke-width: 3; stroke-linejoin: round; }
+.pl-polygone:not([stroke]) { stroke: #6b3d1c; }
+.pl-point { fill: #6b3d1c; stroke: #fff; stroke-width: 1.5; }
+.pl-nom, .pl-mot { fill: var(--ink); font-size: 16px; font-weight: 700; text-anchor: middle; stroke: #fdf4da; stroke-width: 4; stroke-linejoin: round; paint-order: stroke; }
+.pl-mot { font-size: 14px; }
+.pl-angle path { fill: none; stroke: var(--c); stroke-width: 2.5; }
+.pl-angle .pl-plein { fill: var(--c); fill-opacity: .35; stroke: none; }
+.pl-apres > g { opacity: 0; }
+.gagne .pl-apres > g { animation: dsParait .4s calc(.3s + var(--k) * .25s) both; }
+.pl-guide { display: none; fill: none; stroke: var(--rose); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.glisse .pl-guide { display: inline; }
+.pl-x { fill: none; stroke-linecap: round; transform-box: fill-box; transform-origin: center; animation: dcIn .25s cubic-bezier(.3, 1.8, .5, 1) both; }
+.pl-x path { stroke: #fff; stroke-width: 9; }
+.pl-x path + path { stroke: #d8202c; stroke-width: 5; }
+.glisse .pl-x { animation: none; }
+.faux .pl-x path + path { stroke: #a08a80; }
+.gagne .pl-x { animation: grBrille .8s ease-in-out infinite; }
+.pl-coordonnees rect { fill: var(--rose); }
+.pl-coordonnees text { fill: #fff; font-size: 14px; font-weight: 700; text-anchor: middle; }
+
+.pl-cadre, .pl-mini { --choisi: #2f86e0; background: #fdf4da; border-radius: 18px; box-shadow: var(--shadow); }
+.pl-cadre { --autour: 365px; position: relative; width: clamp(240px, 100dvh - var(--autour), min(100%, 420px)); aspect-ratio: 1; margin: 0 auto; overflow: clip; user-select: none; -webkit-user-select: none; }
+.pl-cadre svg { display: block; width: 100%; height: 100%; }
+.pl-pose { cursor: pointer; touch-action: none; }
+.pl-pose:focus-visible { outline: 3px solid var(--lagon); outline-offset: 3px; }
+.pl-dit { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.pl-rond { position: absolute; width: 44px; height: 44px; margin: -22px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; touch-action: manipulation; }
+.pl-rond::before { content: ''; position: absolute; inset: 11px; border: 3px solid var(--ink); border-radius: 50%; background: #fff; }
+.pl-rond[aria-pressed="true"]::before { background: var(--choisi); box-shadow: 0 0 0 3px #fff; }
+.pl-rond:focus-visible { outline: 3px solid var(--lagon); outline-offset: -5px; }
+.pl-cadre.faux { --choisi: #a08a80; }
+.pl-cadre.gagne, .pl-mini { --choisi: #1f9d5a; }
+/* à la victoire, plus rien ne cache la figure */
+.gagne .pl-coordonnees { display: none; }
+.pl-cadre.gagne .pl-rond:not([aria-pressed="true"]) { opacity: 0; transition: opacity .3s; }
+.pl-mini { display: block; overflow: hidden; width: 100%; max-width: 220px; margin: 0 auto; }
+@media (min-width: 601px) {
+  .exercice:has(.pl-cadre) .choix-texte { margin-bottom: 14px; padding: 12px 20px; font-size: 20px; }
+}
+/* écran bas : l'énoncé se met à côté, le plan prend toute la hauteur */
+@media (min-width: 900px) and (max-height: 820px) {
+  .exercice:has(.pl-cadre) { display: grid; grid-template-columns: minmax(0, 420px) auto; justify-content: center; align-items: center; column-gap: 48px; }
+  .exercice:has(.pl-cadre) .choix-texte { width: 100%; margin: 0; }
+  .pl-cadre { --autour: 275px; width: clamp(240px, 100dvh - var(--autour), 420px); }
+}
+@media (min-width: 601px) and (max-height: 700px) {
+  /* fenêtre de victoire : tout tient sans défiler */
+  .modal-card { max-height: calc(100vh - 24px); }
+  .win-title { font-size: 40px; }
+  .star { font-size: 40px; }
+  /* dans la fenêtre de victoire, le plan se met à côté du « Le savais-tu ? » */
+  .modal-card:has(.pl-mini) { display: grid; grid-template-columns: 216px minmax(0, 1fr); column-gap: 14px; }
+  .modal-card:has(.pl-mini) > :not(#win-scene, .fact) { grid-column: 1 / -1; }
+  .modal-card:has(.pl-mini) .fact { align-self: center; }
+}
+@media (max-width: 600px) {
+  .pl-cadre { --autour: 250px; }
+  .exercice:has(.pl-cadre) .choix-texte { margin-bottom: 10px; padding: 9px 12px; font-size: 17px; }
 }
 
 /* tableau : les cases vides sont des boutons dorés, qui remplissent leur case */

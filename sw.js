@@ -1,5 +1,5 @@
 /* Calculîles — hors ligne : le service worker commun du moteur (moteur/sw.js), avec la liste des fichiers du jeu. */
-self.CACHE = 'calculiles-v25';
+self.CACHE = 'calculiles-v26';
 self.PREFIX = 'calculiles-';
 self.FILES = [
   "./",
@@ -8,13 +8,16 @@ self.FILES = [
   "style.css",
   "dessins/lettres.css",
   "dessins/proportions.css",
+  "dessins/formes.css",
   "levels.js",
   "defis.js",
   "defis/lettres.js",
   "defis/proportions.js",
+  "defis/formes.js",
   "dessins.js",
   "dessins/lettres.js",
   "dessins/proportions.js",
+  "dessins/formes.js",
   "moteur/archipel.js",
   "types/saisie.js",
   "types/choix.js",
@@ -25,6 +28,7 @@ self.FILES = [
   "types/balance.js",
   "types/croisement.js",
   "types/graphique.js",
+  "types/plan.js",
   "game.js",
   "moteur/sw.js",
   "manifest.webmanifest",
