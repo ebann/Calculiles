@@ -632,7 +632,7 @@
       texte: 'Voici 20 pièces d\'or. Prends 25 % de ces pièces.',
       mode: 'collection', cible: '25/100', parts: 20,
       rappel: RAPPELS['prendre-pourcentage'],
-      indices: ['25 %, c\'est la moitié de la moitié.', 'La moitié de 20, puis encore la moitié.'],
+      indices: ['25 %, c\'est la moitié de la moitié.', 'La moitié de 20, c\'est 10. Continue.'],
       fact: 'Le signe % vient de l\'italien « per cento ». Au fil des siècles, ces lettres sont devenues deux ronds et un trait.' },
     { id: 'proportions-5e-10', code: 'P10', type: 'nombre', notion: 'prendre-pourcentage', name: 'Les mangues de l\'étal', dessin: 'etal-60', rep: '18', unite: 'mangues',
       texte: `Un étal a 60 fruits. 30 % de ces fruits sont des mangues : combien y a${T}il de mangues ?`,
