@@ -1,7 +1,7 @@
 /* Type « partage » : on découpe un lingot en parts égales et on en prend, puis ✓.
    { id, type: 'partage', mode: 'montrer' | 'egale' | 'collection', name, texte, cible: '3/4', parts,
      indices: […], rappel: { t, x, h }, fact }
-   montrer : représenter cible (toute fraction égale convient) ; egale : la même quantité que cible, avec parts parts ;
+   montrer : représenter cible (toute fraction égale convient) ; egale : la même quantité que cible, avec parts parts (à l'énoncé de le faire deviner) ;
    collection : prendre cible de parts pièces. */
 window.TYPES.partage = ({ $, $$, Sound, shake, etat }) => {
   const MAX = 12, MAX_PIECES = 24;
@@ -56,7 +56,6 @@ window.TYPES.partage = ({ $, $$, Sound, shake, etat }) => {
       montre = false;
       zone.innerHTML = `<div class="choix-texte partage-texte">${q.texte}</div>
         <div class="partage">
-          ${q.mode === 'egale' ? `<small>Le modèle</small>${lingot(lire(q.cible), 'pt-modele')}<small>Ton lingot</small>` : ''}
           <div class="pt-parts ${pieces ? 'pt-pieces' : 'pt-lingot'}"></div>
           ${pieces ? '' : `<div class="pt-coupe"><button class="btn pt-moins" aria-label="Une part de moins">−</button>
             <output class="pt-nombre"></output><button class="btn pt-plus" aria-label="Une part de plus">+</button></div>`}
@@ -70,7 +69,7 @@ window.TYPES.partage = ({ $, $$, Sound, shake, etat }) => {
       const mot = q.mode === 'collection' ? 'pièces' : 'parts';
       if (!k) return { ok: false, neutre: true, msg: `Touche d'abord des ${mot} pour les prendre, puis <b>✓</b>.` };
       if (!ecart && q.mode === 'egale' && n !== q.parts) {
-        return { ok: false, neutre: true, msg: `C'est bien la même quantité ! Mais il faut découper ton lingot en <b>${pluriel(q.parts, 'part')}</b>.` };
+        return { ok: false, neutre: true, msg: 'C\'est bien la même quantité ! Mais tes parts n\'ont pas la <b>taille demandée</b>.' };
       }
       if (!ecart) return { ok: true, msg: 'Oui, le partage est juste ! 🎉' };
       shake($('#exercice .pt-parts'));

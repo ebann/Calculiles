@@ -26,7 +26,7 @@ Son dessin vit dans `pepite` (`game.js`). `VISAGES` contient ses quatre humeurs 
 |---|---|
 | ★ étoiles | 🪙 pièces d'or (toujours 3 par exercice) |
 | 👑 couronne du boss | 👑 diadème (`crowns` dans la sauvegarde) |
-| 💎 coffret (atomes, molécules, réactions) | 💍 **écrin à bijoux** : une pierre précieuse par notion maîtrisée, avec sa fiche |
+| 💎 coffret (atomes, molécules, réactions) | 💍 **écrin à bijoux** : une pierre précieuse par notion maîtrisée, avec sa fiche et ses défis |
 
 ---
 
@@ -131,8 +131,20 @@ Dans `game.js`, sauf mention :
 - Une notion : `{ id, ile, nom, coupe, teinte, fiche, exemple }`. Son id est permanent. La fiche tient en deux ou trois phrases, avec un exemple résolu. Chaque question porte `notion: '<id>'`.
 - Quand toutes les questions d'une notion sont réussies, sa pierre est notée dans `save.collection`. L'écrin écrit le nom de la notion sous la pierre. Elle ne se perd jamais, même si la notion reçoit d'autres questions.
 - Chaque notion a sa pierre : `coupe` donne la forme (`COUPES` et `DESSINS`, dans `game.js`), `teinte` la couleur. Une coupe ne sert qu'une fois par île, et les teintes d'une île restent dans la même famille. `PIERRES` donne le nom de la pierre de chaque île.
-- `selfTest` signale une question mal écrite, rangée dans aucune île ou dans deux, sans notion ou de notion inconnue, une notion sans question, et une pierre sans dessin ou déjà prise dans l'île.
+- Une pierre qui a des défis passe par trois états, notés dans `save.collection[<notion>]` : 1 brute, 2 taillée, 3 brillante. L'état ne baisse jamais. Sans défi, la pierre garde son dessin fini.
+- `selfTest` signale une question ou un défi mal écrit, une question rangée dans aucune île ou dans deux, sans notion ou de notion inconnue, une notion sans question, et une pierre sans dessin ou déjà prise dans l'île.
 - Dans `game.js` : `MAP` et `LINKS` placent les îles, `DECOR` dessine leur décor sur la carte, `PATH_DECO` celui de leur chemin.
+
+### Les défis
+
+- Le chemin fait découvrir une notion et donne la pierre brute. Le défi moyen la taille, le défi difficile la fait briller.
+- Ils se lancent depuis la fiche de la pierre, dans l'écrin. Ils sont facultatifs et ne bloquent rien. Le difficile s'ouvre quand la pierre est taillée.
+- Un défi se gagne avec 3 bonnes réponses du premier coup, sans indice (`SERIE`). Le rappel est permis. Une question ratée se termine, ne compte pas, et une autre arrive.
+- Les défis ne donnent pas de pièces : les pièces récompensent la justesse sur le chemin, la pierre montre la maîtrise.
+- `defis.js` range les recettes par notion puis par niveau (`moyen`, `difficile`). Une recette tire ses nombres au hasard et renvoie une question. Il en faut au moins 3 par niveau, toutes différentes : une série les utilise toutes avant d'en reprendre une.
+- L'énoncé ne donne jamais la méthode. Moyen : le même savoir, sans dessin. Difficile : à l'envers, ou en plusieurs étapes.
+- Le titre et le rappel viennent de la notion. Le type est `nombre`, sauf mention.
+- Notions qui ont des défis : fraction d'une quantité, soustraire un relatif, priorités.
 
 ## 5. Plan de travail conseillé
 
@@ -162,7 +174,7 @@ Dans `game.js`, sauf mention :
      - `touches: ',-/'` ajoute au pavé la virgule, le moins ou la barre de fraction. Chiffres seuls par défaut.
      - `pieges: { '<réponse fausse>': '<message>' }` : le message de la mascotte pour une erreur classique.
    - `types/sentier.js` : `{ id, type: 'sentier', mode: 'placer' | 'calcul', name, texte, min, max, depart, pas, rep, indices, rappel, fact }`. Nombres entiers. `pas` est le déplacement signé : −2 − (−6) s'écrit `depart: -2, pas: 6`. Sans précision, le sentier va de −10 à 10 et le départ est 0.
-   - `types/partage.js` : `{ id, type: 'partage', mode: 'montrer' | 'egale' | 'collection', name, texte, cible: '3/4', parts, indices, rappel, fact }`. `parts` est le nombre de parts à obtenir (`egale`) ou de pièces (`collection`). Pour un coach : `.pt-moins`, `.pt-nombre`, `.pt-plus`, et `.pt-part`, qui a `aria-pressed="true"` quand elle est prise.
+   - `types/partage.js` : `{ id, type: 'partage', mode: 'montrer' | 'egale' | 'collection', name, texte, cible: '3/4', parts, indices, rappel, fact }`. `parts` est le nombre de parts à obtenir (`egale`, l'énoncé le fait deviner) ou de pièces (`collection`). Pour un coach : `.pt-moins`, `.pt-nombre`, `.pt-plus`, et `.pt-part`, qui a `aria-pressed="true"` quand elle est prise.
 2. **Une seule question bidon**, et vérifier toute la boucle : carte → île → exercice → victoire → pièces → boss → région suivante.
 3. **Habiller** : mascotte, couleurs, décors des îles (`DECOR`), logo, icônes, textes d'accueil.
    - Les couleurs vivent dans les variables de `style.css`. Un texte prend `--ink`, `--ink2`, `--lagon`, `--rose` ou `--or` : ils se lisent sur le blanc et sur le sable. `--pink` et `--gold` servent aux décors, pas aux textes.
