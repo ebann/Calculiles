@@ -1,6 +1,6 @@
 /* Type « choix » : une question, plusieurs réponses. On en touche une, puis ✓.
    { id, type: 'choix', name, texte, choix: […], ok: <indice>, indices: […], rappel: { t, x, h },
-     pieges: { '<choix faux>': '<message>' }, dessin: '<nom, dans dessins.js>' ou { tableau: […] }, fact } */
+     pieges: { '<choix faux>': '<message>' }, dessin: '<nom, dans dessins.js>' ou { tableau: […] } ou { graphe: {…} }, fact } */
 window.TYPES.choix = ({ $, $$, Sound, shake, etat }) => {
   const { dessin } = window;
   const boutons = () => $$('#exercice .achoice');

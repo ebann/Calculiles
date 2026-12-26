@@ -183,7 +183,7 @@ Règles du jeu à connaître :
 - Un défi se gagne avec 3 bonnes réponses du premier coup, sans indice (`SERIE`). Le rappel est permis. Une question ratée se termine, ne compte pas, et une autre arrive.
 - Les défis ne donnent pas de pièces : les pièces récompensent la justesse sur le chemin, la pierre montre la maîtrise.
 - `window.DEFIS` range les recettes par notion puis par niveau (`moyen`, `difficile`). `defis.js` contient celles de la Crique des Nombres et les outils communs (`window.OUTILS_DEFIS`). Chaque autre île a son fichier dans `defis/`, chargé après `defis.js` et avant `game.js`, et ajouté à `FILES` dans `sw.js`. Une recette tire ses nombres au hasard et renvoie une question. Il en faut au moins 3 par niveau, toutes différentes : une série les utilise toutes avant d'en reprendre une.
-- L'énoncé ne donne jamais la méthode. Moyen : le même savoir, sans dessin, sauf une figure qui fait partie de l'énoncé, comme un tableau à lire. Difficile : à l'envers, ou en plusieurs étapes.
+- L'énoncé ne donne jamais la méthode. Moyen : le même savoir, sans dessin, sauf une figure qui fait partie de l'énoncé, comme un tableau ou un graphique à lire. Difficile : à l'envers, ou en plusieurs étapes.
 - Le titre et le rappel viennent de la notion. Le type est `nombre`, sauf mention.
 - Un défi `choix` mélange ses choix à chaque tirage, et `ok` suit la bonne réponse. Un choix faux n'a pas de message particulier.
 - Un piège égal à la bonne réponse est ignoré. Un piège à virgule ne sert que si le pavé a la touche `,`. Calculer les décimaux en dixièmes entiers, et diviser à la fin.
@@ -227,6 +227,13 @@ Règles du jeu à connaître :
      - `gauche.x` : le nombre de pierres, de 1 à 4. `gauche.n` et `droite.n` : les poids, de 0 à 20. La réponse n'est pas écrite : le type la calcule. Pas de champ `dessin`, le type dessine la scène.
      - Premier temps : enlever autant de chaque côté, ou partager, jusqu'à garder une seule pierre. L'égalité change, mais le calcul de droite n'est jamais fait : `x = 12 − 5`. Un geste impossible ne compte pas comme une erreur. Second temps : donner la masse.
      - Pour un coach : `.bl-scene`, `.bl-compteur`, `.bl-pas`, `.bl-gestes`, `.bl-commandes`, et `.bl-masse`, présent dès que la pierre est seule.
+   - `dessin: { graphe: { x: { nom: 'jour', min: 0, max: 5, pas: 1 }, y: { nom: 'paniers', min: 0, max: 60, pas: 10 }, points: [[1, 20], [2, 50]] } }` affiche un graphique, même dans un défi. Il fait partie de l'énoncé : son `aria-label` lit tous ses points. 7 traits au plus par axe ; `relies: true` relie les points dans l'ordre écrit.
+   - `window.graphe` (`dessins.js`) trace tous les graphiques. Un dessin nommé s'en sert aussi :
+     - `graphe({ x, y, points, relies }, { l: 320, h: 160, police: 13, rayon: 5.5 })` rend un morceau de SVG de `l` sur `h`, sans la balise `<svg>`. Le second paramètre est facultatif, comme chacun de ses champs. Trois petits graphiques côte à côte : `<g transform="translate(108 20)">${graphe(g, { l: 104, h: 120, police: 11, rayon: 4 })}</g>`.
+     - `graphe.repere(g, taille)` → `{ xs, ys, gauche, droite, haut, bas, px, py }` : `px(v)` et `py(v)` donnent la place d'une valeur, pour ajouter une flèche ou une règle. Même `taille` que le graphique.
+     - `graphe.suivi(g, [9, 20], taille, valeurs)` : un point plus gros et ses deux pointillés ; avec `valeurs: true`, ses deux nombres s'affichent sur les axes.
+     - `graphe.litGraphe(g)` : le texte à voix haute. Un dessin nommé qui fait partie de l'énoncé le donne en troisième : `'mon-dessin': [160, () => graphe(g), graphe.litGraphe(g)]`.
+     - `graphe.verifie(g)` → un message d'erreur, ou null.
    - `dessins.js` range les illustrations des types `choix`, `nombre` et `tableau`. `dessin: '<nom>'` montre la sienne entre l'énoncé et la réponse. `verifie` signale un nom inconnu.
      - `dessin: { tableau: [['Tours', '1', '2'], ['Prix (pièces)', '4', '7']] }` affiche un tableau de valeurs, même dans un défi. Il fait partie de l'énoncé : son `aria-label` lit toutes ses valeurs (`'?'` se lit « inconnu »).
      - **Un dessin montre la situation et ne donne jamais la réponse** : ni résultat écrit, ni balance penchée, ni coffre différent des autres.
