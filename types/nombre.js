@@ -17,7 +17,10 @@ window.TYPES.nombre = ({ $, $$, Sound, shake, etat }) => {
 
   /* ---------- la saisie ---------- */
   let saisie = '', jugee = '';      // jugee : '' tant qu'on tape, puis 'fausse' ou 'juste' (mais à simplifier)
-  const reponse = q => normal(q.rep) + (q.unite ? ` ${q.unite}` : '');
+  // « 62° » sans espace, « 2 000 L » avec une espace dans les milliers ; le code d'un coffre s'écrit comme il se tape
+  const milliers = s => s.replace(/\d+/, n => n.replace(/\B(?=(\d{3})+$)/g, '\u00a0'));
+  const unite = q => q.unite ? (q.unite === '°' ? '' : '\u00a0') + q.unite : '';
+  const reponse = q => (code() ? normal(q.rep) : milliers(normal(q.rep))) + unite(q);
   const signes = q => normal(q.touches || '');
   // la réponse est le code d'un coffre
   const code = () => !!(etat() && (etat().boss || etat().q.coffre));
@@ -82,7 +85,7 @@ window.TYPES.nombre = ({ $, $$, Sound, shake, etat }) => {
       saisie = jugee = '';
       zone.innerHTML = `<div class="choix-texte">${q.texte}</div>` + (code()
         ? `${coffre(CADENAS)}<div class="nombre-pave digicode">${ecran(q)}<div class="nombre-chiffres">${[...'1234567890⌫'].map(touche).join('')}</div></div>`
-        : `${dessin(q.dessin)}<div class="nombre-saisie" aria-live="polite"><b></b>${q.unite ? `<span>${q.unite}</span>` : ''}</div>
+        : `${dessin(q.dessin)}<div class="nombre-saisie${q.unite === '°' ? ' colle' : ''}" aria-live="polite"><b></b>${q.unite ? `<span>${q.unite}</span>` : ''}</div>
         ${SAISIE.pave(signes(q))}`);
       $$('.touche', zone).forEach(b => b.addEventListener('click', () => taper(b.dataset.t)));
       afficher();

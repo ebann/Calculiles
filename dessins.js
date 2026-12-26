@@ -249,8 +249,10 @@
     // les points et les noms passent par-dessus toutes les autres formes, même celles d'« apres »
     const couche = mots => `${traceElements(q, fond, fond, mots)}<g class="pl-apres">${traceElements(q, apres, [...fond, ...apres], mots, (t, k) => `<g style="--k:${k}">${t}</g>`)}</g>`;
     const axes = q.axes ? `<path class="pl-axes" d="M${xs[0] - 8} ${zero[1]}H${COTE - 7}M${zero[0]} ${bas + 8}V7"/>${valeurs.filter(v => v).map(v => `<text class="pl-nombre" x="${px(v)}" y="${zero[1] + 14}" text-anchor="middle">${nb(v)}</text><text class="pl-nombre" x="${zero[0] - 5}" y="${py(v) + 4}" text-anchor="end">${nb(v)}</text>`).join('')}<text class="pl-nombre" x="${zero[0] - 5}" y="${zero[1] + 14}" text-anchor="end">0</text>` : '';
-    return `<g class="plan"><path class="pl-grille" d="${xs.map(x => `M${x} ${haut}V${bas}`).join('')}${ys.map(y => `M${px(min)} ${y}H${px(max)}`).join('')}"/>${axes}
-      ${q.decor ? `<g class="dessin ds-${q.decor}">${DESSINS[q.decor][1](r)}</g>` : ''}${couche(false)}${couche(true)}</g>`;
+    // un décor en deux morceaux : le premier passe sous le quadrillage, le second par-dessus la figure
+    const decor = q.decor ? [DESSINS[q.decor][1](r, q)].flat() : [], habille = t => t ? `<g class="dessin ds-${q.decor}">${t}</g>` : '';
+    return `<g class="plan">${decor.length > 1 ? habille(decor[0]) : ''}<path class="pl-grille" d="${xs.map(x => `M${x} ${haut}V${bas}`).join('')}${ys.map(y => `M${px(min)} ${y}H${px(max)}`).join('')}"/>${axes}
+      ${decor.length === 1 ? habille(decor[0]) : ''}${couche(false)}${habille(decor[1])}${couche(true)}</g>`;
   }
   // ce qu'on voit avant de répondre, à voix haute ; « apres » n'en fait pas partie
   function litPlan(q) {

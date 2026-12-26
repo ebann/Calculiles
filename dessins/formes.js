@@ -1,12 +1,14 @@
 /* Les illustrations des Pyramides des Formes : du sable, des pierres et une oasis.
    Elles complètent la table de dessins.js et suivent ses règles : un dessin montre la situation, jamais la réponse.
    Les longueurs et les angles sont à la bonne mesure. Leur style est dans dessins/formes.css. Classes de fin (« gagne ») :
-   ds-pose apparaît à son tour (--k), ds-tourne va de (--x, --y) en tournant de --a autour du point --o. */
+   ds-pose apparaît à son tour (--k), ds-tourne va de (--x, --y) en tournant de --a autour du point --o.
+   Les décors des questions « plan » sont à la fin. */
 (() => {
-  const { table, aides: { E, txt, etiquette, avant, apres } } = window.DESSINS;
+  const { table, aides: { E, txt, etiquette, avant, apres, coffre } } = window.DESSINS;
   const BLEU = '#7db8f5', ROUGE = '#ff8f80', JAUNE = '#ffd95e', VERT = '#17774a', CREME = '#fff6dc', ENCRE = '#1d3b4a';
   const SABLE = '#f7dfa0', PIERRE = '#f0cf8a', OMBRE = '#cf9b45', JOINT = '#a8772a', BOIS = '#c9803f', CORDE = '#e3b36a';
 
+  let numero = 0;      // un même tapis peut être deux fois sur la page : l'exercice et la victoire
   const suite = (n, f) => Array.from({ length: n }, (_, k) => f(k)).join('');
   const n1 = v => +v.toFixed(1);
   const pose = (k, t) => `<g class="ds-pose" style="--k:${k}">${t}</g>`;
@@ -231,6 +233,107 @@
         ${avant(`<g class="ds-brille" style="--k:0">${bloc(0, 1, 0, 1, 0, 1)}</g>`)}
         <path d="${arete(p(0, 0, 0), p(10, 0, 0), p(10, 0, 10), p(0, 0, 10), p(0, 0, 0))}${arete(p(0, 0, 10), p(0, 10, 10), p(10, 10, 10), p(10, 0, 10))}${arete(p(10, 10, 10), p(10, 10, 0), p(10, 0, 0))}" stroke="${E}" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
         ${avant(etiquette(152, 80, '1 dm', 42) + `<path d="M136 90L122 102m7 -1l-7 1l1 -7" stroke="${E}" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`)}${cote([103, B], [103, B - 80], '1 m', 34, -8, -20)}${pose(48, etiquette(152, 76, '1 000 cubes', 84))}`;
+    }],
+  });
+
+  /* ---------- les décors des questions sur plan : 320 sur 320, un carreau fait 29 ----------
+     Chacun rend deux morceaux : le premier va sous le quadrillage, le second par-dessus la figure.
+     Ils n'attirent pas l'œil sur la réponse avant la victoire : rien n'y est posé, et rien ne la désigne. */
+  const sol = f => `<rect width="320" height="320" fill="${f}"/>`;
+  const rides = (...pts) => `<path d="${pts.map(([x, y]) => `M${x} ${y}q9 -5 18 0t18 0`).join('')}" stroke="#e2bb70" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  const cailloux = (...pts) => pts.map(([x, y], k) => `<ellipse cx="${x}" cy="${y}" rx="${4 + k % 3}" ry="${3 + k % 2}" fill="#dcb87a" stroke="#b98d55" stroke-width="1.2"/>`).join('');
+  const flamme = (x, y, k = 0, s = 1) => en(x, y, s, `<g class="ds-flamme" style="--k:${k}"><path d="M0 -15Q9 -5 7 2Q5 8 0 8Q-5 8 -7 2Q-8 -4 -3 -8Q-2 -4 0 -5Q2 -9 0 -15Z" fill="#ff8c2e" stroke="#c9501a" stroke-width="1.2"/><path d="M0 -6Q4 0 3 4Q2 7 0 7Q-3 7 -3 3Q-3 0 0 -6Z" fill="#ffe56b"/></g>`);
+  // une lampe à huile vue de dessus : son bec et sa flamme sont en haut à droite
+  const lampe = `<g transform="rotate(48)"><circle cy="15" r="6" fill="none" stroke="${E}" stroke-width="6.5"/><circle cy="15" r="6" fill="none" stroke="#f0b429" stroke-width="3.5"/><path d="M-6 -7L-3.5 -21H3.5L6 -7Z" fill="#f0b429" stroke="${E}" stroke-width="2" stroke-linejoin="round"/><circle r="12" fill="#ffd23f" stroke="${E}" stroke-width="2"/><circle r="7" fill="none" stroke="#c98a12" stroke-width="1.8"/></g><g transform="translate(18 -19) scale(.75)">${flamme(0, 0)}</g>`;
+  const plante = (x, y, k) => en(x, y, 1, `<circle r="15" fill="#b5673a" stroke="${E}" stroke-width="2"/><g class="ds-cime" style="--k:${k}">${suite(7, i => `<path d="M0 0Q8 -9 19 0Q8 6 0 0Z" fill="${i % 2 ? '#3dbb66' : '#2a9d58'}" stroke="#1c6b3c" stroke-width="1" transform="rotate(${i * 360 / 7})"/>`)}</g>`);
+  // le tapis de l'île : des bandes à l'horizontale, dont le motif se répète à chaque carreau
+  const bandes = (x, y, h, coul) => { const l = h / 8; return coul.map((c, k) => `<path d="M${x} ${y + (k + .5) * l}h232" stroke="${c}" stroke-width="${l + .5}"/>`).join('') + `<path d="M${x} ${y + 1.5 * l}${'l7.25 -9l7.25 9'.repeat(16)}M${x} ${y + 7 * l}${'l7.25 -9l7.25 9'.repeat(16)}" stroke="#fff6dc" stroke-width="2.2" fill="none"/>${suite(8, k => `<path d="M${x + 14.5 + k * 29} ${y + 4 * l - 10}l8 10l-8 10l-8 -10Z" fill="#fff6dc"/>`)}`; };
+
+  Object.assign(table, {
+    'coffre-enfoui': [320, ({ px, py }) => [`${sol('#f9e7b6')}<path d="M0 0H320V44Q250 58 190 40T60 46T0 38Z" fill="#f4d995"/>${rides([200, 60], [40, 196], [196, 200], [96, 300], [250, 128])}${cailloux([98, 232], [205, 290], [30, 160], [288, 200])}
+        <g opacity=".75">${pyramide(74, 118, 96)}${pyramide(122, 118, 48)}<path d="M20 118H150" stroke="${OMBRE}" stroke-width="2"/></g><ellipse cx="70" cy="282" rx="42" ry="13" fill="#7fd0f2" stroke="#3f9fd6" stroke-width="2"/>${palmier(38, 284, 1.15, 0)}${palmier(104, 280, .85, 2)}${chameau(262, 288, 1)}`,
+      `${pose(8, `<ellipse cx="${px(3)}" cy="${py(2) + 24}" rx="42" ry="12" fill="#c98f3c"/><ellipse cx="${px(3)}" cy="${py(2) + 23}" rx="34" ry="8" fill="#7a5220"/>`)}${pose(15, coffre(px(3), py(2) + 25, 1, 'ds-tresor'))}`]],
+
+    // la dalle est ronde et centrée en O : elle tourne vraiment, avec la lampe
+    'dalle-ronde': [320, ({ px, py }) => {
+      const O = [px(1), py(1)], L = [px(-2), py(3)], demi = t => tourne(O, '--a:180deg;--d:1.3s;--t:.15s', t);
+      const rayons = (n, a, r1, r2) => suite(n, k => { const p = vers(O, r1, a + k * 360 / n), q = vers(O, r2, a + k * 360 / n); return `M${p.map(n1).join(' ')}L${q.map(n1).join(' ')}`; });
+      return [`${sol('#f7dfa0')}${rides([14, 270], [70, 300], [20, 60], [250, 300], [200, 282])}${cailloux([24, 230], [60, 250], [296, 268], [16, 110])}${palmier(34, 316, 1, 1)}<circle cx="${O[0]}" cy="${O[1] + 4}" r="117" fill="#cf9b45"/>
+        ${demi(`<circle cx="${O[0]}" cy="${O[1]}" r="114" fill="#f3e3c3" stroke="${E}" stroke-width="2.5"/><circle cx="${O[0]}" cy="${O[1]}" r="92" fill="#ecd3a2" stroke="${JOINT}" stroke-width="1.6"/><circle cx="${O[0]}" cy="${O[1]}" r="46" fill="#f3e3c3" stroke="${JOINT}" stroke-width="1.6"/><path d="${rayons(12, 0, 92, 113)}${rayons(8, 22.5, 46, 92)}" stroke="${JOINT}" stroke-width="1.6"/>
+        <path d="${suite(8, k => { const p = vers(O, 38, k * 45), q = vers(O, 14, k * 45 + 22.5); return `${k ? 'L' : 'M'}${p.map(n1).join(' ')}L${q.map(n1).join(' ')}`; })}Z" fill="#7cc7c0" stroke="#2c8c86" stroke-width="1.5" stroke-linejoin="round"/>`)}`,
+      `<circle class="ds-ombre-lampe" cx="${L[0]}" cy="${L[1]}" r="13" fill="none" stroke="#b98d55" stroke-width="2" stroke-dasharray="4 4"/>${demi(en(...L, .95, lampe))}`];
+    }],
+
+    // l'angle rouge fait un demi-tour autour du milieu du couloir : il recouvre son alterne-interne
+    'murs-couloir': [320, ({ px, py }, q) => {
+      const mur = y => `<g><rect x="-4" y="${y - 9}" width="328" height="18" fill="#dc9a63" stroke="${E}" stroke-width="1.5"/><path d="M0 ${y}H320${suite(12, k => `M${k * 29 + 8} ${y - 9}v9M${k * 29 + 22} ${y}v9`)}" stroke="#a5643a" stroke-width="1.4"/></g>`;
+      const bord = d => `M${px(-2.5) + d} 320L${px(2.75) + d} ${320 - 5.25 * 58}`;
+      return [`${sol('#efd6a0')}<rect y="${py(2)}" width="320" height="116" fill="#faeccb"/>${rides([20, 40], [230, 24], [40, 300], [180, 296])}${cailloux([40, 74], [280, 262], [90, 270])}${mur(py(2))}${mur(py(-2))}
+        <path d="M${px(-2.75)} 319.5L${px(2.75)} 0.5" stroke="#fdf6e3" stroke-width="22"/><path d="M${px(-2.75) - 12} 319.5L${px(2.75) - 12} 0.5M${px(-2.75) + 12} 319.5L${px(2.75) + 12} 0.5" stroke="#cda56a" stroke-width="1.6"/>
+        ${flamme(24, 92)}${flamme(296, 92, 1)}${flamme(24, 208, 2)}${flamme(296, 208, 3)}${chat(272, 306, 1.05)}`,
+      tourne([px(0), py(0)], '--a:180deg;--d:1.2s;--t:.2s', window.plan.angle(q, [[1, 2], [-1, 2], [-1, -2]], 'rouge'))];
+    }],
+
+    // les angles en B et en C font chacun un demi-tour autour du milieu de leur côté : ils se rangent en A
+    'facade-angles': [320, ({ px, py }, q) => {
+      const A = [0, 3], B = [-4, -2], C = [3, -2], a = (s, u, v, c) => window.plan.angle(q, [s, u, v], c), y = py(-2);
+      return [`${sol('#d5eef7')}<rect y="${y}" width="320" height="110" fill="#f7dfa0"/>${soleil(34, 36, 13)}<g opacity=".6">${pyramide(282, y, 76)}</g>${rides([20, 262], [150, 296], [230, 262])}${cailloux([120, 262], [206, 300])}${palmier(292, 304, 1.1, 1)}${exploratrice(52, 298, .95)}
+        ${poly([[px(-4), y], [px(3), y], [px(0), py(3)]], `fill="${PIERRE}"`)}${briques(px(-4), px(3), y, px(0), py(3), 18)}`,
+      `${tourne([px(-2), py(.5)], '--a:180deg;--d:.9s;--t:.1s', a(B, C, A, 'rouge'))}<g class="ds-pose" style="--k:0">${tourne([px(1.5), py(.5)], '--a:180deg;--d:.9s;--t:.6s', a(C, B, A, 'bleu'))}</g>${pose(0, a(C, B, A, 'bleu'))}${pose(20, a(A, B, C, 'or'))}
+        ${pose(22, `<rect x="${px(0) - 27}" y="${py(4) - 25}" width="54" height="23" rx="8" fill="#fff6dc" stroke="${E}" stroke-width="1.6"/>${txt(px(0), py(4) - 8, '180°', 16)}`)}`];
+    }],
+
+    'corde-hauteur': [320, ({ px, py }) => {
+      const [x, haut, bas] = [px(2), py(3), py(-2)];
+      return [`${sol('#d5eef7')}<rect y="${bas}" width="320" height="110" fill="#f7dfa0"/>${soleil(40, 42, 14)}<g opacity=".55">${pyramide(76, bas, 90)}</g>${rides([30, 262], [150, 296], [250, 250])}${cailloux([110, 262], [286, 296])}${palmier(296, 312, 1, 1)}<g class="ds-trottine">${en(250, 284, -1, scarabee)}</g>
+        ${poly([[px(-4), bas], [px(4), bas], [x, haut]], `fill="${PIERRE}"`)}${briques(px(-4), px(4), bas, x, haut, 18)}`,
+      `${exploratrice(px(.75), py(1.96), 1)}<path d="M${px(.75) + 7} ${py(1.96) - 17}Q${x - 14} ${haut + 2} ${x} ${haut}" stroke="${JOINT}" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <g class="ds-descend">${corde(x, haut + 4, x, bas - 3, 5)}</g>${pose(15, equerre(x, bas, -1, -1, 18))}${pose(18, `<g transform="translate(${x - 13} ${(haut + bas) / 2 + 12}) rotate(-90)">${nom(0, 0, 'hauteur', 15)}</g>`)}`];
+    }],
+
+    // les deux parts ont la même aire : le sable y monte en même temps, jusqu'en haut
+    'salle-partagee': [320, ({ px, py }) => {
+      const A = [px(1), py(4)], B = [px(-4), py(-2)], C = [px(4), py(-2)], M = [px(0), py(-2)], part = (p, r, f) => `<g class="ds-sable">${poly([A, p, r], `fill="${f}"`)}</g>`;
+      return [`${sol('#f7dfa0')}${rides([18, 60], [36, 110], [262, 90], [60, 284], [190, 290])}${cailloux([26, 160], [292, 150], [130, 270], [250, 262])}${palmier(292, 317, 1, 1)}${chat(44, 300, 1)}${poly([A, B, C], 'fill="#fbf0d4" stroke="#a8772a" stroke-width="17"')}${poly([A, B, C], 'fill="#fbf0d4" stroke="#e0b06a" stroke-width="12"')}
+        ${part(B, M, '#ffc94d')}${part(M, C, '#f2a65a')}`,
+      `<g class="ds-trait"><path pathLength="1" d="M${A.join(' ')}L${M.join(' ')}" stroke="${E}" stroke-width="10" stroke-linecap="round"/><path pathLength="1" d="M${A.join(' ')}L${M.join(' ')}" stroke="#e0b06a" stroke-width="6" stroke-linecap="round"/></g>${pose(18, etiquette(px(-1.75), py(-1), '12 carreaux', 82) + etiquette(px(1.75), py(-1), '12 carreaux', 82))}`];
+    }],
+
+    'cour-nuit': [320, ({ px, py }) => {
+      const feu = (x, y, k) => `${[34, 25, 17].map((r, i) => `<circle class="ds-brille" style="--k:${k + i}" cx="${px(x)}" cy="${py(y)}" r="${r}" fill="#ffb347" fill-opacity="${n1(.25 + i * .15)}"/>`).join('')}<circle cx="${px(x)}" cy="${py(y)}" r="12" fill="#3a2a35" stroke="#e39a12" stroke-width="2.5"/>${flamme(px(x), py(y) - 8, k, 1.05)}`;
+      const BC = `<path d="M${px(1)} ${py(-2)}L${px(4)} ${py(2)}" stroke="#ff9cc4" stroke-width="7" stroke-linecap="round"/>`;
+      return [`${sol('#2a3d6b')}<path d="${suite(8, k => suite(4, i => `M${(i * 2 + k % 2) * 40} ${k * 40}h40v40h-40Z`))}" fill="#31477a"/><circle cx="268" cy="272" r="33" fill="#8fa3c8" stroke="#1c2a50" stroke-width="2"/><circle cx="268" cy="272" r="26" fill="#3f78b8"/><g class="ds-vague"><path d="M276 257a14 14 0 1 0 8 20a12 12 0 0 1 -8 -20Z" fill="#fff3c4"/></g>${plante(30, 30, 0)}${plante(290, 32, 2)}${plante(30, 290, 1)}`,
+      `<g class="ds-pose" style="--k:0">${tourne([0, 0], `--x:${px(-3) - px(1)}px;--y:${py(-1) - py(-2)}px;--d:.7s;--t:.9s`, BC)}</g>${feu(-3, -1, 0)}${feu(1, -2, 1)}${feu(4, 2, 2)}${pose(6, feu(0, 3, 3))}`];
+    }],
+
+    'vitrail': [320, ({ px, py }) => {
+      const p = (x, y) => [px(x), py(y)], O = p(-1, 0), verre = (a, b, f, k) => pose(k, poly([O, a, b], `fill="${f}" stroke="#4a3b2a" stroke-width="2.5"`)), [A, B, C, D] = [p(-1, 4), p(-4, 0), p(-1, -4), p(2, 0)];
+      const angle = (x, y, a) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 0H34Q30 30 0 34Z" fill="#8f7bd0" stroke="#4a3b2a" stroke-width="2.5"/><path d="M0 0H17Q15 15 0 17Z" fill="#ffd23f" stroke="#4a3b2a" stroke-width="2"/></g>`;
+      return [`${sol('#cbb48a')}<path d="M0 40H15M0 110H15M0 180H15M0 250H15M305 40H320M305 110H320M305 180H320M305 250H320M60 0V15M140 0V15M220 0V15M60 305V320M140 305V320M220 305V320" stroke="#93784a" stroke-width="2"/><rect x="11" y="11" width="298" height="298" rx="5" fill="#e6f4f8" stroke="#4a3b2a" stroke-width="5"/><g class="ds-brille" style="--k:0"><path d="M30 13H96L13 150V44ZM250 13H284L13 307V268Z" fill="#fff" opacity=".7"/></g>
+        ${angle(13, 13, 0)}${angle(307, 13, 90)}${angle(307, 307, 180)}${angle(13, 307, 270)}`,
+      `${pose(16, poly([A, B, C, D], 'fill="none" stroke="#ffe56b" stroke-width="34" opacity=".3"') + poly([A, B, C, D], 'fill="none" stroke="#ffe56b" stroke-width="18" opacity=".55"'))}${verre(A, B, '#ff7a6b', 0)}${verre(B, C, '#ffcf3d', 6)}${verre(C, D, '#4fc47f', 12)}${verre(D, A, '#5aa9f0', 18)}
+        ${pose(24, [[-2, 1.3], [0, 1.2], [-1.9, -1.2], [.1, -1.3]].map(([x, y], k) => `<path class="ds-brille" style="--k:${k * 2}" transform="translate(${px(x)} ${py(y)})" d="M0 -10L2.5 -2.5L10 0L2.5 2.5L0 10L-2.5 2.5L-10 0L-2.5 -2.5Z" fill="#fff"/>`).join(''))}`];
+    }],
+
+    // le triangle jaune glisse de 6 carreaux ; le motif se répète à chaque carreau, il se raccorde donc tout seul
+    'tapis-recousu': [320, ({ px, py }) => {
+      const p = (x, y) => [px(x), py(y)], h = 116, haut = py(3), franges = (x1, x2, y, s) => `<path d="${suite(Math.round((x2 - x1) / 7.25), k => `M${n1(x1 + 3.6 + k * 7.25)} ${y}v${s * 8}`)}" stroke="#a8772a" stroke-width="2" stroke-linecap="round"/>`;
+      const tissu = (id, pts, coul) => `<clipPath id="${id}"><path d="M${pts.map(v => v.join(' ')).join('L')}Z"/></clipPath><g clip-path="url(#${id})">${bandes(px(-4), haut, h, coul)}</g>${poly(pts, `fill="none" stroke="${E}" stroke-width="3"`)}`;
+      const id = `tapis${++numero}`;
+      return [`${sol('#efe0c4')}<path d="${suite(6, k => `M0 ${k * 58 + 15}H320`)}${suite(6, k => suite(3, i => `M${(i * 2 + k % 2) * 58 + 15} ${k * 58 + 15}v58`))}" stroke="#dcc7a0" stroke-width="2"/>${chat(48, 292, 1.15)}${en(250, 282, 1, `<ellipse cy="6" rx="34" ry="9" fill="#cdb488"/><rect x="-32" y="-14" width="64" height="20" rx="10" fill="#8a7bd0" stroke="${E}" stroke-width="2"/><path d="M-20 -14V6M20 -14V6" stroke="${JAUNE}" stroke-width="3"/>`)}
+        ${franges(px(-2), px(4), haut, -1)}${franges(px(-2), px(2), haut + h, 1)}${tissu(id + 'a', [p(-2, 3), p(4, 3), p(2, -1), p(-2, -1)], ['#8e2f55', '#c2255c', '#d9567f', '#2c7f8c', '#2c7f8c', '#d9567f', '#c2255c', '#8e2f55'])}
+        ${tourne([0, 0], '--x:174px;--d:1.1s;--t:.3s', franges(px(-4), px(-2), haut + h, 1) + tissu(id + 'b', [p(-4, -1), p(-2, -1), p(-2, 3)], ['#d99a12', '#f0b429', '#ffd23f', '#e9a820', '#e9a820', '#ffd23f', '#f0b429', '#d99a12']))}`,
+      `<g class="ds-ciseaux"><g transform="translate(${px(-2)} ${haut - 24}) scale(.8)"><path d="M-5 0L5 20M5 0L-5 20" stroke="#8fa3a8" stroke-width="4" stroke-linecap="round"/><circle cx="-8" cy="-5" r="5.5" fill="none" stroke="#c23b2e" stroke-width="4"/><circle cx="8" cy="-5" r="5.5" fill="none" stroke="#c23b2e" stroke-width="4"/></g></g>
+        ${pose(20, `<path d="M${p(4, 3)}L${p(2, -1)}" stroke="#fff6dc" stroke-width="3.5" stroke-dasharray="6 6"/>`)}`];
+    }],
+
+    'puits-dessus': [320, ({ px, py, pas }) => {
+      const c = [px(-1), py(1)], R = 3 * pas, rond = (r, reste) => `<circle cx="${c[0]}" cy="${c[1]}" r="${n1(r)}" ${reste}/>`;
+      return [`${sol('#f7dfa0')}${rides([230, 60], [250, 150], [150, 270], [30, 300], [220, 236])}${cailloux([272, 100], [250, 200], [120, 292])}${palmier(276, 304, 1.25, 1)}${exploratrice(206, 300, 1.1)}<path d="M20 268q3 -12 0 -18m5 18q0 -10 6 -15M184 262q3 -12 0 -18m5 18q0 -10 6 -15" stroke="#2a9d58" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        ${rond(R + 21, 'fill="#cf9b45"')}${rond(R + 17, `fill="#d9c4a0" stroke="${E}" stroke-width="2"`)}<path d="${suite(16, k => { const a = vers(c, R, k * 22.5 + 11), b = vers(c, R + 17, k * 22.5 + 11); return `M${a.map(n1).join(' ')}L${b.map(n1).join(' ')}`; })}" stroke="#8a7350" stroke-width="1.8"/>${rond(R, 'fill="#9adcf2"')}<g class="ds-vague"><path d="M70 90q9 -6 18 0t18 0M140 178q9 -6 18 0t18 0M82 186q7 -5 14 0t14 0" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>`,
+      `<g transform="rotate(-90 ${c.join(' ')})"><circle class="ds-balaie" pathLength="1" cx="${c[0]}" cy="${c[1]}" r="${R / 2}" fill="none" stroke="#ffd23f" stroke-width="${R}"/></g>
+        ${pose(0, `<g class="ds-tour" style="--o:${c[0]}px ${c[1]}px"><path d="M${c.join(' ')}V${c[1] - R}" stroke="#d3372a" stroke-width="4" stroke-linecap="round"/></g>`)}
+        <g class="ds-seau"><circle cx="${c[0]}" cy="${c[1]}" r="16" fill="#c9803f" stroke="${E}" stroke-width="2.5"/><circle cx="${c[0]}" cy="${c[1]}" r="11" fill="#5bb8e6" stroke="${E}" stroke-width="1.5"/></g>${pose(20, point(...c, 5) + nom(c[0] + 27, c[1] - R / 2 + 4, 'rayon', 15))}`];
     }],
   });
 })();

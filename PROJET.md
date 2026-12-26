@@ -269,7 +269,7 @@ Règles du jeu à connaître :
        - `['texte', [1, 2], '180°']` : un mot centré sur ce point.
      - `cibles: [[0, 1], [2, 2], [-2, 2]]` : les seuls endroits qu'on peut toucher, au moins 3, à 2 carreaux au moins les uns des autres. Chaque rond colorie l'angle où il est posé : le type le trouve à partir des traits de `fond`.
      - `pieges: { '2;3': '<message>' }` : la clé est `x;y`, avec le moins du clavier et sans espace.
-     - `decor: '<nom>'` : un dessin de `DESSINS.table`, de 320 de haut, placé sous `fond`. Le type lui donne le repère : `'puits': [320, ({ px, py, pas }) => …]`. `px(x)` et `py(y)` rendent la place d'une valeur, `pas` la taille d'un carreau. Ses parties `ds-apres` apparaissent à la victoire. Son troisième élément, s'il existe, est lu à voix haute.
+     - `decor: '<nom>'` : un dessin de `DESSINS.table`, de 320 de haut, placé sous `fond`. Le type lui donne le repère : `'puits': [320, ({ px, py, pas }) => …]`. `px(x)` et `py(y)` rendent la place d'une valeur, `pas` la taille d'un carreau. Ses parties `ds-apres` apparaissent à la victoire. S'il rend une liste de deux morceaux, `[dessous, dessus]`, le premier passe sous le quadrillage et le second par-dessus la figure. La question arrive en second paramètre. Son troisième élément, s'il existe, est lu à voix haute.
      - `window.plan` (`dessins.js`) trace le plan : `plan(q)` rend un morceau de SVG de 320 sur 320, sans la balise `<svg>`, et `plan.repere(q)` son repère. Un dessin nommé peut s'en servir.
      - Les flèches déplacent le X, ou passent d'un rond à l'autre. Le tuto montre le X ; `coach-formes-5e-05` montre les ronds.
      - Pour un coach : `.pl-cadre`, `.pl-pose`, et `.pl-rond`, qui a `aria-pressed="true"` quand il est choisi.
