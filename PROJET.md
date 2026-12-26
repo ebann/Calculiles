@@ -37,7 +37,7 @@ Une île par grand domaine du programme. Dans chaque île, les **étapes montent
 | Île | Domaine | Étape 5e | Étape 4e | Étape 3e | Trésor |
 |---|---|---|---|---|---|
 | 💎 La Crique des Nombres | nombres | relatifs (+ et −), fractions (comparer, + et −), priorités, multiples et diviseurs, carrés et cubes | relatifs et fractions (× et ÷), puissances d'exposant positif, racine carrée (définition, encadrement) | fractions irréductibles, facteurs premiers, exposants négatifs et notation scientifique, équations x² = a | rubis |
-| 🗿 Les Ruines des Lettres | calcul littéral | formules, substitution, distributivité simple, équations ax = c et x + b = c | développer, factoriser, équations ax + b = c et ax + b = cx + d | double distributivité, identités remarquables, équations produit nul, inéquations | émeraudes |
+| 🗿 Les Ruines des Lettres | calcul littéral | motifs, formules, écrire et remplacer une lettre, réduire, développer et factoriser avec des nombres simples, tester une égalité, équations ax = c et x + b = c | développer, factoriser, équations ax + b = c et ax + b = cx + d | double distributivité, identités remarquables, équations produit nul, inéquations | émeraudes |
 | ⚖️ Le Marché des Proportions | proportions, fonctions | proportionnalité, pourcentages, échelles, vitesse moyenne, tableaux de valeurs, graphiques | ratios, quatrième proportionnelle, hausses et baisses en %, formule et graphique d'une grandeur en fonction d'une autre | image et antécédent, fonctions linéaires et affines | saphirs |
 | 📐 Les Pyramides des Formes | géométrie | repérage, angles et parallèles, triangles, symétrie centrale, parallélogrammes, aires et volumes | Pythagore, droite des milieux, translations, pyramides et cônes | Thalès, trigonométrie (cosinus, sinus, tangente), vecteurs, boule | diamants |
 | 🎡 La Fête du Hasard | données, hasard | diagrammes, fréquences, moyenne, premières probabilités | moyenne pondérée, médiane, étendue, probabilités (évènement contraire, deux épreuves) | quartiles, boites à moustaches, probabilités (réunion et intersection) | améthystes |
@@ -80,6 +80,20 @@ Carrés et cubes :
 - Calculer une expression qui contient un carré ou un cube.
 
 Pas en 5e : multiplier ou diviser des relatifs, multiplier ou diviser des fractions (4e).
+
+### Notions des Ruines, étape 5e
+
+- Continuer un motif, et trouver une étape lointaine.
+- Utiliser une formule, puis écrire une expression avec une lettre.
+- Remplacer une lettre par sa valeur, avec un carré aussi.
+- Dire si une expression est une somme ou un produit.
+- Réduire une expression.
+- Développer (« distribuer ») et factoriser (« mettre en facteur »), avec des nombres simples : le programme de 5e le demande.
+- Tester si une égalité est vraie.
+- Trouver x dans x + b = c et ax = c, en défaisant l'opération. Les fiches disent « la soustraction défait l'addition », jamais « on passe de l'autre côté ».
+- Mettre un problème en équation.
+
+Pas en 5e : les équations ax + b = c (4e).
 
 ### Classe à l'accueil
 
@@ -129,6 +143,10 @@ Règles du jeu à connaître :
 - `coffre: true` donne le même coffre à une question `nombre` ordinaire : ni chrono, ni diadème, ni 👑 sur le chemin.
 - Le total affiché ne compte que les questions qui existent.
 - Une notion : `{ id, ile, nom, coupe, teinte, fiche, exemple }`. Son id est permanent. La fiche tient en deux ou trois phrases, avec un exemple résolu. Chaque question porte `notion: '<id>'`.
+- La première question d'une notion se manipule ou part d'une scène dessinée. Un choix ou un calcul convient quand aucun geste ne s'y prête.
+- `RAPPELS` range le rappel des notions dont toutes les questions prennent le même.
+- Une lettre qui tient la place d'un nombre s'écrit en italique, pour ne pas confondre x et ×. `calcul('3n + 2')` le fait seul ; dans une phrase, on écrit `<i>n</i>`. Un nom de question ou de notion et un `fact` n'acceptent pas de HTML : la lettre y reste droite.
+- Les dessins de la Crique sont dans `dessins.js`. Ceux de chaque autre île ont leur fichier et leur style dans `dessins/` (`lettres.js`, `lettres.css`) : ils complètent `DESSINS.table` avec les petites fonctions de `DESSINS.aides`.
 - Quand toutes les questions d'une notion sont réussies, sa pierre est notée dans `save.collection`. L'écrin écrit le nom de la notion sous la pierre. Elle ne se perd jamais, même si la notion reçoit d'autres questions.
 - Chaque notion a sa pierre : `coupe` donne la forme, `teinte` la couleur (`#rrggbb`). Une coupe ne sert qu'une fois par île, et les teintes d'une île restent dans la même famille. `PIERRES` donne le nom de la pierre de chaque île.
 - Une pierre a trois états, notés dans `save.collection[<notion>]` : 1 brute, 2 taillée, 3 sertie. L'état ne baisse jamais. Le jeu emploie partout ces trois mots (`ETATS`).
