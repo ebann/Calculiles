@@ -6,8 +6,9 @@
 
   const { calcul } = window.ECRITURE;
   const { ent, parmi, tire, nb, question } = window.OUTILS_DEFIS;
-  // « l'étape 3 » et « le nombre n » restent sur la même ligne
-  const insecable = s => window.OUTILS_DEFIS.insecable(s).replace(/(étape|nombre) (?=\d|<i>)/g, '$1\u00a0');
+  // « l'étape 3 », « le nombre n », « 12 m » et « a-t-il » restent sur la même ligne
+  const insecable = s => window.OUTILS_DEFIS.insecable(s).replace(/(étape|nombre) (?=\d|<i>)/g, '$1\u00a0')
+    .replace(/(\d|<\/i>) (?=(?:kg|cm|m|mètres)(?![\p{L}\d]))/gu, '$1\u00a0').replace(/-t-(?=il|elle|on)/g, '\u2060-\u2060t\u2060-\u2060');
   // un calcul en italique pour les lettres, avec la virgule des décimaux
   const ecrit = s => s.replace(/\./g, ',').replace(/[a-z]/gi, '<i>$&</i>');
   // au-delà de 28 caractères, la ligne peut se couper devant le signe =

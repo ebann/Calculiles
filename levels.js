@@ -17,6 +17,9 @@
     return `<b>${vu.split('=').length > 2 || vu.length > 28 ? t.replace(/\u00a0=/g, ' =') : t}</b>`;
   };
 
+  // « a-t-elle », « passe-t-on » : rien ne se coupe en fin de ligne : a${T}elle
+  const T = '\u2060-\u2060t\u2060-\u2060';
+
   /* ---------- Les notions : une pierre de l'écrin chacune ----------
      La pierre est gagnée quand toutes les questions de la notion sont réussies.
      coupe : sa forme, différente dans toute l'île (COUPES, DESSINS et BRUTES, dans game.js). teinte : sa couleur, #rrggbb. */
@@ -359,11 +362,11 @@
       lignes: [['Étape', '1', '2', '3', '4', '5'], ['Pierres', '3', '5', '7', '?9', '?11']],
       pieges: { '1,4': { '8': 'On n\'ajoute pas 1 : regarde de combien on passe de 5 à 7.' }, '1,5': { '10': 'Repars du nombre de l\'étape 4.' } },
       rappel: RAPPELS.motifs,
-      indices: ['De combien passe-t-on de 3 à 5, puis de 5 à 7 ?', 'Fais encore le même saut, une fois pour chaque case.'],
+      indices: [`De combien passe${T}on de 3 à 5, puis de 5 à 7 ?`, 'Fais encore le même saut, une fois pour chaque case.'],
       fact: 'Ajoute tous les nombres de 1 à 100 : tu trouves 5 050 !' },
     { id: 'lettres-5e-02', code: 'L02', type: 'nombre', notion: 'motifs', name: 'La tour de l\'étape 6', dessin: 'tour-etapes', rep: '19', unite: 'pierres',
-      texte: 'Une tour a 4 pierres à l\'étape 1. On en ajoute 3 à chaque étape suivante : combien en a-t-elle à l\'étape 6 ?',
-      pieges: { '22': 'De l\'étape 1 à l\'étape 6, combien de fois ajoute-t-on ?', '18': 'La tour avait déjà <b>4</b> pierres à l\'étape 1.', '7': 'Ça, c\'est l\'étape <b>2</b>. Continue.' },
+      texte: `Une tour a 4 pierres à l'étape 1. On en ajoute 3 à chaque étape suivante : combien en a${T}elle à l'étape 6 ?`,
+      pieges: { '22': `De l'étape 1 à l'étape 6, combien de fois ajoute${T}on ?`, '18': 'La tour avait déjà <b>4</b> pierres à l\'étape 1.', '7': 'Ça, c\'est l\'étape <b>2</b>. Continue.' },
       rappel: RAPPELS.motifs,
       indices: ['Combien de pierres à l\'étape 2 ? et à l\'étape 3 ?', 'Compte combien de fois tu ajoutes 3 entre l\'étape 1 et l\'étape 6.'],
       fact: '111 111 111 × 111 111 111 = 12 345 678 987 654 321. Les chiffres montent, puis redescendent !' },
@@ -392,7 +395,7 @@
       choix: [calcul('2 × (n + 3)'), calcul('n + 2 + 3'), calcul('2 × n + 3'), calcul('3 × n + 2')], ok: 2,
       pieges: { [calcul('2 × (n + 3)')]: 'Ici, on ajoute 3 <b>avant</b> de doubler. Relis l\'ordre.', [calcul('n + 2 + 3')]: 'Doubler, c\'est <b>multiplier</b> par 2.', [calcul('3 × n + 2')]: 'On double <i>n</i>, puis on ajoute <b>3</b>.' },
       rappel: RAPPELS['ecrire-expression'],
-      indices: ['Par quoi commence-t-on ? Écris seulement ce premier calcul.', 'Fais le calcul avec <i>n</i> = 10, puis compare avec chaque réponse.'],
+      indices: [`Par quoi commence${T}on ? Écris seulement ce premier calcul.`, 'Fais le calcul avec <i>n</i> = 10, puis compare avec chaque réponse.'],
       fact: 'Choisis un nombre, double-le, ajoute 10, divise par 2, puis enlève ton nombre du départ. Tu trouves toujours 5 !' },
     { id: 'lettres-5e-07', code: 'L07', type: 'tableau', notion: 'substitution', name: 'Le × caché', dessin: 'pierre-3n',
       texte: 'Sur cette pierre, 3<i>n</i> veut dire 3 × <i>n</i>. Complète le tableau.',
@@ -431,7 +434,7 @@
       texte: `L'égalité ${calcul('4n + 3 + 2n = 💎n + 3')} est vraie pour tous les nombres <i>n</i>. Quel nombre se cache sous 💎 ?`,
       pieges: { '9': 'Le <b>3</b> n\'a pas de <i>n</i> : il reste à part.', '8': 'On <b>ajoute</b> les <i>n</i>, on ne multiplie pas 4 par 2.', '7': 'Le <b>3</b> n\'a pas de <i>n</i> : il reste à part.' },
       rappel: RAPPELS.reduire,
-      indices: ['Range d\'un côté ce qui a un <i>n</i>, de l\'autre les nombres seuls.', 'Combien de <i>n</i> y a-t-il dans 4<i>n</i>, et combien dans 2<i>n</i> ?'],
+      indices: ['Range d\'un côté ce qui a un <i>n</i>, de l\'autre les nombres seuls.', `Combien de <i>n</i> y a${T}il dans 4<i>n</i>, et combien dans 2<i>n</i> ?`],
       fact: 'Pour cacher ses messages, Jules César remplaçait chaque lettre par celle située trois rangs plus loin : A devenait D.' },
     { id: 'lettres-5e-13', code: 'L13', type: 'choix', notion: 'distribuer', name: 'Quatre coffres pareils', dessin: 'coffres-ouverts',
       texte: '4 coffres contiennent chacun <i>n</i> émeraudes et 3 pièces. Quelle expression donne le nombre total d\'objets ?',
@@ -444,7 +447,7 @@
       texte: `L'égalité ${calcul('5 × (n + 2) = 5n + 💎')} est vraie pour tous les nombres <i>n</i>. Quel nombre se cache sous 💎 ?`,
       pieges: { '2': 'Le 5 multiplie <b>aussi</b> le 2.', '7': 'Le 5 <b>multiplie</b> le 2, il ne s\'ajoute pas.' },
       rappel: RAPPELS.distribuer,
-      indices: ['Le 5 multiplie tout ce qui est entre parenthèses.', 'Il multiplie <i>n</i>, et ça donne 5<i>n</i>. Que multiplie-t-il encore ?'],
+      indices: ['Le 5 multiplie tout ce qui est entre parenthèses.', `Il multiplie <i>n</i>, et ça donne 5<i>n</i>. Que multiplie${T}il encore ?`],
       fact: '23 × 11, c\'est 23 × 10 + 23 × 1 = 253. Pour multiplier par 11, on ajoute 10 fois le nombre et le nombre.' },
     { id: 'lettres-5e-15', code: 'L15', type: 'nombre', notion: 'mettre-en-facteur', name: 'Une parenthèse à remplir', dessin: 'rangees-6', rep: '3',
       texte: `L'égalité ${calcul('6n + 18 = 6 × (n + 💎)')} est vraie pour tous les nombres <i>n</i>. Quel nombre se cache sous 💎 ?`,
