@@ -25,6 +25,7 @@ self.FILES = [
   "types/balance.js",
   "types/croisement.js",
   "types/graphique.js",
+  "types/plan.js",
   "game.js",
   "moteur/sw.js",
   "manifest.webmanifest",
