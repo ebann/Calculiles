@@ -180,7 +180,14 @@ Règles du jeu à connaître :
      - `rep` : `'12'`, `'-3,5'` ou `'3/4'`. Toute écriture égale est acceptée ; avec `irreductible: true`, il faut la plus simple.
      - `touches: ',-/'` ajoute au pavé la virgule, le moins ou la barre de fraction. Chiffres seuls par défaut.
      - `pieges: { '<réponse fausse>': '<message>' }` : le message de la mascotte pour une erreur classique.
-   - `dessins.js` range les illustrations des types `choix` et `nombre`. `dessin: '<nom>'` montre la sienne entre l'énoncé et la réponse. `verifie` signale un nom inconnu.
+   - `types/saisie.js` (`window.SAISIE`) n'est pas un type : il lit et compare les nombres, dessine le pavé et écoute le clavier. `nombre` et `tableau` s'en servent.
+   - Type `tableau` (`types/tableau.js`) : on remplit les cases vides, ✓ les vérifie toutes d'un coup. Une question : `{ id, type: 'tableau', name, texte, lignes, touches, pieges, dessin, indices, rappel, fact }`.
+     - `lignes: [['Pommes', '2', '4'], ['Prix (pièces)', '3', '?6']]` : la première case d'une ligne est son titre ; `'?6'` est une case vide dont la réponse est 6. 2 ou 3 lignes, de 3 à 6 colonnes titres compris, de 1 à 3 cases vides, 5 caractères au plus par réponse.
+     - `pieges: { '1,2': { '5': '<message>' } }` : ligne 1, colonne 2, comptées à partir de 0, titre compris.
+     - Une case juste devient verte et ne bouge plus. Une case rouge restée telle quelle ne compte pas deux fois.
+     - Sur téléphone, le dessin est limité à 90 px de haut pendant l'exercice, 62 px avec trois lignes.
+   - `dessins.js` range les illustrations des types `choix`, `nombre` et `tableau`. `dessin: '<nom>'` montre la sienne entre l'énoncé et la réponse. `verifie` signale un nom inconnu.
+     - `dessin: { tableau: [['Tours', '1', '2'], ['Prix (pièces)', '4', '7']] }` affiche un tableau de valeurs, même dans un défi. Il fait partie de l'énoncé : son `aria-label` lit toutes ses valeurs (`'?'` se lit « inconnu »).
      - **Un dessin montre la situation et ne donne jamais la réponse** : ni résultat écrit, ni balance penchée, ni coffre différent des autres.
      - La bonne réponse ajoute la classe `gagne` au dessin : elle lance l'animation de fin et montre ce qui porte `ds-apres`. La fenêtre de victoire reprend le dessin gagné.
      - Les animations sont en CSS, dans `style.css` : elles s'arrêtent si l'appareil demande moins de mouvement.
