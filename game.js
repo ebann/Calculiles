@@ -212,6 +212,12 @@
         { sel: '#exercice .pt-parts|#exercice .pt-coupe', txt: 'Le nombre <b>du haut</b> dit combien en prendre : touche <b>2 parts</b>.', wait: () => $$('#exercice .pt-part').length === 4 && $$('#exercice .pt-part[aria-pressed="true"]').length === 2 },
         { sel: '#check-btn', txt: '2 parts sur 4, c\'est la <b>moitié</b> du lingot. Touche <b>✓</b> !', wait: () => etat().busy },
       ],
+      'coach-lettres-5e-18': [
+        { sel: '#exercice .bl-scene', txt: 'La balance est droite : les deux côtés pèsent <b>pareil</b>. x est une masse cachée.' },
+        { sel: '#exercice .bl-compteur', txt: 'Pour garder x seule, combien de poids faut-il enlever à gauche ?', ask: [5, 7, 12], ok: 5 },
+        { sel: '#exercice .bl-commandes', txt: 'Règle le nombre sur <b>5</b>, puis enlève-les <b>de chaque côté</b>.', wait: () => $('#exercice .bl-masse') },
+        { sel: '#check-btn|#exercice .bl-scene', txt: 'Compte ce qui reste à droite, règle la masse de x, puis touche <b>✓</b>.', wait: () => etat().busy },
+      ],
     },
     theme: {
       map: { ...MAP, extra: MAP_EXTRA, links: LINKS, linkSize: 1.15, landSize: 1.36, draw: DESSIN_CARTE },

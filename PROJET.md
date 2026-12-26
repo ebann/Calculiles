@@ -180,12 +180,16 @@ Règles du jeu à connaître :
      - `rep` : `'12'`, `'-3,5'` ou `'3/4'`. Toute écriture égale est acceptée ; avec `irreductible: true`, il faut la plus simple.
      - `touches: ',-/'` ajoute au pavé la virgule, le moins ou la barre de fraction. Chiffres seuls par défaut.
      - `pieges: { '<réponse fausse>': '<message>' }` : le message de la mascotte pour une erreur classique.
-   - `types/saisie.js` (`window.SAISIE`) n'est pas un type : il lit et compare les nombres, dessine le pavé et écoute le clavier. `nombre` et `tableau` s'en servent.
+   - `types/saisie.js` (`window.SAISIE`) n'est pas un type : il lit et compare les nombres, dessine le pavé et écoute le clavier. `nombre` et `tableau` s'en servent ; `balance` lui prend le clavier.
    - Type `tableau` (`types/tableau.js`) : on remplit les cases vides, ✓ les vérifie toutes d'un coup. Une question : `{ id, type: 'tableau', name, texte, lignes, touches, pieges, dessin, indices, rappel, fact }`.
      - `lignes: [['Pommes', '2', '4'], ['Prix (pièces)', '3', '?6']]` : la première case d'une ligne est son titre ; `'?6'` est une case vide dont la réponse est 6. 2 ou 3 lignes, de 3 à 6 colonnes titres compris, de 1 à 3 cases vides, 5 caractères au plus par réponse.
      - `pieges: { '1,2': { '5': '<message>' } }` : ligne 1, colonne 2, comptées à partir de 0, titre compris.
      - Une case juste devient verte et ne bouge plus. Une case rouge restée telle quelle ne compte pas deux fois.
      - Sur téléphone, le dessin est limité à 90 px de haut pendant l'exercice, 62 px avec trois lignes.
+   - Type `balance` (`types/balance.js`) : une équation à résoudre en gardant deux plateaux en équilibre. Une question : `{ id, type: 'balance', name, texte, lettre: 'x', gauche: { x: 1, n: 5 }, droite: { n: 12 }, unite: 'kg', indices, rappel, fact }`.
+     - `gauche.x` : le nombre de pierres, de 1 à 4. `gauche.n` et `droite.n` : les poids, de 0 à 20. La réponse n'est pas écrite : le type la calcule. Pas de champ `dessin`, le type dessine la scène.
+     - Premier temps : enlever autant de chaque côté, ou partager, jusqu'à garder une seule pierre. L'égalité change, mais le calcul de droite n'est jamais fait : `x = 12 − 5`. Un geste impossible ne compte pas comme une erreur. Second temps : donner la masse.
+     - Pour un coach : `.bl-scene`, `.bl-compteur`, `.bl-pas`, `.bl-gestes`, `.bl-commandes`, et `.bl-masse`, présent dès que la pierre est seule.
    - `dessins.js` range les illustrations des types `choix`, `nombre` et `tableau`. `dessin: '<nom>'` montre la sienne entre l'énoncé et la réponse. `verifie` signale un nom inconnu.
      - `dessin: { tableau: [['Tours', '1', '2'], ['Prix (pièces)', '4', '7']] }` affiche un tableau de valeurs, même dans un défi. Il fait partie de l'énoncé : son `aria-label` lit toutes ses valeurs (`'?'` se lit « inconnu »).
      - **Un dessin montre la situation et ne donne jamais la réponse** : ni résultat écrit, ni balance penchée, ni coffre différent des autres.
