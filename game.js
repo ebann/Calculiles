@@ -13,7 +13,7 @@
   /* =========================================================
      SAUVEGARDE
      ========================================================= */
-  const { LEVELS, ISLANDS, QUESTIONS, NOTIONS } = window;
+  const { LEVELS, ISLANDS, QUESTIONS, NOTIONS, DEFIS } = window;
   const SAVE_KEY = 'calculiles.v1', BACKUP_KEY = SAVE_KEY + '.secours';
   const blank = () => ({ stars: {}, crowns: {}, collection: {}, open: {}, muted: false, name: '', v: 0, tuto: {} });
   const save = (() => {
@@ -635,32 +635,87 @@
      QUESTION
      ========================================================= */
   function startQuestion(li, qi) {
-    stopBoss();
-    const level = LEVELS[li], q = level.questions[qi], type = types[q.type];
+    const level = LEVELS[li], q = level.questions[qi];
     const boss = estBoss(level, qi);
-    state = { li, qi, level, q, boss, wrong: 0, wrongSay: 0, hintStep: 0, hintUsed: false, busy: false };
-
-    $('#level-label').innerHTML = `<span class="lbl">${level.island.emoji} ${level.title} · </span>${qi + 1} / ${level.questions.length}`;
+    poser({ li, qi, level, q, boss }, `<span class="lbl">${level.island.emoji} ${level.title} · </span>${qi + 1} / ${level.questions.length}`,
+      boss ? '<b>Le coffre de l\'île !</b> Trouve son code à temps pour gagner un diadème 👑' : 'À toi de jouer ! Réponds, puis touche <b>✓</b>.');
+    if (boss) startBoss(level.bossTime);
+    const kind = TUTOS['coach-' + q.id] ? 'coach-' + q.id : q.type;
+    if (!boss && !(save.tuto || {})[kind]) setTimeout(() => { if (state && state.q === q) tutorial(kind); }, 750);
+  }
+  // affiche une question, du chemin ou d'un défi
+  function poser(suite, titre, bulle) {
+    stopBoss();
+    state = { wrong: 0, wrongSay: 0, hintStep: 0, hintUsed: false, busy: false, ...suite };
+    const { q, boss, defi } = state;
+    $('#level-label').innerHTML = titre;
     $('#level-name').textContent = q.name;
     $('#boss-bar').hidden = true;
-    $('#mascot').classList.toggle('boss', boss);
+    $('#reset-btn').hidden = !!defi;
+    $('#mascot').classList.toggle('boss', !!boss);
     $('#check-btn').disabled = false;
     $('#exercice').innerHTML = '';
 
     showScreen('game');
-    type.build($('#exercice'), q);
+    types[q.type].build($('#exercice'), q);
     setHintLabel();
-    say(boss ? '<b>Le coffre de l\'île !</b> Trouve son code à temps pour gagner un diadème 👑' : 'À toi de jouer ! Réponds, puis touche <b>✓</b>.', boss ? 'oh' : 'normal');
-    if (boss) startBoss(level.bossTime);
+    say(bulle, boss ? 'oh' : 'normal');
     fitScreen();
     $('#hint-btn').classList.remove('call');
     $('#check-btn').classList.remove('ready');
     clearTimeout(idleT);
     idleT = setTimeout(() => { if (state && state.q === q && !$('#screen-game').hidden) $('#hint-btn').classList.add('call'); }, 60000);
-    const kind = TUTOS['coach-' + q.id] ? 'coach-' + q.id : q.type;
-    if (!boss && !(save.tuto || {})[kind]) setTimeout(() => { if (state && state.q === q) tutorial(kind); }, 750);
   }
   let idleT = null;
+
+  /* =========================================================
+     DÉFIS : 3 bonnes réponses du premier coup pour tailler une pierre, puis la faire briller
+     ========================================================= */
+  const SERIE = 3;
+  const NIVEAUX = {
+    moyen: { rang: 2, nom: 'Défi moyen', bouton: '⛏️ Tailler', gagne: '⛏️ Pierre taillée !' },
+    difficile: { rang: 3, nom: 'Défi difficile', bouton: '✨ Faire briller', gagne: '✨ Pierre brillante !' },
+  };
+  const compteur = justes => Array.from({ length: SERIE }, (_, k) => `<i class="${k < justes ? 'on' : ''}">💎</i>`).join('');
+  // chaque recette sert une fois avant de resservir
+  function tireDefi(notion, niveau, sac) {
+    const recettes = DEFIS[notion.id][niveau];
+    if (!sac.length) sac.push(...recettes.map(r => [Math.random(), r]).sort((a, b) => a[0] - b[0]).map(x => x[1]));
+    return { type: 'nombre', name: notion.nom, rappel: { t: `📖 ${notion.nom}`, x: `<span>${notion.exemple}</span>`, h: [notion.fiche] }, ...sac.pop()() };
+  }
+  function startDefi(notion, niveau, { justes = 0, sac = [] } = {}) {
+    const q = tireDefi(notion, niveau, sac), level = LEVELS.find(l => l.island.id === notion.ile);
+    poser({ li: LEVELS.indexOf(level), level, q, defi: { notion, niveau, justes, sac } },
+      `${NIVEAUX[niveau].nom} <span class="defi-compte">${compteur(justes)}</span>`,
+      justes || sac.length < DEFIS[notion.id][niveau].length - 1 ? 'Question suivante !' : `Trouve <b>${SERIE} réponses du premier coup</b>, sans indice. Le rappel est permis !`);
+    if (!(save.tuto || {})[q.type]) setTimeout(() => { if (state && state.q === q) tutorial(q.type); }, 750);
+  }
+  async function winDefi(msg) {
+    const mine = state, { notion, niveau, sac } = state.defi, compte = !state.wrong && !state.hintUsed;
+    const justes = state.defi.justes + compte, fini = justes === SERIE;
+    state.busy = true;
+    $('#check-btn').disabled = true;
+    const neuve = fini && save.collection[notion.id] < NIVEAUX[niveau].rang;
+    if (neuve) { save.collection[notion.id] = NIVEAUX[niveau].rang; persist(); }
+    if (compte) {
+      $('.defi-compte').innerHTML = compteur(justes);
+      Sound.star(justes - 1);
+      FX.burst(...centerOf($('#exercice')), { n: 30, speed: 9, size: [3, 7], colors: ['#ff6fb5', '#ffd23f', notion.teinte] });
+    } else Sound.pop(4);
+    say(fini ? 'Défi réussi ! 🎉' : compte ? msg : 'C\'est juste ! Mais elle ne compte que du premier coup, sans indice. En voici une autre.', 'happy');
+    await sleep(compte ? 1500 : 3200);
+    if (state !== mine) return;
+    if (!fini) { startDefi(notion, niveau, { justes, sac }); return; }
+    Sound.win();
+    FX.rain(['#ff6fb5', '#ffd23f', notion.teinte], 110);
+    if (neuve) { await discover([notion], NIVEAUX[niveau].gagne); if (state !== mine) return; }
+    quitteDefi(notion);
+  }
+  // un défi part de la fiche d'une pierre : on y revient
+  function quitteDefi(notion) {
+    goIsland(ISLANDS.findIndex(i => i.id === notion.ile));
+    openCoffret(notion);
+  }
 
   /* =========================================================
      TUTO : la 1re fois qu'on rencontre un type d'exercice,
@@ -771,7 +826,7 @@
     if (state.busy) return;
     Sound.init();
     const { ok, neutre, msg } = types[state.q.type].check();
-    if (ok) { win(msg); return; }
+    if (ok) { if (state.defi) winDefi(msg); else win(msg); return; }
     if (neutre) { Sound.nope(); say(msg, 'oh'); return; }
     state.wrong++;
     Sound.error();
@@ -793,8 +848,8 @@
 
   function setHintLabel() {
     const b = $('#hint-badge'), paidNext = state.hintStep > 0 && !state.hintUsed;
-    b.innerHTML = paidNext ? '−<i class="piece"></i>' : '';
-    $('#hint-btn').title = paidNext ? 'Indice (−1 pièce)' : 'Rappel';
+    b.innerHTML = !paidNext ? '' : state.defi ? '−💎' : '−<i class="piece"></i>';
+    $('#hint-btn').title = !paidNext ? 'Rappel' : state.defi ? 'Indice (la réponse ne comptera pas)' : 'Indice (−1 pièce)';
   }
 
   // le rappel (gratuit), puis les indices (−1 pièce en tout)
@@ -941,7 +996,18 @@
   };
   // le nom de la pierre de chaque île ; sa forme et sa couleur viennent de la notion
   const PIERRES = { nombres: 'Rubis', lettres: 'Émeraude', proportions: 'Saphir', formes: 'Diamant', hasard: 'Améthyste', algo: 'Perle dorée' };
-  const pierre = ({ coupe, teinte }) => `<svg viewBox="0 0 100 100" aria-hidden="true">${DESSINS[coupe](teinte)}<g transform="translate(76 20) scale(1.6)">${sparkle(0, 0, .3, '#fff')}</g></svg>`;
+  // une pierre qui a des défis passe par trois états : 1 brute, 2 taillée, 3 brillante
+  const eclat = (x, y, taille, b) => `<g transform="translate(${x} ${y}) scale(${taille})">${sparkle(0, 0, b, '#fff')}</g>`;
+  const brute = c => `<path d="M20 74 L10 52 L24 28 L46 14 L72 22 L90 46 L84 72 L58 88 L34 86Z" fill="#8d8794"/><path d="M24 28 L46 14 L72 22 L52 36Z" fill="#b9b3bf"/><path d="M58 88 L84 72 L90 46 L68 58Z" fill="#6a6472"/>
+    <path d="M30 46 L52 36 L70 44 L68 58 L54 74 L34 66Z" fill="${c}"/><path d="M30 46 L52 36 L48 54Z" fill="#fff" opacity=".35"/><path d="M54 74 L68 58 L48 54Z" fill="#1a0a3a" opacity=".25"/>`;
+  const rayons = '<g stroke="#ffe27a" stroke-width="3" stroke-linecap="round" opacity=".9">' + tour(12, () => 49).map(([x, y], k) => `<path d="M${x} ${y}L${50 + (x - 50) * (k % 2 ? .93 : .86)} ${50 + (y - 50) * (k % 2 ? .93 : .86)}"/>`).join('') + '</g>';
+  function pierre({ id, coupe, teinte }) {
+    const etat = DEFIS[id] && save.collection[id], dessin = DESSINS[coupe](teinte);
+    return `<svg viewBox="0 0 100 100" aria-hidden="true">${etat === 1 ? brute(teinte) : etat === 2 ? dessin
+      : etat ? `${rayons}<g transform="translate(9 9) scale(.82)">${dessin}</g>${eclat(78, 20, 2, .3)}${eclat(20, 30, 1.4, .8)}${eclat(70, 80, 1.5, 1.2)}`
+      : dessin + eclat(76, 20, 1.6, .3)}</svg>`;
+  }
+  const ETATS = [, 'Pierre brute', 'Pierre taillée', 'Pierre brillante'];
 
   // note les pierres gagnées et renvoie les nouvelles ; une pierre notée ne se perd jamais
   function gagnePierres() {
@@ -953,7 +1019,8 @@
     return neuves;
   }
 
-  function openCoffret() {
+  // ouverte : la notion dont la fiche s'affiche d'emblée
+  function openCoffret(ouverte = null) {
     const host = $('#coffret-grid'), f = $('#fiche');
     host.innerHTML = '';
     f.hidden = true;
@@ -966,17 +1033,22 @@
       const grid = document.createElement('div');
       grid.className = 'coffret-grid';
       notions.forEach(n => {
-        const has = save.collection[n.id], b = document.createElement('button');
+        const has = save.collection[n.id], defis = has && DEFIS[n.id], b = document.createElement('button');
         b.className = 'gem' + (has ? '' : ' locked');
-        b.innerHTML = `<span class="gem-art">${pierre(n)}${has ? '' : '<b>?</b>'}</span>${has ? `<small>${n.nom}</small>` : ''}`;
-        b.setAttribute('aria-label', has ? `${PIERRES[n.ile]} : ${n.nom}` : 'Pierre à gagner');
-        b.addEventListener('click', () => {
-          if (!has) { Sound.nope(); return; }
-          Sound.pop(3);
-          f.innerHTML = `<div class="fiche-art">${pierre(n)}</div><div class="fiche-text"><b>${n.nom}</b><p>${n.fiche}</p><p class="fiche-ex">✏️ ${n.exemple}</p></div>`;
+        b.innerHTML = `<span class="gem-art">${pierre(n)}${has ? '' : '<b>?</b>'}${defis && has < 3 ? '<i class="a-tailler">⛏️</i>' : ''}</span>${has ? `<small>${n.nom}</small>` : ''}`;
+        b.setAttribute('aria-label', has ? `${PIERRES[n.ile]} : ${n.nom}${defis ? `, ${ETATS[has].toLowerCase()}` : ''}` : 'Pierre à gagner');
+        const montrer = () => {
+          f.innerHTML = `<div class="fiche-art">${pierre(n)}</div><div class="fiche-text"><b>${n.nom}</b><p>${n.fiche}</p><p class="fiche-ex">✏️ ${n.exemple}</p>${defis ? `<p>💎 ${ETATS[has]}</p>
+            <div class="fiche-defis">${Object.entries(NIVEAUX).map(([niveau, { rang, bouton }]) => `<button class="btn${has === rang - 1 ? ' primary' : ''}" data-niveau="${niveau}" ${has < rang - 1 ? 'disabled' : ''}>${has < rang - 1 ? '🔒' : has >= rang ? '✅' : ''} ${bouton}</button>`).join('')}</div>` : ''}</div>`;
+          $$('.fiche-defis .btn', f).forEach(d => d.addEventListener('click', () => {
+            Sound.init(); Sound.click();
+            vt('in', () => { $('#coffret-modal').hidden = true; startDefi(n, d.dataset.niveau); });
+          }));
           f.hidden = false;
           $('#coffret-modal .modal-card').scrollTo({ top: 0, behavior: 'smooth' });
-        });
+        };
+        b.addEventListener('click', () => { if (has) { Sound.pop(3); montrer(); } else Sound.nope(); });
+        if (n === ouverte) montrer();
         grid.appendChild(b);
       });
       host.append(h, grid);
@@ -1018,11 +1090,11 @@
     ov.hidden = true; ov.innerHTML = ''; ov.onclick = null;
   }
 
-  async function discover(notions) {
+  async function discover(notions, titre = '✨ Nouvelle pierre !') {
     const ov = $('#discover'), mine = state;
-    ov.innerHTML = `<div class="dc-title">✨ Nouvelle pierre !</div>
+    ov.innerHTML = `<div class="dc-title">${titre}</div>
       <div class="dc-items">${notions.map((n, k) => `<div class="dc-item" style="--k:${k}"><div class="dc-rays"></div><div class="dc-art">${pierre(n)}</div><small>${PIERRES[n.ile]}</small><b>${n.nom}</b></div>`).join('')}</div>
-      <div class="dc-chest">${CHEST}</div><div class="dc-skip">Touche pour continuer</div>`;
+      <div class="dc-chest">${CHEST}</div><div class="dc-skip">${notions.some(n => DEFIS[n.id] && save.collection[n.id] === 1) ? 'Elle est encore brute : taille-la depuis ton écrin 💍<br>' : ''}Touche pour continuer</div>`;
     ov.className = 'discover';
     ov.hidden = false;
     let skip = false;
@@ -1079,7 +1151,10 @@
     $('#check-btn').addEventListener('click', check);
     $('#hint-btn').addEventListener('click', () => { $('#hint-btn').classList.remove('call'); hint(); });
     $('#reset-btn').addEventListener('click', () => { if (!state.busy) { Sound.init(); Sound.unpop(); startQuestion(state.li, state.qi); } });
-    const backToIsland = () => { const ii = islandOf(state.li); vt('out', () => goIsland(ii)); };
+    const backToIsland = () => {
+      const ii = islandOf(state.li), { defi } = state;
+      vt('out', () => defi ? quitteDefi(defi.notion) : goIsland(ii));
+    };
     $('#back-btn').addEventListener('click', () => { Sound.init(); Sound.click(); backToIsland(); });
     $('#logo-btn').addEventListener('click', () => vt('out', goHome));
     $('#replay-btn').addEventListener('click', () => { closeWin(); startQuestion(state.li, state.qi); });
@@ -1302,6 +1377,17 @@
       if (!DESSINS[n.coupe]) bad(`coupe inconnue « ${n.coupe} »`);
       if (!n.teinte) bad('sans teinte');
       if (NOTIONS.findIndex(x => x.ile === n.ile && x.coupe === n.coupe) !== i) bad(`coupe « ${n.coupe} » déjà prise dans l'île`);
+    });
+    Object.keys(DEFIS).forEach(id => {
+      const notion = NOTIONS.find(n => n.id === id);
+      if (!notion) { console.error(`Défi ${id} : notion inconnue`); return; }
+      Object.keys(NIVEAUX).forEach(niveau => {
+        const sac = [];
+        do {
+          const q = tireDefi(notion, niveau, sac), erreur = types[q.type].verifie(q);
+          if (erreur) console.error(`Défi ${id}, ${niveau} : ${erreur}`);
+        } while (sac.length);
+      });
     });
   }
 

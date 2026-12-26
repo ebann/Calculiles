@@ -136,11 +136,11 @@
       pieges: { '6,5': 'La distance est bonne. Mais es-tu au-dessus ou en dessous de 0 ?', '-1,5': 'Tu <b>descends encore</b> : tu t\'éloignes de 0.', '1,5': 'Tu <b>descends encore</b> : tu t\'éloignes de 0.', '-2,9': '4, c\'est 4 mètres entiers, pas 4 dixièmes.' },
       fact: '−40 °C et −40 °F, c\'est la même température ! C\'est la seule valeur commune aux deux échelles.' },
     { id: 'nombres-5e-09', type: 'sentier', notion: 'soustraire-relatifs', name: 'La remontée', mode: 'calcul', depart: 2, pas: 4, rep: 6,
-      texte: `Tu es au niveau 2. Soustraire −4, c'est <b>monter de 4</b> : ${calcul('2 − (−4) = ?')}`,
+      texte: `Tu es au niveau 2. Où arrives-tu ? ${calcul('2 − (−4) = ?')}`,
       rappel: { t: '➖ Soustraire un nombre relatif', x: calcul('3 − (−2) = 3 + 2 = 5'), h: [
         'Soustraire un nombre, c\'est ajouter son opposé.',
         'L\'opposé d\'un négatif est positif : on monte.'] },
-      indices: ['Pars du drapeau 🚩, au niveau 2.', 'L\'opposé de −4 est 4 : compte 4 crans vers le haut.'],
+      indices: ['Pars du drapeau 🚩, au niveau 2. Quel est l\'opposé de −4 ?', 'L\'opposé de −4 est 4 : compte 4 crans vers le haut.'],
       fact: 'Au 7e siècle, le mathématicien indien Brahmagupta voyait les nombres positifs comme des biens, et les négatifs comme des dettes.' },
     { id: 'nombres-5e-10', type: 'sentier', notion: 'soustraire-relatifs', name: 'Moins un négatif', mode: 'calcul', depart: -2, pas: 6, rep: 4,
       texte: calcul('−2 − (−6) = ?'),
@@ -175,11 +175,11 @@
       indices: ['Imagine 3 tas égaux. Combien de pièces y a-t-il dans un tas ?', 'Prends 2 de ces 3 tas.'],
       fact: 'L\'or pur fait 24 carats. Un bijou en or 18 carats contient donc 18 parts d\'or sur 24, soit les trois quarts.' },
     { id: 'nombres-5e-14', type: 'partage', notion: 'comparer-fractions', name: 'Des parts pareilles', mode: 'egale', cible: '2/3', parts: 6,
-      texte: `Pour comparer ${fr(2, 3)} et ${fr(5, 6)}, il faut des parts pareilles. Montre ${fr(2, 3)} avec ${calcul('6 parts')}.`,
+      texte: `Pour comparer ${fr(2, 3)} et ${fr(5, 6)}, il faut des parts pareilles. Montre ${fr(2, 3)} avec les mêmes parts que ${fr(5, 6)}.`,
       rappel: { t: '⚖️ Des parts de la même taille', x: calcul(`${fr(1, 2)} = ${fr(4, 8)}`), h: [
         'On compare facilement deux fractions qui ont le même nombre en bas.',
         'Pour changer le nombre du bas, on multiplie le haut et le bas par le même nombre.'] },
-      indices: ['Découpe ton lingot en 6. Une part du modèle vaut alors deux des tiennes.', 'Prends des parts jusqu\'à avoir la même longueur que le modèle.'],
+      indices: [`Les parts de ${fr(5, 6)} sont des sixièmes. En combien découpes-tu ton lingot ?`, `Découpe en 6. ${calcul(`${fr(1, 3)} = ${fr(2, 6)}`)} : combien de sixièmes pour ${fr(2, 3)} ?`],
       fact: 'Maintenant, c\'est facile de comparer : 4 parts sur 6, c\'est moins que 5 parts sur 6. Donc 2/3 est plus petit que 5/6.' },
     { id: 'nombres-5e-15', type: 'choix', notion: 'comparer-fractions', name: 'La pesée de l\'or',
       texte: `Zoé a ${fr(3, 4)}\u00a0kg d'or et Léo ${fr(5, 8)}\u00a0kg. Qui en a le plus ?`,
@@ -305,5 +305,5 @@
     });
   });
 
-  Object.assign(window, { NOTIONS, QUESTIONS, LEVELS, ISLANDS });
+  Object.assign(window, { NOTIONS, QUESTIONS, LEVELS, ISLANDS, ECRITURE: { fr, calcul } });
 })();

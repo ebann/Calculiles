@@ -243,6 +243,13 @@ main { position: relative; z-index: 1; max-width: 1400px; margin: 0 auto; paddin
 .fiche-text b { font-size: 18px; }
 .fiche-text p { margin: 4px 0 0; }
 .fiche-text .fiche-ex { font-weight: 600; color: var(--lagon); }
+.gem-art .a-tailler { position: absolute; right: 4px; bottom: 2px; font-style: normal; font-size: 18px; }
+.fiche-defis { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.fiche-defis .btn { padding: 8px 14px; font-size: 15px; }
+.fiche-defis .btn:disabled { opacity: .5; }
+.defi-compte { margin-left: 4px; font-size: 16px; line-height: 1; letter-spacing: 0; vertical-align: middle; }
+.defi-compte i { font-style: normal; }
+.defi-compte i:not(.on) { filter: grayscale(1); opacity: .35; }
 @media (max-width: 560px) {
   .logo-text { font-size: 20px; }
   .fiche { flex-wrap: wrap; justify-content: center; }
@@ -977,7 +984,6 @@ html[data-vt="next"]::view-transition-new(root) { animation-name: vtNextNew; ani
 
 /* partage */
 .partage { max-width: 640px; margin: 0 auto; text-align: center; }
-.partage small { display: block; margin: 6px 0; font-size: 15px; font-weight: 600; color: var(--ink2); }
 .partage-texte { margin-bottom: 18px; }
 .pt-lingot { display: flex; height: 116px; border: 3px solid #b9822a; border-radius: 16px; background: #b9822a; }
 .pt-lingot > * { flex: 1; min-width: 0; padding: 0; border: 0; background: #fff3cf; }
@@ -986,8 +992,6 @@ html[data-vt="next"]::view-transition-new(root) { animation-name: vtNextNew; ani
 .pt-lingot > :last-child { border-radius: 0 12px 12px 0; }
 .pt-lingot > :only-child { border-radius: 12px; }
 .pt-lingot > .pris, .pt-lingot > [aria-pressed="true"] { background: linear-gradient(160deg, #ffe27a, #f2b32c 60%, #d8921a); }
-.pt-lingot.pt-modele { height: 64px; }
-.pt-modele > .pris { background: linear-gradient(160deg, #ffc2e0, var(--pink)); }
 .pt-part { position: relative; cursor: pointer; touch-action: manipulation; font: inherit; }
 .pt-part[aria-pressed="true"]::after { content: '✓'; position: absolute; inset: 0; display: grid; place-items: center; font-size: 20px; font-weight: 700; color: #6b4407; }
 .pt-part:focus-visible { outline: 3px solid var(--lagon); outline-offset: -3px; z-index: 1; }
