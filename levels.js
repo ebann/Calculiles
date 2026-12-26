@@ -16,7 +16,7 @@
 
   /* ---------- Les notions : une pierre de l'écrin chacune ----------
      La pierre est gagnée quand toutes les questions de la notion sont réussies.
-     coupe : sa forme, différente dans toute l'île (COUPES et DESSINS, dans game.js). teinte : sa couleur. */
+     coupe : sa forme, différente dans toute l'île (COUPES, DESSINS et BRUTES, dans game.js). teinte : sa couleur, #rrggbb. */
   const NOTIONS = [
     { id: 'comparer-decimaux', ile: 'nombres', nom: 'Comparer des décimaux', coupe: 'ronde', teinte: '#e11d48',
       fiche: 'On compare d\'abord les parties entières. Si elles sont égales, on compare les dixièmes, puis les centièmes. Un zéro ajouté à la fin des décimales ne change pas le nombre.',

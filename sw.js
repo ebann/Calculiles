@@ -1,5 +1,5 @@
 /* Calculîles — hors ligne. En ligne : toujours la dernière version ; sinon : la copie gardée. */
-const CACHE = 'calculiles-v21';
+const CACHE = 'calculiles-v22';
 const FILES = [
   "./",
   "index.html",
