@@ -1,7 +1,7 @@
 /* Type « nombre » : une question, on tape la réponse sur un pavé dessiné dans le jeu, puis ✓.
    { id, type: 'nombre', name, texte, rep: '12' | '-3,5' | '3/4', unite, irreductible, touches: ',-/',
      indices: […], rappel: { t, x, h }, pieges: { '<réponse fausse>': '<message>' },
-     dessin: '<nom, dans dessins.js>' ou { tableau: […] }, coffre: true, fact }
+     dessin: '<nom, dans dessins.js>' ou { tableau: […] } ou { graphe: {…} }, coffre: true, fact }
    Boss de l'île, ou question « coffre: true » : la réponse, un entier positif, est le code d'un coffre à digicode. */
 window.TYPES.nombre = ({ $, $$, Sound, shake, etat }) => {
   const { dessin, SAISIE } = window;

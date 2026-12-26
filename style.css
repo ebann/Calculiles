@@ -661,6 +661,30 @@ body {
   .tableau :is(th, td):has(.tb-case) { padding: 0; }
 }
 
+/* un graphique (window.graphe) : figure d'une question, ou exercice « graphique » */
+.graphe text, .gr-suivi text { fill: var(--ink); font-weight: 600; }
+.graphe .gr-nom { fill: var(--lagon); font-weight: 700; }
+.gr-fond { fill: #fffdf5; }
+.gr-grille { fill: none; stroke: #d9c79f; stroke-width: 1.2; }
+.gr-axes { fill: none; stroke: #6b3d1c; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.gr-ligne { fill: none; stroke: #35a7bb; stroke-width: 2.5; stroke-linejoin: round; }
+.gr-point { fill: #0f8593; stroke: #fff; stroke-width: 1.5; }
+.gr-suivi path { fill: none; stroke: var(--rose); stroke-width: 2.5; stroke-dasharray: 5 5; }
+.gr-suivi circle { fill: var(--rose); stroke: #fff; stroke-width: 2.5; }
+.gr-suivi rect { fill: var(--rose); }
+.gr-suivi .gr-valeurs text { fill: #fff; font-weight: 700; }
+.dessin:has(.graphe) { padding: 6px 4px 4px; border-radius: 16px; background: #fff; box-shadow: var(--shadow); box-sizing: border-box; }
+.exercice .dessin:has(.graphe) { max-height: 38dvh; }
+@media (max-width: 600px) {
+  /* la figure se lit : c'est le pavé qui lui laisse la place */
+  .dessin:has(.graphe) { max-width: 344px; margin-bottom: 8px; padding: 4px 2px 2px; }
+  .exercice .dessin:has(.graphe) { max-height: none; }
+  .exercice:has(.dessin .graphe) .choix-texte { margin-bottom: 8px; padding: 7px 10px; }
+  .exercice:has(.dessin .graphe) .nombre-saisie { min-height: 46px; margin-bottom: 8px; padding: 2px 20px; }
+  .exercice:has(.dessin .graphe) :is(.nombre-pave, .nombre-chiffres, .nombre-signes) { gap: 6px; }
+  .exercice:has(.dessin .graphe) .nombre-chiffres { grid-auto-rows: 45px; }
+}
+
 /* tableau : les cases vides sont des boutons dorés, qui remplissent leur case */
 .tb-case { display: block; width: 100%; height: 46px; padding: 0; border: 3px solid #e6b54a; border-radius: 10px; background: #fffbe8; font: inherit; touch-action: manipulation; }
 .tb-case.long { font-size: .75em; }
