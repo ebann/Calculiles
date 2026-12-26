@@ -4,7 +4,7 @@
      points: [[8, 10], [9, 20], …], relies: false, rep: [12, 30], indices: […], rappel: { t, x, h }, fact }
    En mode « placer », points contient les exemples déjà dessinés : on ne peut pas les déplacer.
    Pour demander un nombre lu sur un graphique : type « nombre » avec dessin: { graphe }. */
-window.TYPES.graphique = ({ $, $$, Sound, shake, etat }) => {
+window.TYPES.graphique = ({ $, $$, Sound, shake, etat, save }) => {
   const { graphe, croisement, SAISIE } = window, PRES = 1e-6;
   let choix, essais, points;      // choix : [x, y], ou null ; points : ceux du mode « lire », de gauche à droite
 
@@ -71,6 +71,12 @@ window.TYPES.graphique = ({ $, $$, Sound, shake, etat }) => {
     return 'Suis les pointillés jusqu\'aux axes. Que lis-tu ?';
   }
 
+  const TUTO = {
+    axes: ['#exercice .gr-cadre', 'L\'axe du bas et l\'axe de gauche ont chacun leur nom : lis-les d\'abord.'],
+    lire: ['#exercice .gr-lire', 'Touche un point : des pointillés le relient aux deux axes.'],
+    placer: ['#exercice .gr-placer', 'Touche le quadrillage pour poser ton point. Touche ailleurs pour le déplacer.'],
+  };
+
   return {
     icone: '📈',
     label: q => q.mode === 'lire' ? '📈 Lis le graphique' : '📈 Place le point',
@@ -112,11 +118,17 @@ window.TYPES.graphique = ({ $, $$, Sound, shake, etat }) => {
     hint: step => { const { indices } = etat().q; return indices[Math.min(step, indices.length - 1)]; },
     winText: q => `Réponse : <span class="c">${graphe.lit(q, q.rep)}</span>`,
     winScene: q => `<div class="scene choix-scene"><svg class="dessin gagne" viewBox="0 0 320 160" aria-hidden="true">${graphe(q)}${graphe.suivi(q, q.rep, {}, true)}</svg></div>`,
-    tuto: [
-      ['#exercice .gr-cadre', 'L\'axe du bas et l\'axe de gauche ont chacun leur nom : lis-les d\'abord.'],
-      ['#exercice .gr-lire', 'Touche un point : des pointillés le relient aux deux axes.'],
-      ['#exercice .gr-placer', 'Touche le quadrillage pour poser ton point. Touche ailleurs pour le déplacer.'],
-    ],
+    // chaque mode montre son geste une fois ; les axes ne sont expliqués qu'au premier des deux
+    tutos: {
+      'graphique-lire': [TUTO.axes, TUTO.lire],
+      'graphique-placer': [TUTO.axes, TUTO.placer],
+      'graphique-lire-suite': [TUTO.lire],
+      'graphique-placer-suite': [TUTO.placer],
+    },
+    tutoKind(q) {
+      const vus = save.tuto || {}, ici = `graphique-${q.mode}`, autre = `graphique-${q.mode === 'lire' ? 'placer' : 'lire'}`;
+      return !vus[ici] && vus[autre] ? `${ici}-suite` : ici;
+    },
     verifie(q) {
       if (q.mode !== 'lire' && q.mode !== 'placer') return 'mode inconnu';
       const erreur = graphe.verifie({ ...q, points: exemples(q) });

@@ -239,6 +239,7 @@ Règles du jeu à connaître :
      - `lire` : au moins 3 points, et la réponse en est un. `placer` : `points` montre des exemples, et la réponse est sur un croisement libre.
      - Les pointillés vont du point choisi aux axes, sans les valeurs : elles s'affichent à la victoire. Les messages d'erreur viennent du type.
      - Pour demander un nombre lu sur un graphique : type `nombre` avec un dessin `{ graphe }`.
+     - Chaque mode a son tuto, montré une fois (`tutoKind`). Les axes ne sont expliqués qu'au premier des deux.
      - Pour un coach : `.gr-cadre`, `.gr-lire`, `.gr-placer`, et `.gr-bouton`, qui a `aria-pressed="true"` quand le point est choisi.
    - `types/croisement.js` n'est pas un type : `croisement(svg, evenement, xs, ys)` donne le croisement d'un quadrillage le plus proche du doigt, sous la forme `[rang dans xs, rang dans ys]`. `xs` et `ys` sont la place des traits dans le `viewBox`. Le zoom et le défilement sont pris en compte.
    - `dessins.js` range les illustrations des types `choix`, `nombre` et `tableau`. `dessin: '<nom>'` montre la sienne entre l'énoncé et la réponse. `verifie` signale un nom inconnu.
