@@ -230,10 +230,15 @@ main { position: relative; z-index: 1; max-width: 1400px; margin: 0 auto; paddin
 .coffret-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px 8px; margin-top: 14px; }
 .gem { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 0; border: 0; background: none; color: var(--ink); font-size: 13px; line-height: 1.2; }
 .gem-art {
-  position: relative; width: 100%; height: 84px; padding: 5px; border-radius: 14px;
+  position: relative; width: 100%; height: 92px; padding: 5px; border-radius: 14px;
   background: radial-gradient(ellipse at 50% 35%, #1d6478, #072c3a);
   transition: transform .15s cubic-bezier(.3,1.8,.5,1);
 }
+/* --q : l'avancement de la pierre dans son niveau, de 0 à 1. Plus il est grand, plus elle est vive et nette */
+.brute { filter: saturate(calc(.6 + .45 * var(--q))) brightness(calc(.86 + .14 * var(--q))); }
+.taillee, .bijou { filter: saturate(calc(.95 + .25 * var(--q))) brightness(calc(1 + .06 * var(--q))); }
+.fele { opacity: calc(.9 - .6 * var(--q)); }
+.branche { opacity: calc(1 - 1.7 * var(--q)); }
 /* une pierre sertie : un écrin de velours bordé d'or ; ses reflets s'allument tour à tour */
 .gem-art, .fiche-art, .dc-art { overflow: hidden; }
 .gem-art svg, .fiche-art svg, .dc-art svg { overflow: visible; }

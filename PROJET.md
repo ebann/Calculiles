@@ -134,11 +134,13 @@ Dans `game.js`, sauf mention :
 - Quand toutes les questions d'une notion sont réussies, sa pierre est notée dans `save.collection`. L'écrin écrit le nom de la notion sous la pierre. Elle ne se perd jamais, même si la notion reçoit d'autres questions.
 - Chaque notion a sa pierre : `coupe` donne la forme, `teinte` la couleur (`#rrggbb`). Une coupe ne sert qu'une fois par île, et les teintes d'une île restent dans la même famille. `PIERRES` donne le nom de la pierre de chaque île.
 - Une pierre a trois états, notés dans `save.collection[<notion>]` : 1 brute, 2 taillée, 3 sertie. L'état ne baisse jamais. Le jeu emploie partout ces trois mots (`ETATS`).
-- On ne ramasse que des pierres brutes, avec ou sans défi. À chaque état, la pierre grossit et s'embellit (`pierre`, dans `game.js`) :
-  - brute : petite, terne et abîmée. `BRUTES` donne à chaque coupe sa propre forme : galet, éclat, cristal cassé, gangue fendue… ;
+- On ne ramasse que des pierres brutes. À chaque état, la pierre grossit et s'embellit (`pierre`, dans `game.js`) :
+  - brute : petite et abîmée. `BRUTES` donne à chaque coupe sa propre forme : galet, éclat, cristal cassé, gangue fendue… ;
   - taillée : plus grosse, avec des facettes nettes (`COUPES` et `DESSINS`) ;
   - sertie : polie, montée sur un pendentif en or (`monture`), avec des reflets, dans un étui de velours.
-- Une pierre sans défi reste brute. Sa fiche dit que son défi arrivera plus tard (`SANS_DEFI`).
+- Une pierre grossit et s'embellit aussi avec l'avancement dans le niveau (`AVANCEMENT`) : la première est terne et très fêlée, la dernière plus grosse, plus vive et plus nette. Le rang vient de l'ordre des questions : rien à régler dans une nouvelle île.
+- `TAILLES` donne la plus petite et la plus grosse pierre de chaque état. La plus belle pierre d'un état reste plus petite et moins belle que la première de l'état suivant.
+- Une pierre sans défi est ramassée telle quelle : le jeu ne parle ni de son état, ni d'un défi à venir.
 - `selfTest` signale une question ou un défi mal écrit, un code absent ou en double, une question rangée dans aucune île ou dans deux, sans notion ou de notion inconnue, une notion sans question, et une pierre sans dessin ou déjà prise dans l'île.
 - Dans `game.js` : `MAP` et `LINKS` placent les îles, `DECOR` dessine leur décor sur la carte, `PATH_DECO` celui de leur chemin. Le nom et le décor d'une île ont toujours un rapport avec ses maths.
 

@@ -1006,14 +1006,14 @@
      ÉCRIN : une pierre par notion maîtrisée
      ========================================================= */
   // une pierre taillée, vue de dessus : la lumière vient d'en haut à gauche. Polie, elle a deux fois plus de facettes
-  const taille = (c, bords, polie) => {
+  const taille = (c, bords, polie, q) => {
     const n = bords.length, trace = pts => 'M' + pts.join(' L') + 'Z', vers = (k, [x, y]) => [50 + (x - 50) * k, 50 + (y - 50) * k];
     const table = bords.map(p => vers(polie ? .5 : .56, p)), milieux = bords.map(([x, y], i) => vers(.8, [(x + bords[(i + 1) % n][0]) / 2, (y + bords[(i + 1) % n][1]) / 2]));
     const facette = (pts, x, y, force) => { const l = -(x + y) / Math.hypot(x, y) / 1.42; return `<path d="${trace(pts)}" fill="${l > 0 ? '#fff' : '#1a0a3a'}" opacity="${(Math.abs(l) * (l > 0 ? .6 : .4) * force).toFixed(2)}"/>`; };
     return `<path d="${trace(bords)}" fill="${c}"/>${bords.map((p, i) => {
       const j = (i + 1) % n, x = p[0] + bords[j][0] - 100, y = p[1] + bords[j][1] - 100;
       return polie ? facette([p, bords[j], milieux[i]], x, y, 1.35) + facette([table[i], milieux[i], table[j]], -x, -y, .9) + facette([milieux[(i + n - 1) % n], p, milieux[i], table[i]], p[0] - 50.1, p[1] - 50, .6)
-        : facette([p, bords[j], table[j], table[i]], x, y, 1);
+        : facette([p, bords[j], table[j], table[i]], x, y, .9 + .35 * q);
     }).join('')}<path d="${trace(table)}" fill="#fff" opacity="${polie ? .16 : .25}"/>${polie ? table.map((p, i) => i % 2 ? '' : `<path d="${trace([p, table[(i + 1) % n], [50, 50]])}" fill="#fff" opacity="${p[0] + p[1] < 100 ? .5 : .22}"/>`).join('')
       : `<path d="${trace(bords)}" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" opacity=".55"/>`}`;
   };
@@ -1043,17 +1043,21 @@
   // le contour des deux pierres dessinées à part : le brillant, vu de profil, et la perle, sans facettes
   const CONTOURS = { ...COUPES, brillant: [[26, 18], [50, 18], [74, 18], [94, 42], [72, 66], [50, 90], [28, 66], [6, 42]], perle: tour(24, () => 40) };
   const DESSINS = {
-    ...Object.fromEntries(Object.entries(COUPES).map(([nom, bords]) => [nom, (c, polie) => taille(c, bords, polie)])),
+    ...Object.fromEntries(Object.entries(COUPES).map(([nom, bords]) => [nom, (c, polie, q) => taille(c, bords, polie, q)])),
     brillant: (c, polie) => `<path d="M26 18 H74 L94 42 L50 90 L6 42Z" fill="${c}"/><path d="M26 18 L36 42 H6Z M50 18 L64 42 H36Z M36 42 H64 L50 90Z" fill="#fff" opacity=".5"/><path d="M74 18 L94 42 H64Z M64 42 H94 L50 90Z" fill="#1a0a3a" opacity=".2"/>${polie ? '<path d="M26 18 H50 L36 42Z M50 42 H64 L50 90Z M74 18 L80 42 H64Z" fill="#fff" opacity=".4"/><path d="M6 42 H22 L50 90Z M80 42 H94 L50 90Z" fill="#1a0a3a" opacity=".25"/>' : ''}<path d="M26 18 H74 L94 42 L50 90 L6 42Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" opacity=".7"/>`,
     perle: c => `<circle cx="50" cy="50" r="40" fill="${c}"/><circle cx="47" cy="47" r="35" fill="#fff" opacity=".25"/><circle cx="43" cy="43" r="26" fill="#fff" opacity=".4"/><ellipse cx="36" cy="33" rx="12" ry="8" fill="#fff" opacity=".85" transform="rotate(-35 36 33)"/>`,
   };
 
-  /* ---------- la pierre brute de chaque coupe : terne, fêlée, ébréchée ----------
+  /* ---------- la pierre brute de chaque coupe : fêlée, ébréchée ----------
      pans : des faces [points, ton] d'une même matière ; ton va de -1 (ombre) à 1 (lumière) */
   const mele = (a, b, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('');
   const ton = (c, t) => mele(c, t > 0 ? '#ffffff' : '#20103a', Math.abs(t));
   const pans = (c, ...faces) => faces.map(([d, t]) => `<path d="M${d}Z" fill="${ton(c, t)}" stroke="${ton(c, t)}" stroke-width=".6"/>`).join('');
-  const fele = (d, l = 2) => `<path d="M${d}" fill="none" stroke="#2a1533" stroke-width="${l}" stroke-linejoin="round" stroke-linecap="round" opacity=".55"/>`;
+  // une fêlure ; sa branche s'efface quand la pierre gagne en qualité (.fele, dans style.css)
+  const fele = (d, l = 2) => {
+    const points = d.split(' L').map(p => p.split(' ').map(Number)), [x, y] = points[points.length >> 1], trace = `<path d="M${d}" fill="none" stroke="#2a1533" stroke-width="${l}" stroke-linejoin="round" stroke-linecap="round"/>`;
+    return `<g class="fele">${trace}<g class="branche" transform="translate(${x} ${y}) rotate(75) scale(.6) translate(${-x} ${-y})">${trace}</g></g>`;
+  };
   const GRIS = '#8d8794', SABLE = '#b79a78', BRUN = '#8a6a55', ARDOISE = '#71808f';
   // un cristal planté en (x, y), penché de a degrés, long de l, large de 2 × e ; cassé, il a perdu sa pointe
   const cristal = (c, x, y, a, l, e, casse) => `<g transform="translate(${x} ${y}) rotate(${a})">${casse
@@ -1069,7 +1073,7 @@
       + pans(c, ['44 14 L38 32 L46 48 L39 66 L42 88 L28 70 L24 46 L32 26', .1], ['44 14 L38 32 L30 40 L32 26', .5], ['46 48 L39 66 L30 58', .35], ['58 12 L53 34 L59 50 L52 68 L56 90 L70 72 L76 46 L70 24', -.1], ['58 12 L53 34 L66 36 L70 24', .32], ['59 50 L52 68 L68 60', -.35]),
     // une colonne cassée net
     emeraude: c => pans(c, ['26 32 L42 40 L42 95 L28 86', .24], ['42 40 L62 37 L62 95 L42 95', 0], ['62 37 L76 27 L75 84 L62 95', -.32], ['26 32 L34 17 L43 25 L52 6 L60 20 L76 27 L62 37 L42 40', .5], ['52 6 L60 20 L56 32 L43 25', .2])
-      + fele('46 58 L54 64 L50 76 L62 82') + fele('34 44 V78', 1.4),
+      + fele('46 58 L54 64 L50 76 L62 82') + fele('34 44 L34 78', 1.4),
     // un éclat, comme une larme
     goutte: c => pans(c, ['56 3 L42 26 L26 46 L46 52', .42], ['56 3 L46 52 L61 62 L73 34', .08], ['73 34 L82 64 L66 91 L61 62', -.38], ['26 46 L17 74 L38 96 L46 52', .16], ['46 52 L38 96 L66 91 L61 62', -.16], ['17 74 L38 96 L30 78', -.3]) + fele('46 52 L52 38 L47 28'),
     // une touffe d'aiguilles
@@ -1110,28 +1114,56 @@
 
   /* ---------- la monture : un pendentif en or qui suit le bord de la pierre ---------- */
   const OR = [['#7d4a08', 15], ['#e8a823', 12], ['#ffd95e', 7], ['#fff6c4', 2]];
-  const monture = bords => {
+  const monture = (bords, q) => {
     const n = bords.length, trace = 'M' + bords.join(' L') + 'Z';
     // l'anneau se pose sur le bord du haut, au milieu
     const y = Math.min(...bords.flatMap(([x, y], i) => { const [u, v] = bords[(i + 1) % n]; return (x - 50) * (u - 50) > 0 ? [] : [x === u ? Math.min(y, v) : y + (v - y) * (50 - x) / (u - x)]; })) - 9;
     const griffes = bords.filter((p, i) => n < 9 || !(i % (n > 14 ? 4 : 2)));
     const trait = (d, k = 1) => OR.map(([c, l]) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${l * k}" stroke-linejoin="round" stroke-linecap="round"/>`).join('');
-    return { dessous: trait(`M-60 -40 Q10 ${y - 3} 50 ${y - 2} Q90 ${y - 3} 160 -40`, .36) + trait(trace) + trait(`M50 ${y - 6} a6 7 0 1 0 .1 0`, .42),
-      dessus: griffes.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5.4" fill="#7d4a08"/><circle cx="${x}" cy="${y}" r="4.2" fill="#ffd042"/><circle cx="${x - 1.2}" cy="${y - 1.3}" r="1.6" fill="#fffbe0"/>`).join('') };
+    const r = 4.4 + 1.4 * q;
+    return { haut: y - 17, dessous: trait(`M-60 -40 Q10 ${y - 3} 50 ${y - 2} Q90 ${y - 3} 160 -40`, .36) + trait(trace) + trait(`M50 ${y - 6} a6 7 0 1 0 .1 0`, .42),
+      dessus: griffes.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#7d4a08"/><circle cx="${x}" cy="${y}" r="${r - 1.2}" fill="#ffd042"/><circle cx="${x - 1.2}" cy="${y - 1.3}" r="1.6" fill="#fffbe0"/>`).join('') };
   };
-  const reflet = (x, y, t, d) => `<path class="reflet" style="--d:${d}s" d="M0 -9 L1.8 -1.8 L9 0 L1.8 1.8 L0 9 L-1.8 1.8 L-9 0 L-1.8 -1.8Z" fill="#fff" transform="translate(${x} ${y}) scale(${t})"/>`;
+  const eclat = (x, y, t, plus = '') => `<path ${plus} d="M0 -9 L1.8 -1.8 L9 0 L1.8 1.8 L0 9 L-1.8 1.8 L-9 0 L-1.8 -1.8Z" fill="#fff" transform="translate(${x} ${y}) scale(${t})"/>`;
+  const REFLETS = [[30, 34, 1.3], [68, 76, 1], [72, 30, .8], [26, 70, .7], [52, 52, .9]].map(([x, y, t], k) => eclat(x, y, t, `class="reflet" style="--d:${k * .7}s"`));
 
   // le nom de la pierre de chaque île ; sa forme et sa couleur viennent de la notion
   const PIERRES = { nombres: 'Rubis', lettres: 'Émeraude', proportions: 'Saphir', formes: 'Diamant', hasard: 'Améthyste', algo: 'Perle dorée' };
-  // la pierre grossit et s'embellit à chaque état : 1 brute, 2 taillée, 3 sertie
-  const cadre = (t, contenu, y = 50) => `<g transform="translate(50 ${y}) scale(${t}) translate(-50 -50)">${contenu}</g>`;
-  const svgPierre = contenu => `<svg viewBox="0 0 100 100" aria-hidden="true">${contenu}</svg>`;
+  // le rang d'une notion : celui de sa dernière question, qui donne la pierre. L'avancement va de 0, première pierre du niveau, à 1, dernière
+  const RANGS = Object.fromEntries(LEVELS.flatMap(l => l.questions).map((q, i) => [q.notion, i]));
+  const parRang = notions => notions.sort((a, b) => RANGS[a.id] - RANGS[b.id]);
+  const AVANCEMENT = Object.fromEntries(LEVELS.flatMap((l, li) => {
+    const fin = LEVELS.slice(0, li + 1).reduce((n, x) => n + x.questions.length, 0);
+    const notions = parRang(NOTIONS.filter(({ id }) => RANGS[id] < fin && RANGS[id] >= fin - l.questions.length));
+    return notions.map((n, i) => [n.id, notions.length > 1 ? i / (notions.length - 1) : 1]);
+  }));
+  // la taille d'une pierre, de la première à la dernière du niveau ; la plus grosse d'un état reste plus petite que la plus petite du suivant
+  const TAILLES = { 1: [36, 50], 2: [60, 66], 3: [72, 79] };
+  // la place que prend un dessin : ses bords, mesurés une fois par le navigateur
+  const boites = {};
+  const boite = (nom, contenu) => {
+    if (!boites[nom]) {
+      document.body.insertAdjacentHTML('beforeend', `<svg style="position:fixed;width:0;height:0"><g>${contenu}</g></svg>`);
+      const svg = document.body.lastElementChild, { x, y, width, height } = svg.firstElementChild.getBBox();
+      svg.remove();
+      boites[nom] = { x, y, l: width, h: height };
+    }
+    return boites[nom];
+  };
+  // à chaque état, puis du début à la fin du niveau, la pierre grossit et s'embellit
   function pierre({ id, coupe, teinte }) {
-    const etat = save.collection[id] || 1;
-    if (etat === 1) return svgPierre(cadre(.7, BRUTES[coupe](mele(teinte, '#9a8a98', .36))));
-    if (etat === 2) return svgPierre(cadre(.82, DESSINS[coupe](teinte)));
-    const { dessous, dessus } = monture(CONTOURS[coupe]);
-    return svgPierre(cadre(.8, dessous + DESSINS[coupe](teinte, true) + dessus, 55) + reflet(30, 34, 1.3, 0) + reflet(72, 30, .8, .9) + reflet(68, 76, 1, 1.7));
+    const etat = save.collection[id] || 1, q = AVANCEMENT[id] || 0, [mini, maxi] = TAILLES[etat], bord = etat === 3 ? 7.5 : 0;
+    let dessin = etat === 1 ? BRUTES[coupe](mele(teinte, '#8a7a88', .5 - .32 * q)) : DESSINS[coupe](teinte, etat === 3, q);
+    const { x, y, l, h } = boite(coupe + (etat === 1), dessin), t = (mini + (maxi - mini) * q) / Math.sqrt((l + 2 * bord) * (h + 2 * bord));
+    let haut = y;
+    if (etat === 1) dessin += q > .5 ? eclat(x + l * .46, y + h * .44, 1.4 * q, `opacity="${q * .8}"`) : '';
+    else if (etat === 2) dessin += eclat(x + l * .74, y + h * .2, 1 + .7 * q);
+    else {
+      const m = monture(CONTOURS[coupe], q);
+      haut = Math.min(y, m.haut + bord);
+      dessin = m.dessous + dessin + m.dessus;
+    }
+    return `<svg viewBox="0 0 100 100" aria-hidden="true" class="${['', 'brute', 'taillee', 'bijou'][etat]}" style="--q:${q.toFixed(2)}"><g class="corps" transform="translate(50 50) scale(${t.toFixed(3)}) translate(${-x - l / 2} ${-(haut + y + h) / 2})">${dessin}</g>${etat === 3 ? REFLETS.slice(0, 2 + Math.round(3 * q)).join('') : ''}</svg>`;
   }
   // la case de la pierre : une pierre sertie a la sienne, en velours bordé d'or
   const etui = (classe, n, plus = '') => `<span class="${classe}${save.collection[n.id] === 3 ? ' sertie' : ''}">${pierre(n)}${plus}</span>`;
@@ -1140,7 +1172,6 @@
     `Ta pierre est encore <b>brute</b>. Gagne le défi moyen pour la <b>tailler</b> : ${SERIE} bonnes réponses du premier coup !`,
     `Ta pierre est <b>taillée</b>. Gagne le défi difficile pour la polir et la <b>sertir</b> sur un bijou en or : ${SERIE} bonnes réponses du premier coup !`,
     'Ta pierre est <b>sertie</b> : tu maîtrises cette notion ! Tu peux rejouer ses défis.'];
-  const SANS_DEFI = 'Ta pierre est <b>brute</b>. Son défi arrivera plus tard : tu pourras alors la <b>tailler</b>, puis la <b>sertir</b> !';
 
   // note les pierres gagnées et renvoie les nouvelles ; une pierre notée ne se perd jamais
   function gagnePierres() {
@@ -1158,7 +1189,7 @@
     host.innerHTML = '';
     f.hidden = true;
     ISLANDS.forEach(isl => {
-      const notions = NOTIONS.filter(n => n.ile === isl.id);
+      const notions = parRang(NOTIONS.filter(n => n.ile === isl.id));
       if (!notions.length) return;
       const h = document.createElement('h3');
       h.className = 'cof-sec';
@@ -1169,9 +1200,9 @@
         const has = save.collection[n.id], defis = has && DEFIS[n.id], b = document.createElement('button');
         b.className = 'gem' + (has ? '' : ' locked');
         b.innerHTML = `${etui('gem-art', n, has ? defis && has < 3 ? '<i class="a-tailler">⛏️</i>' : '' : '<b>?</b>')}${has ? `<small>${n.nom}</small>` : ''}`;
-        b.setAttribute('aria-label', has ? `${PIERRES[n.ile]} : ${n.nom}, ${ETATS[has].toLowerCase()}` : 'Pierre à gagner');
+        b.setAttribute('aria-label', has ? `${PIERRES[n.ile]} : ${n.nom}${defis ? `, ${ETATS[has].toLowerCase()}` : ''}` : 'Pierre à gagner');
         const montrer = () => {
-          f.innerHTML = `${etui('fiche-art', n)}<div class="fiche-text"><b>${n.nom}</b><p>${n.fiche}</p><p class="fiche-ex">✏️ ${n.exemple}</p><p class="fiche-suite">${defis ? SUITES[has] : SANS_DEFI}</p>${defis ? `
+          f.innerHTML = `${etui('fiche-art', n)}<div class="fiche-text"><b>${n.nom}</b><p>${n.fiche}</p><p class="fiche-ex">✏️ ${n.exemple}</p>${defis ? `<p class="fiche-suite">${SUITES[has]}</p>
             <div class="fiche-defis">${Object.entries(NIVEAUX).map(([niveau, { rang, bouton }]) => `<button class="btn${has === rang - 1 ? ' primary' : ''}" data-niveau="${niveau}" ${has < rang - 1 ? 'disabled' : ''}>${has < rang - 1 ? '🔒' : has >= rang ? '✅' : ''} ${bouton}</button>`).join('')}</div>` : ''}</div>`;
           $$('.fiche-defis .btn', f).forEach(d => d.addEventListener('click', () => {
             Sound.init(); Sound.click();
@@ -1224,7 +1255,7 @@
   }
 
   // une pierre qui a encore un défi : on propose de le jouer tout de suite, et on attend le choix
-  async function discover(notions, titre = '⛏️ Nouvelle pierre brute !') {
+  async function discover(notions, titre = '✨ Nouvelle pierre !') {
     const ov = $('#discover'), mine = state;
     const aFaire = notions.find(n => DEFIS[n.id] && save.collection[n.id] < 3), brute = aFaire && save.collection[aFaire.id] === 1;
     ov.innerHTML = `<div class="dc-title">${titre}</div>
