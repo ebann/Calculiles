@@ -94,7 +94,7 @@
   // où tombent les choses : les quatre bords du quadrillage, les nombres de chaque axe (xs, ys), et la place d'une valeur (px, py)
   function repere({ x, y }, taille) {
     const { l, h, police } = { ...TAILLE, ...taille }, xs = traits(x), ys = traits(y);
-    const gauche = Math.max(...ys.map(v => large(v, police))) + 13, droite = l - Math.max(12, large(x.max, police) / 2 + 2), haut = police + 9, bas = h - 2 * police - 9;
+    const gauche = Math.max(...ys.map(v => large(v, police))) + 13, droite = l - Math.max(12, large(x.max, police) / 2 + 2), haut = police + 9, bas = h - 2 * police - 10;
     return { xs, ys, gauche, droite, haut, bas,
       px: v => gauche + (v - x.min) / (x.max - x.min) * (droite - gauche), py: v => bas - (v - y.min) / (y.max - y.min) * (bas - haut) };
   }
@@ -111,7 +111,7 @@
   // un point plus gros, relié aux deux axes par des pointillés ; valeurs : ses deux nombres s'affichent sur les axes
   function suivi(g, [a, b], taille, valeurs) {
     const { police, rayon } = { ...TAILLE, ...taille }, { gauche, bas, px, py } = repere(g, taille), x = px(a), y = py(b);
-    const valeur = (v, cx, cy) => `<rect x="${cx - large(v, police) / 2 - 4}" y="${cy - police * .7}" width="${large(v, police) + 8}" height="${police * 1.4}" rx="5"/><text x="${cx}" y="${cy + police * .35}" text-anchor="middle" font-size="${police}">${nb(v)}</text>`;
+    const valeur = (v, cx, cy) => `<rect x="${cx - large(v, police) / 2 - 4}" y="${cy - police * .63}" width="${large(v, police) + 8}" height="${police * 1.26}" rx="5"/><text x="${cx}" y="${cy + police * .35}" text-anchor="middle" font-size="${police}">${nb(v)}</text>`;
     return `<g class="gr-suivi"><path d="M${x} ${y}V${bas}M${x} ${y}H${gauche}"/>${valeurs ? `<g class="gr-valeurs">${valeur(a, x, bas + police * .65 + 4)}${valeur(b, gauche - 9 - large(b, police) / 2, y)}</g>` : ''}<circle cx="${x}" cy="${y}" r="${rayon + 3}"/></g>`;
   }
   const lit = (g, [a, b]) => `${texte(g.x.nom)} ${nb(a)}, ${texte(g.y.nom)} ${nb(b)}`;

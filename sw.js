@@ -20,6 +20,8 @@ self.FILES = [
   "types/partage.js",
   "types/tableau.js",
   "types/balance.js",
+  "types/croisement.js",
+  "types/graphique.js",
   "game.js",
   "moteur/sw.js",
   "manifest.webmanifest",

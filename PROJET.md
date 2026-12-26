@@ -218,6 +218,13 @@ Règles du jeu à connaître :
      - `graphe.suivi(g, [9, 20], taille, valeurs)` : un point plus gros et ses deux pointillés ; avec `valeurs: true`, ses deux nombres s'affichent sur les axes.
      - `graphe.litGraphe(g)` : le texte à voix haute. Un dessin nommé qui fait partie de l'énoncé le donne en troisième : `'mon-dessin': [160, () => graphe(g), graphe.litGraphe(g)]`.
      - `graphe.verifie(g)` → un message d'erreur, ou null.
+   - Type `graphique` (`types/graphique.js`) : on touche un point, ou on en place un. Une question : `{ id, type: 'graphique', mode: 'lire' | 'placer', name, texte, x, y, points, relies, rep: [12, 30], indices, rappel, fact }`.
+     - `x`, `y`, `points` et `relies` s'écrivent comme dans `{ graphe }`. `rep` est le point attendu.
+     - `lire` : au moins 3 points, et la réponse en est un. `placer` : `points` montre des exemples, et la réponse est sur un croisement libre.
+     - Les pointillés vont du point choisi aux axes, sans les valeurs : elles s'affichent à la victoire. Les messages d'erreur viennent du type.
+     - Pour demander un nombre lu sur un graphique : type `nombre` avec un dessin `{ graphe }`.
+     - Pour un coach : `.gr-cadre`, `.gr-lire`, `.gr-placer`, et `.gr-bouton`, qui a `aria-pressed="true"` quand le point est choisi.
+   - `types/croisement.js` n'est pas un type : `croisement(svg, evenement, xs, ys)` donne le croisement d'un quadrillage le plus proche du doigt, sous la forme `[rang dans xs, rang dans ys]`. `xs` et `ys` sont la place des traits dans le `viewBox`. Le zoom et le défilement sont pris en compte.
    - `dessins.js` range les illustrations des types `choix`, `nombre` et `tableau`. `dessin: '<nom>'` montre la sienne entre l'énoncé et la réponse. `verifie` signale un nom inconnu.
      - `dessin: { tableau: [['Tours', '1', '2'], ['Prix (pièces)', '4', '7']] }` affiche un tableau de valeurs, même dans un défi. Il fait partie de l'énoncé : son `aria-label` lit toutes ses valeurs (`'?'` se lit « inconnu »).
      - **Un dessin montre la situation et ne donne jamais la réponse** : ni résultat écrit, ni balance penchée, ni coffre différent des autres.
