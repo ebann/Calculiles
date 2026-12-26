@@ -39,7 +39,8 @@ window.TYPES.nombre = ({ $, $$, Sound, shake, etat }) => {
 
   /* ---------- le coffre : la classe « ouvert » lance toute l'animation (style.css) ----------
      Aucun minuteur : si la joueuse s'en va, le coffre disparaît et tout s'arrête avec lui. */
-  const PIERRE = '<svg viewBox="0 0 40 40"><path d="M9 7H31L38 16 20 36 2 16Z" fill="var(--ic)" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><path d="M9 7 14 16H2Z M20 7 26 16H14Z" fill="#fff" opacity=".55"/><path d="M14 16H26L20 36Z" fill="#fff" opacity=".25"/></svg>';
+  // le coffre ne libère que des pierres brutes
+  const PIERRE = '<svg viewBox="0 0 40 40"><path d="M8 29 4 19 11 9 22 4 34 11 37 24 29 35 15 36Z" fill="#8d8794" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><path d="M11 9 22 4 34 11 23 14Z" fill="#fff" opacity=".35"/><path d="M12 19 23 13 31 20 25 30 14 28Z" fill="var(--ic)"/><path d="M12 19 23 13 20 23Z" fill="#fff" opacity=".45"/><path d="M25 30 31 20 20 23Z" fill="#1a0a3a" opacity=".25"/></svg>';
   // où retombe chaque pierre : [x, y] en pourcentage du coffre
   const CHUTES = [[-62, 34], [58, 38], [-34, -58], [32, -62], [-88, -14], [84, -10], [0, -84], [-14, 58], [18, 60]];
   const coffre = (cadenas = '') => `<div class="coffre" style="--ic:${etat().level.color}">
