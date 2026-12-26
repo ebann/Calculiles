@@ -696,6 +696,65 @@ body {
   .tb-gauche > .tableau .tb-case { height: 46px; }
 }
 
+/* balance : tout bouge en CSS, la question peut être quittée à tout moment */
+.balance-texte { margin-bottom: 12px; }
+.bl-egalite { min-height: 40px; margin: 0 auto 6px; text-align: center; font-size: 32px; font-weight: 700; line-height: 40px; overflow-wrap: anywhere; }
+.bl-egalite.long { font-size: 24px; }
+.bl-egalite.tres-long { max-width: 640px; font-size: 16px; line-height: 20px; }
+.bl-egalite .c { color: var(--rose); }
+.balance { display: block; width: 100%; max-width: 480px; margin: 0 auto; overflow: visible; }
+.bl-nom { text-anchor: middle; font-weight: 700; }
+.bl-fleau { transform-origin: 160px 126px; }
+.bl-fleau, .bl-plateau { transition: transform .35s cubic-bezier(.3, 2.4, .5, 1); }
+.penche-gauche .bl-fleau { transform: rotate(-6deg); }
+.penche-droite .bl-fleau { transform: rotate(6deg); }
+.penche-gauche .bl-plateau, .penche-droite .bl-plateau + .bl-plateau { transform: translateY(8px); }
+.penche-droite .bl-plateau, .penche-gauche .bl-plateau + .bl-plateau { transform: translateY(-8px); }
+.bl-vole { opacity: 0; animation: blVole .7s calc(var(--k) * 40ms) ease-in both; }
+.bl-glisse { animation: blGlisse .4s .6s ease-out both; }
+.bl-parts { opacity: 0; animation: blParts 1.5s both; }
+.bl-part { animation: blPart 1.5s ease-in both; }
+.bl-arrive { animation: dsParait .3s 1.2s both; }
+.bl-emeraude { transform-box: fill-box; transform-origin: 50% 100%; animation: dcIn .5s cubic-bezier(.3, 1.8, .5, 1) both; }
+@keyframes blVole { from { opacity: 1; } 60% { opacity: 1; } to { transform: translateY(-90px) rotate(20deg); opacity: 0; } }
+@keyframes blGlisse { from { transform: translateX(var(--de)); } }
+@keyframes blParts { from, 80% { opacity: 1; } to { opacity: 0; } }
+@keyframes blPart { from, 45% { transform: none; opacity: 1; } 80%, to { transform: translateY(-80px); opacity: 0; } }
+.bl-commandes { margin-top: 12px; }
+.bl-compteur { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 24px; font-weight: 600; }
+.bl-compteur output { min-width: 52px; text-align: center; font-size: 32px; font-weight: 700; outline: none; }
+.bl-pas { width: 52px; height: 52px; padding: 0; font-size: 28px; line-height: 1; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.bl-pas[aria-disabled="true"] { opacity: .35; }
+.bl-gestes { display: flex; justify-content: center; gap: 12px; margin-top: 10px; }
+.bl-geste { min-width: 190px; min-height: 52px; padding: 6px 18px; font-size: 18px; font-weight: 600; line-height: 1.15; text-wrap: balance; touch-action: manipulation; background: #ffe88f; }
+.bl-geste:disabled { opacity: .4; }
+.bl-masse { min-height: 72px; }
+.balance-scene .balance { max-width: 300px; }
+@media (min-width: 601px) { .bl-commandes { width: fit-content; margin: 12px auto 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .bl-fleau, .bl-plateau { transition: none; }
+  .bl-vole, .bl-glisse, .bl-parts, .bl-part, .bl-arrive, .bl-emeraude { animation: none; }
+}
+@media (max-width: 600px) {
+  .balance-texte { margin-bottom: 8px; padding: 9px 12px; font-size: 17px; }
+  .bl-egalite { min-height: 36px; margin-bottom: 4px; font-size: 28px; line-height: 36px; }
+  .bl-egalite.long { font-size: 21px; }
+  .bl-egalite.tres-long { font-size: 14px; line-height: 18px; }
+  .bl-gestes { gap: 8px; }
+  .bl-geste { flex: 1; min-width: 0; padding: 6px 10px; font-size: 16px; }
+  /* la même hauteur que le compteur et les deux boutons : rien ne saute quand x reste seule */
+  .bl-masse { min-height: 114px; }
+}
+@media (min-width: 601px) and (max-height: 700px) {
+  .balance-texte { padding: 10px 20px; font-size: 20px; }
+  .balance { max-height: 28dvh; }
+  .bl-commandes:has(.bl-gestes) { display: flex; justify-content: center; gap: 28px; }
+  .bl-gestes { margin-top: 0; }
+  .bl-masse { min-height: 52px; }
+  .balance-scene { flex-direction: row; gap: 20px; }
+  .balance-scene .balance { flex: 1; min-width: 0; max-height: 130px; }
+}
+
 /* sentier */
 .sentier { --autour: 390px; display: block; width: clamp(205px, (100dvh - var(--autour)) * 8 / 9, min(100%, 430px)); aspect-ratio: 8 / 9; margin: 0 auto; border-radius: 22px; box-shadow: var(--shadow); touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
 .sentier:active { cursor: grabbing; }
