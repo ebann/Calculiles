@@ -132,6 +132,155 @@
   }
   window.graphe = Object.assign(graphe, { repere, suivi, lit, litAxes, litGraphe, verifie: verifieGraphe });
 
+  /* ---------- un plan quadrillé : { min: -5, max: 5, axes, decor, fond: […], apres: […] } ----------
+     Une seule fonction trace le plan de l'exercice, celui de la victoire et ceux des dessins nommés. Elle rend un morceau
+     de SVG de 320 sur 320, sans la balise <svg>. plan.repere(q) donne px(x) et py(y), la place d'une valeur dans ce carré,
+     et pas, la taille d'un carreau (29 quand le plan va de -5 à 5). */
+  const COTE = 320, MARGE = 15, RONDS = 32;      // RONDS : le rayon d'un angle sur un plan sans ronds à toucher
+  const COULEURS = { rouge: '#e0362c', bleu: '#2f86e0', vert: '#1f9d5a', or: '#e0a100', jaune: '#ffd23f', pierre: '#c7a877', vide: 'none' };
+  function reperePlan({ min = -5, max = 5 }) {
+    const pas = (COTE - 2 * MARGE) / (max - min), valeurs = Array.from({ length: max - min + 1 }, (_, k) => min + k);
+    const px = v => MARGE + (v - min) * pas, py = v => COTE - MARGE - (v - min) * pas;
+    return { min, max, pas, valeurs, px, py, xs: valeurs.map(px), ys: valeurs.map(py) };
+  }
+  const moins = ([a, b], [c, d]) => [a - c, b - d], croise = ([a, b], [c, d]) => a * d - b * c, long2 = ([a, b]) => Math.hypot(a, b);
+  // tous les traits droits d'une liste d'éléments : [départ, arrivée, sans fin ?]
+  const traitsDe = elements => elements.flatMap(([forme, a, b]) => forme === 'polygone' ? a.map((p, k) => [p, a[(k + 1) % a.length]]) : ['segment', 'pointille', 'droite'].includes(forme) ? [[a, b, forme === 'droite']] : []);
+  // une droite, prolongée jusqu'aux bords du carré
+  function prolonge([x1, y1], [x2, y2]) {
+    const dx = x2 - x1, dy = y2 - y1, t = [];
+    if (Math.abs(dx) > PRES) t.push(-x1 / dx, (COTE - x1) / dx);
+    if (Math.abs(dy) > PRES) t.push(-y1 / dy, (COTE - y1) / dy);
+    const dansLeCarre = t.map(k => [x1 + k * dx, y1 + k * dy]).filter(p => p.every(v => v > -PRES && v < COTE + PRES));
+    return dansLeCarre.reduce((m, p) => dansLeCarre.reduce((n, r) => long2(moins(p, r)) > long2(moins(n[0], n[1])) ? [p, r] : n, m), [dansLeCarre[0], dansLeCarre[0]]);
+  }
+
+  // l'angle où un rond est posé → [sommet, un point sur chaque côté], ou null
+  function secteur({ fond = [] }, rond) {
+    const traits = traitsDe(fond), sommets = [];
+    // les sommets : là où deux traits se rencontrent
+    traits.forEach(([a, b, sansFin], i) => traits.slice(0, i).forEach(([c, d, sansFin2]) => {
+      const u = moins(b, a), v = moins(d, c), n = croise(u, v);
+      if (Math.abs(n) < PRES) return;
+      const t = croise(moins(c, a), v) / n, s = croise(moins(c, a), u) / n, sur = (k, libre) => libre || (k > -PRES && k < 1 + PRES);
+      if (sur(t, sansFin) && sur(s, sansFin2)) sommets.push([a[0] + t * u[0], a[1] + t * u[1]]);
+    }));
+    sommets.sort((a, b) => long2(moins(a, rond)) - long2(moins(b, rond)));
+    for (const s of sommets) {
+      const cotes = traits.flatMap(([a, b, sansFin]) => {
+        const u = moins(b, a), l = long2(u), w = moins(s, a), t = (w[0] * u[0] + w[1] * u[1]) / l / l;
+        if (Math.abs(croise(u, w)) / l > PRES || (!sansFin && (t < -PRES || t > 1 + PRES))) return [];
+        return [sansFin || t < 1 - PRES ? u : null, sansFin || t > PRES ? [-u[0], -u[1]] : null].filter(Boolean);
+      });
+      const versRond = moins(rond, s), tour = v => Math.atan2(croise(versRond, v), versRond[0] * v[0] + versRond[1] * v[1]);
+      // le côté le plus proche du rond en tournant dans un sens, puis dans l'autre
+      const gauche = cotes.filter(v => tour(v) > PRES).sort((a, b) => tour(a) - tour(b))[0], droite = cotes.filter(v => tour(v) < -PRES).sort((a, b) => tour(b) - tour(a))[0];
+      if (gauche && droite && tour(gauche) - tour(droite) < Math.PI - PRES) return [s, ...[gauche, droite].map(v => [s[0] + v[0], s[1] + v[1]])];
+    }
+    return null;
+  }
+  // tous les angles d'un plan ont le même rayon : celui qui va jusqu'au rond le plus loin de son sommet
+  function rayonAngles(q, { pas }) {
+    const loin = (q.cibles || []).map(c => [c, secteur(q, c)]).filter(([, s]) => s).map(([c, [s]]) => long2(moins(c, s)) * pas);
+    return loin.length ? Math.max(...loin) : RONDS;
+  }
+  // un angle colorié. Le rouge a un double arc ; un angle droit est un carré
+  function angle(q, [s, a, b], couleur) {
+    const r = reperePlan(q), rayon = rayonAngles(q, r), S = [r.px(s[0]), r.py(s[1])];
+    const [u, v] = [a, b].map(p => { const [x, y] = moins(p, s), l = Math.hypot(x, y); return [x / l, -y / l]; });
+    const droit = Math.abs(u[0] * v[0] + u[1] * v[1]) < PRES, sens = croise(u, v) > 0 ? 1 : 0, f = n => +n.toFixed(2);
+    const au = (l, w) => `${f(S[0] + l * w[0])} ${f(S[1] + l * w[1])}`;
+    const arc = l => droit ? `${au(l * .65, u)}L${au(l * .65, [u[0] + v[0], u[1] + v[1]])}L${au(l * .65, v)}` : `${au(l, u)}A${f(l)} ${f(l)} 0 0 ${sens} ${au(l, v)}`;
+    return `<g class="pl-angle" style="--c:${COULEURS[couleur] || couleur}"><path class="pl-plein" d="M${f(S[0])} ${f(S[1])}L${arc(rayon)}Z"/><path d="M${arc(rayon)}${couleur === 'rouge' ? `M${arc(rayon - 6)}` : ''}"/></g>`;
+  }
+
+  // le nom d'un point se met là où il est le plus loin des traits, des autres points et des ronds ; sur la réponse, il laisse la place du X
+  function placeNom(q, point, elements) {
+    const r = reperePlan(q), en = ([x, y]) => [r.px(x), r.py(y)], [X, Y] = en(point), ecart = q.rep && point[0] === q.rep[0] && point[1] === q.rep[1] ? 25 : 16;
+    const lignes = traitsDe(elements).map(([a, b, sansFin]) => sansFin ? prolonge(en(a), en(b)) : [en(a), en(b)]);
+    if (q.axes) lignes.push([[0, r.py(0)], [COTE, r.py(0)]], [[0, r.py(0) + 14], [COTE, r.py(0) + 14]], [[r.px(0), 0], [r.px(0), COTE]], [[r.px(0) - 13, 0], [r.px(0) - 13, COTE]]);
+    const points = elements.filter(([f, p]) => f === 'point' && p !== point).map(e => en(e[1])), ronds = (q.cibles || []).map(en), cercles = elements.filter(([f]) => f === 'cercle');
+    const aSegment = (p, [a, b]) => { const u = moins(b, a), w = moins(p, a), t = Math.max(0, Math.min(1, (w[0] * u[0] + w[1] * u[1]) / (u[0] ** 2 + u[1] ** 2 || 1))); return long2(moins(w, [t * u[0], t * u[1]])); };
+    let mieux = [-1];
+    for (let k = 0; k < 16; k++) {
+      const a = (k * 5 % 16 - 6) * Math.PI / 8, p = [X + ecart * Math.cos(a), Y + ecart * Math.sin(a)];
+      if (p.some(v => v < 9 || v > COTE - 9)) continue;
+      const libre = Math.min(15, ...lignes.map(l => aSegment(p, l)), ...points.map(o => long2(moins(p, o)) - 4), ...ronds.map(o => long2(moins(p, o)) - 11),
+        ...cercles.map(([, c, rayon]) => Math.abs(long2(moins(p, en(c))) - rayon * r.pas)));
+      if (libre > mieux[0] + .5) mieux = [libre, p];
+    }
+    return mieux[1] || [X, Y - ecart];
+  }
+
+  // les éléments de fond et d'apres : chaque forme a son contrôle, son dessin et ce qu'en dit un lecteur d'écran
+  const lieu = ([x, y]) => `${nb(x)}, ${nb(y)}`;
+  const coul = (c, ...permises) => permises.includes(c), LIGNES = [undefined, 'rouge', 'bleu', 'vert', 'or'];
+  const trait = cl => ({ bon: (d, [a, b, c], n) => n <= 4 && d(a) && d(b) && long2(moins(a, b)) > PRES && coul(c, ...LIGNES),
+    trace: ({ en }, [a, b, c]) => { const [p, r] = cl === 'droite' ? prolonge(en(a), en(b)) : [en(a), en(b)]; return `<path class="pl-trait pl-${cl}" d="M${p}L${r}"${c ? ` style="stroke:${COULEURS[c]}"` : ''}/>`; } });
+  const FORMES = {
+    point: { bon: (d, [p, nom], n) => n <= 3 && d(p) && (nom === undefined || (typeof nom === 'string' && !!texte(nom))),
+      trace({ en, q, elements }, [p, nom]) {
+        const [x, y] = en(p), [a, b] = nom ? placeNom(q, p, elements) : [];
+        return `<circle class="pl-point" cx="${x}" cy="${y}" r="4.5"/>${nom ? `<text class="pl-nom" x="${a.toFixed(1)}" y="${(b + 5.5).toFixed(1)}">${nom}</text>` : ''}`;
+      }, lu: ([p, nom]) => `${nom ? texte(nom) : 'un point'} en ${lieu(p)}` },
+    segment: { ...trait('segment'), lu: ([a, b]) => `segment de ${lieu(a)} à ${lieu(b)}` },
+    pointille: { ...trait('pointille'), lu: ([a, b]) => `pointillé de ${lieu(a)} à ${lieu(b)}` },
+    droite: { ...trait('droite'), lu: ([a, b, c]) => `droite${c === 'or' ? ' dorée' : c ? ` ${c}` : ''} qui passe par ${lieu(a)} et ${lieu(b)}` },
+    polygone: { bon: (d, [ps, c], n) => n === 3 && Array.isArray(ps) && ps.length > 2 && ps.every(d) && coul(c, ...Object.keys(COULEURS)),
+      trace: ({ en }, [ps, c]) => `<path class="pl-polygone" d="M${ps.map(en).join('L')}Z" fill="${COULEURS[c]}"${['pierre', 'vide'].includes(c) ? '' : ' stroke="none"'}/>`,
+      lu: ([ps, c]) => `${{ 3: 'triangle', 4: 'quadrilatère' }[ps.length] || 'polygone'}${['pierre', 'vide'].includes(c) ? '' : ` ${c}`} de sommets ${ps.map(lieu).join(' ; ')}` },
+    cercle: { bon: (d, [c, r], n) => n === 3 && d(c) && Number.isFinite(r) && r > 0 && d([c[0] - r, c[1] - r]) && d([c[0] + r, c[1] + r]),
+      trace: ({ en, r }, [c, rayon]) => `<circle class="pl-cercle" cx="${en(c)[0]}" cy="${en(c)[1]}" r="${rayon * r.pas}"/>`,
+      // le centre se tait s'il est la réponse
+      lu: ([c, r], { rep }) => `cercle de ${nb(2 * r)} carreaux de large${rep && c[0] === rep[0] && c[1] === rep[1] ? '' : `, de centre ${lieu(c)}`}` },
+    angle: { bon: (d, [s, a, b, c], n) => n === 5 && d(s) && d(a) && d(b) && Math.abs(croise(moins(a, s), moins(b, s))) > PRES && coul(c, 'rouge', 'bleu', 'vert', 'or'),
+      trace: ({ q }, [s, a, b, c]) => angle(q, [s, a, b], c),
+      lu: ([s, a, b, c]) => `angle ${c === 'or' ? 'doré' : c} de sommet ${lieu(s)}, entre ${lieu(a)} et ${lieu(b)}` },
+    texte: { bon: (d, [p, t], n) => n === 3 && d(p) && typeof t === 'string' && !!texte(t),
+      trace: ({ en }, [p, t]) => `<text class="pl-mot" x="${en(p)[0]}" y="${en(p)[1] + 5}">${t}</text>`, lu: ([, t]) => texte(t) },
+  };
+  // mots : les points et les textes de la liste, ou bien toutes ses autres formes ; elements : tout ce qu'un nom doit éviter
+  function traceElements(q, liste, elements, mots, emballe = t => t) {
+    const r = reperePlan(q), outils = { q, r, elements, en: ([x, y]) => [r.px(x), r.py(y)] };
+    return liste.map(([forme, ...e], k) => ['point', 'texte'].includes(forme) === mots ? emballe(FORMES[forme].trace(outils, e), k) : '').join('');
+  }
+  function plan(q) {
+    const r = reperePlan(q), { min, max, px, py, xs, ys, valeurs } = r, { fond = [], apres = [] } = q, bas = py(min), haut = py(max), zero = [px(0), py(0)];
+    // les points et les noms passent par-dessus toutes les autres formes, même celles d'« apres »
+    const couche = mots => `${traceElements(q, fond, fond, mots)}<g class="pl-apres">${traceElements(q, apres, [...fond, ...apres], mots, (t, k) => `<g style="--k:${k}">${t}</g>`)}</g>`;
+    const axes = q.axes ? `<path class="pl-axes" d="M${xs[0] - 8} ${zero[1]}H${COTE - 7}M${zero[0]} ${bas + 8}V7"/>${valeurs.filter(v => v).map(v => `<text class="pl-nombre" x="${px(v)}" y="${zero[1] + 14}" text-anchor="middle">${nb(v)}</text><text class="pl-nombre" x="${zero[0] - 5}" y="${py(v) + 4}" text-anchor="end">${nb(v)}</text>`).join('')}<text class="pl-nombre" x="${zero[0] - 5}" y="${zero[1] + 14}" text-anchor="end">0</text>` : '';
+    return `<g class="plan"><path class="pl-grille" d="${xs.map(x => `M${x} ${haut}V${bas}`).join('')}${ys.map(y => `M${px(min)} ${y}H${px(max)}`).join('')}"/>${axes}
+      ${q.decor ? `<g class="dessin ds-${q.decor}">${DESSINS[q.decor][1](r)}</g>` : ''}${couche(false)}${couche(true)}</g>`;
+  }
+  // ce qu'on voit avant de répondre, à voix haute ; « apres » n'en fait pas partie
+  function litPlan(q) {
+    const { min, max } = reperePlan(q), decor = q.decor && DESSINS[q.decor][2];
+    return [`Plan quadrillé de ${nb(min)} à ${nb(max)}${q.axes ? ', avec deux axes' : ''}`, decor && String(decor).replace(/\.$/, ''), ...(q.fond || []).map(([forme, ...e]) => FORMES[forme].lu(e, q))]
+      .filter(Boolean).map(t => t[0].toUpperCase() + t.slice(1)).join('. ') + '.';
+  }
+  const dansLePlan = ({ min = -5, max = 5 }, entier) => p => Array.isArray(p) && p.length === 2 && p.every(v => (entier ? Number.isInteger(v) : Number.isFinite(v)) && v >= min && v <= max);
+  // → un message si le plan ne peut pas se dessiner, sinon null
+  function verifiePlan(q) {
+    const { min = -5, max = 5 } = q;
+    if (!Number.isInteger(min) || !Number.isInteger(max)) return 'les bornes du plan doivent être entières';
+    if (min >= max) return 'min doit être plus petit que max';
+    if (max - min > 12) return 'le plan a plus de 12 carreaux de côté';
+    if (q.axes && (min > 0 || max < 0)) return 'un plan avec des axes doit contenir 0';
+    const d = dansLePlan(q);
+    for (const nom of ['fond', 'apres']) {
+      const liste = q[nom] === undefined ? [] : q[nom];
+      if (!Array.isArray(liste)) return `${nom} n'est pas une liste`;
+      for (const e of liste) {
+        if (!Array.isArray(e) || !Object.hasOwn(FORMES, e[0])) return `${nom} : forme inconnue « ${Array.isArray(e) ? e[0] : e} »`;
+        if (!FORMES[e[0]].bon(d, e.slice(1), e.length)) return `${nom} : « ${e[0]} » mal écrit, ou un de ses points est hors du plan`;
+      }
+    }
+    if (q.decor !== undefined && !Object.hasOwn(DESSINS, q.decor)) return `décor inconnu « ${q.decor} »`;
+    if (q.decor && DESSINS[q.decor][0] !== COTE) return `le décor « ${q.decor} » doit faire ${COTE} de haut`;
+    return null;
+  }
+  window.plan = Object.assign(plan, { repere: reperePlan, secteur, angle, lit: litPlan, lieu, dedans: dansLePlan, verifie: verifiePlan });
+
   // → le dessin, ou '' si la question n'en a pas ; un { tableau } ou un { graphe } fait partie de l'énoncé, il se lit donc à voix haute
   window.dessin = (nom, gagne) => {
     const cl = gagne ? ' gagne' : '';
