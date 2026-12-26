@@ -1,5 +1,6 @@
 /* Type « choix » : une question, plusieurs réponses. On en touche une, puis ✓.
-   { id, type: 'choix', name, texte, choix: […], ok: <indice>, indices: […], rappel: { t, x, h }, fact } */
+   { id, type: 'choix', name, texte, choix: […], ok: <indice>, indices: […], rappel: { t, x, h },
+     pieges: { '<choix faux>': '<message>' }, fact } */
 window.TYPES.choix = ({ $, $$, Sound, shake, etat }) => {
   const boutons = () => $$('#exercice .achoice');
   const choisi = () => $('#exercice .achoice.picked');
@@ -29,7 +30,7 @@ window.TYPES.choix = ({ $, $$, Sound, shake, etat }) => {
       btn.classList.add(ok ? 'right' : 'wrong');
       $('#check-btn').classList.remove('ready');
       if (!ok) { btn.disabled = true; shake(btn); }
-      return { ok, msg: ok ? 'Oui, c\'est la bonne réponse ! 🎉' : 'Pas tout à fait ! Essaie une autre réponse.' };
+      return { ok, msg: ok ? 'Oui, c\'est la bonne réponse ! 🎉' : (q.pieges || {})[q.choix[boutons().indexOf(btn)]] || 'Pas tout à fait ! Essaie une autre réponse.' };
     },
     rappel: q => q.rappel,
     hint: step => { const { indices } = etat().q; return indices[Math.min(step, indices.length - 1)]; },
@@ -40,6 +41,8 @@ window.TYPES.choix = ({ $, $$, Sound, shake, etat }) => {
       if (!Array.isArray(q.choix) || q.choix.length < 2) return 'il faut au moins deux choix';
       if (new Set(q.choix.map(String)).size < q.choix.length) return 'choix en double';
       if (!Number.isInteger(q.ok) || q.ok < 0 || q.ok >= q.choix.length) return 'la bonne réponse est hors des choix';
+      const piege = Object.keys(q.pieges || {}).find(p => q.choix.indexOf(p) < 0 || p === q.choix[q.ok]);
+      if (piege) return `le piège « ${piege} » n'est pas un choix faux`;
       if (!q.rappel || !q.indices || !q.indices.length) return 'il manque le rappel ou un indice';
       return null;
     },
