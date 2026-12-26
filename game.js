@@ -290,6 +290,19 @@
     return d + 'Z';
   }
 
+  // le contour abîmé du parchemin ; le hasard vient de sinus, pour garder la même déchirure à chaque affichage
+  function parchemin(w, h) {
+    const PAS = 24, coins = [[0, 0], [w, 0], [w, h], [0, h]], pts = [];
+    coins.forEach(([x1, y1], c) => {
+      const [x2, y2] = coins[(c + 1) % 4], n = Math.round(Math.hypot(x2 - x1, y2 - y1) / PAS), dx = Math.sign(x2 - x1), dy = Math.sign(y2 - y1);
+      for (let k = 0; k < n; k++) {
+        const creux = 5 + 3 * Math.sin(k * 2.1 + c * 5) + 3 * Math.sin(k * .7 + c) + (k ? 0 : 5) + ((k + c * 3) % 13 === 6 ? 11 : 0);
+        pts.push([x1 + dx * (k * PAS || creux) - dy * creux, y1 + dy * (k * PAS || creux) + dx * creux].map(n => n.toFixed(1)).join(' '));
+      }
+    });
+    return `M${pts.join('L')}Z`;
+  }
+
   const loop = (attr, values, dur, begin = 0) => `<animate attributeName="${attr}" values="${values}" dur="${dur}s" begin="${begin}s" repeatCount="indefinite"/>`;
   const sparkle = (x, y, b, c = '#ffd23f') => `<path d="M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6Z" fill="${c}" transform="translate(${x} ${y})" opacity="0">${loop('opacity', '0;1;0', 1.6, b)}</path>`;
   const tree = (x, y, sc, b) => `<g transform="translate(${x} ${y}) scale(${sc})"><g><animateTransform attributeName="transform" type="rotate" values="-3;3;-3" dur="4s" begin="${b}s" repeatCount="indefinite"/>
@@ -348,45 +361,53 @@
 
   const LINKS = [['nombres', 'lettres'], ['nombres', 'proportions'], ['lettres', 'proportions'], ['lettres', 'formes'], ['proportions', 'hasard'], ['formes', 'hasard'], ['hasard', 'algo']];
   const MAP_EXTRA = {
-    wide: { compass: [935, 90], whale: [85, 85], islets: [[45, 600, 18], [960, 560, 20]] },
-    tall: { compass: [545, 905], whale: [95, 55], islets: [[572, 555, 14], [50, 965, 11]] },
+    wide: { compass: [915, 95], whale: [100, 95], islets: [[55, 585, 18], [945, 560, 20]] },
+    tall: { compass: [530, 915], whale: [100, 65], islets: [[563, 565, 13], [52, 955, 12]] },
   };
+  const ENCRE = '#8a5a2b';
   const compass = (x, y) => `<g transform="translate(${x} ${y})"><g><animateTransform attributeName="transform" type="rotate" values="-6;6;-6" dur="5s" repeatCount="indefinite"/>
-    <circle r="30" fill="#fff" opacity=".55"/><path d="M0 -27 L6 0 L0 27 L-6 0Z" fill="#ff6fb5"/><path d="M-27 0 L0 6 L27 0 L0 -6Z" fill="#19b5c4"/><circle r="4" fill="#fff"/></g>
-    <text y="-34" font-size="13" font-weight="700" fill="#17414f">N</text></g>`;
+    <circle r="31" fill="#fff3cf" stroke="${ENCRE}" stroke-width="2"/><circle r="25" fill="none" stroke="${ENCRE}" stroke-dasharray="1.5 5"/>
+    <path d="M0 -13 L13 -13 L13 0 L13 13 L0 13 L-13 13 L-13 0 L-13 -13Z" fill="#e2b866" transform="rotate(45) scale(.8)"/>
+    <path d="M0 -40 L7 0 L0 40 L-7 0Z M-40 0 L0 -7 L40 0 L0 7Z" fill="#fff8e6" stroke="${ENCRE}" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M0 -40 L7 0 H0Z M0 40 L-7 0 H0Z M40 0 L0 7 V0Z M-40 0 L0 -7 V0Z" fill="#c23b2e"/><circle r="4.5" fill="#ffd23f" stroke="${ENCRE}" stroke-width="1.5"/></g>
+    <text y="-45" font-size="17" font-weight="700" fill="${ENCRE}">N</text></g>`;
   const whale = (x, y) => `<g transform="translate(${x} ${y})"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 5;0 0" dur="2.6s" repeatCount="indefinite"/>
-    <path d="M-32 8 Q-32 -22 0 -22 Q26 -22 30 0 Q40 -6 46 -16 Q50 4 34 12 Q18 20 -8 18 Q-32 18 -32 8Z" fill="#7aa8ff"/>
-    <path d="M-28 10 Q0 22 28 10 Q0 16 -28 10Z" fill="#cfe0ff"/>
+    <path d="M-32 8 Q-32 -22 0 -22 Q26 -22 30 0 Q40 -6 46 -16 Q50 4 34 12 Q18 20 -8 18 Q-32 18 -32 8Z" fill="#7fb3b5" stroke="${ENCRE}" stroke-width="2"/>
+    <path d="M-28 10 Q0 22 28 10 Q0 16 -28 10Z" fill="#e4efdf"/>
     <circle cx="-16" cy="-4" r="3.2" fill="#3a1d4d"/><circle cx="-15" cy="-5" r="1" fill="#fff"/><circle cx="-20" cy="5" r="4.5" fill="#ff8fc0" opacity=".55"/>
     <path d="M-10 6 Q-6 9 -2 6" stroke="#3a1d4d" stroke-width="2" fill="none" stroke-linecap="round"/>
-    ${[0, 1, 2].map(k => `<circle cx="${-8 + k * 5}" cy="-26" r="3" fill="#d4f3ff" opacity="0">${loop('cy', '-26;-50', 1.6, k * .35)}${loop('opacity', '1;0', 1.6, k * .35)}</circle>`).join('')}</g></g>`;
+    ${[0, 1, 2].map(k => `<circle cx="${-8 + k * 5}" cy="-26" r="3" fill="#7fb3b5" opacity="0">${loop('cy', '-26;-50', 1.6, k * .35)}${loop('opacity', '1;0', 1.6, k * .35)}</circle>`).join('')}</g></g>`;
   const FOG = [[-58, -8, 44], [-14, -34, 54], [46, -14, 46], [-34, 28, 42], [24, 30, 48], [0, -2, 56]];
   // la progression d'une île : une pièce d'or, puis le compte
   const prog = (txt, crown) => { const x = -(txt.length * 6.4 + (crown ? 20 : 0)) / 2; return `<g transform="translate(${x - 5} 12.5)"><circle r="6" fill="#ffd23f" stroke="#c98a12" stroke-width="1.6"/><circle r="3" fill="#ffe88f"/></g><text class="il-prog" x="8" y="17">${txt}${crown ? ' 👑' : ''}</text>`; };
-  const fogCloud = () => `<g class="fog">${FOG.map(([cx, cy, r], k) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" opacity=".97">${loop('cx', `${cx};${cx + 7};${cx}`, 4 + k % 3)}</circle>`).join('')}
+  const bulles = (plus, c) => FOG.map(([cx, cy, r], k) => `<circle cx="${cx}" cy="${cy}" r="${r + plus}" fill="${c}">${loop('cx', `${cx};${cx + 7};${cx}`, 4 + k % 3)}</circle>`).join('');
+  const fogCloud = () => `<g class="fog">${bulles(3, '#b98d55')}${bulles(0, '#fffaf0')}
     <path d="M-20 -6 Q-14 -1 -8 -6 M8 -6 Q14 -1 20 -6" stroke="#3a1d4d" stroke-width="2.6" fill="none" stroke-linecap="round"/>
     <path d="M-5 8 Q0 12 5 8" stroke="#3a1d4d" stroke-width="2.4" fill="none" stroke-linecap="round"/>
     <circle cx="-26" cy="5" r="6" fill="#ff8fc0" opacity=".45"/><circle cx="26" cy="5" r="6" fill="#ff8fc0" opacity=".45"/>
-    <text x="34" y="-30" font-size="16" font-weight="700" fill="#9db4d8">z<tspan dy="-8" font-size="12">z</tspan></text></g>`;
+    <text x="34" y="-30" font-size="16" font-weight="700" fill="#b98d55">z<tspan dy="-8" font-size="12">z</tspan></text></g>`;
 
   function renderMap() {
     mapKind = phone.matches ? 'tall' : 'wide';
     const { w, h, R, pos } = MAP[mapKind], X = MAP_EXTRA[mapKind], nxt = nextQuestion();
     const f0 = n => n.toFixed(0);
-    let s = `<defs><linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ae6ff"/><stop offset="1" stop-color="#4aa3f0"/></linearGradient></defs>
-      <rect width="${w}" height="${h}" rx="28" fill="url(#seaG)"/>`;
-    for (let k = 0; k < 34; k++) {
-      const x = rand(20, w - 40) | 0, y = rand(20, h - 20) | 0;
-      s += `<path d="M0 0 q7 -6 14 0 t14 0" stroke="#fff" stroke-width="2.5" fill="none" opacity=".5" stroke-linecap="round"><animateTransform attributeName="transform" type="translate" values="${x} ${y};${x + 9} ${y};${x} ${y}" dur="${rand(3, 6).toFixed(1)}s" repeatCount="indefinite"/></path>`;
+    const papier = parchemin(w, h);
+    let s = `<defs><radialGradient id="papier" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#fbebc0"/><stop offset=".65" stop-color="#f3d899"/><stop offset="1" stop-color="#d9a95f"/></radialGradient><clipPath id="bords"><path d="${papier}"/></clipPath></defs>
+      <path d="${papier}" fill="#5a3410" opacity=".22" transform="translate(4 7)"/><path d="${papier}" fill="url(#papier)"/><g clip-path="url(#bords)">`;
+    // les taches et les plis du papier
+    s += [[.12, .3, 46], [.9, .72, 60], [.52, .03, 38], [.3, .97, 52]].map(([x, y, r]) => `<circle cx="${f0(x * w)}" cy="${f0(y * h)}" r="${r}" fill="#c98f45" opacity=".13"/><circle cx="${f0(x * w)}" cy="${f0(y * h)}" r="${r}" fill="none" stroke="#a86f2c" stroke-width="3" opacity=".14"/>`).join('');
+    const plis = (mapKind === 'tall' ? [[0, 1 / 3], [0, 2 / 3], [1 / 2, 0]] : [[1 / 3, 0], [2 / 3, 0], [0, 1 / 2]]).map(([x, y]) => x ? `M${f0(x * w)} 0V${h}` : `M0 ${f0(y * h)}H${w}`).join('');
+    for (let k = 0; k < 26; k++) {
+      const x = rand(30, w - 50) | 0, y = rand(30, h - 30) | 0;
+      s += `<path d="M0 0 q7 -6 14 0 t14 0" stroke="${ENCRE}" stroke-width="2" fill="none" opacity=".35" stroke-linecap="round"><animateTransform attributeName="transform" type="translate" values="${x} ${y};${x + 9} ${y};${x} ${y}" dur="${rand(3, 6).toFixed(1)}s" repeatCount="indefinite"/></path>`;
     }
-    // la terre : de grandes taches qui se touchent, avec la plage et les hauts-fonds autour
-    const land = [...ISLANDS.map((isl, ii) => [pos[isl.id], R * 1.42, ii * 1.7 + .4]),
-      ...LINKS.map(([a, b], k) => [[(pos[a][0] + pos[b][0]) / 2, (pos[a][1] + pos[b][1]) / 2], R * 1.2, k * 2.3 + 1])]
+    // la terre : de grandes taches qui se touchent, cernées à l'encre, avec des lignes d'eau autour
+    const land = [...ISLANDS.map((isl, ii) => [pos[isl.id], R * 1.36, ii * 1.7 + .4]),
+      ...LINKS.map(([a, b], k) => [[(pos[a][0] + pos[b][0]) / 2, (pos[a][1] + pos[b][1]) / 2], R * 1.15, k * 2.3 + 1])]
       .map(([[x, y], r, seed]) => `<path d="${blobPath(r, seed)}" transform="translate(${f0(x)} ${f0(y)})"/>`).join('');
-    s += `<g fill="#c4f0ff" stroke="#c4f0ff" stroke-width="46" stroke-linejoin="round" opacity=".8">${land}</g>
-      <g fill="#ffe2a8" stroke="#ffe2a8" stroke-width="16" stroke-linejoin="round">${land}</g>
-      <g fill="#a6e38c">${land}</g>`;
-    s += X.islets.map(([x, y, r], k) => `<g transform="translate(${x} ${y})"><path d="${blobPath(r + 6, k + 3)}" fill="#ffe2a8"/><path d="${blobPath(r, k + 3)}" fill="#a6e38c"/>${k === 0 ? `<g transform="translate(2 4) scale(.45)">${tree(0, 0, 1, 0)}</g>` : ''}</g>`).join('');
+    s += [[62, '#c4b27c'], [59, '#dfdcae'], [40, '#a9a87c'], [37, '#c2d9bb'], [18, ENCRE], [13, '#ffe7ae']]
+      .map(([trait, c]) => `<g fill="${c}" stroke="${c}" stroke-width="${trait}" stroke-linejoin="round">${land}</g>`).join('') + `<g fill="#e3dc9c">${land}</g>`;
+    s += X.islets.map(([x, y, r], k) => `<g transform="translate(${x} ${y})"><path d="${blobPath(r + 6, k + 3)}" fill="#ffe7ae" stroke="${ENCRE}" stroke-width="2.5"/><path d="${blobPath(r, k + 3)}" fill="#e3dc9c"/>${k === 0 ? `<g transform="translate(2 4) scale(.45)">${tree(0, 0, 1, 0)}</g>` : ''}</g>`).join('');
     s += compass(...X.compass) + whale(...X.whale);
     LINKS.forEach(([a, b], k) => {
       const x = (pos[a][0] + pos[b][0]) / 2, y = (pos[a][1] + pos[b][1]) / 2;
@@ -397,7 +418,7 @@
     // les régions
     ISLANDS.forEach((isl, ii) => {
       const [x, y] = pos[isl.id];
-      s += `<path d="${blobPath(R * 1.02, ii * 1.7 + .4)}" transform="translate(${x} ${y})" fill="${islandOpen(ii) ? isl.land : '#d5e2ee'}" stroke="#fff" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>`;
+      s += `<path d="${blobPath(R * 1.02, ii * 1.7 + .4)}" transform="translate(${x} ${y})" fill="${islandOpen(ii) ? isl.land : '#ecd9a2'}" stroke="${ENCRE}" stroke-width="2.5" stroke-dasharray="2 8" stroke-linecap="round"/>`;
     });
     // les routes
     ISLANDS.forEach((isl, ii) => {
@@ -407,9 +428,7 @@
       const a = [x1 + ux * R * .75, y1 + uy * R * .6], b = [x2 - ux * R * .75, y2 - uy * R * .6];
       const c = [(a[0] + b[0]) / 2 - uy * 30, (a[1] + b[1]) / 2 + ux * 30];
       const d = `M${f0(a[0])} ${f0(a[1])} Q${f0(c[0])} ${f0(c[1])} ${f0(b[0])} ${f0(b[1])}`;
-      s += islandOpen(ii)
-        ? `<path d="${d}" stroke="#d9a066" stroke-width="13" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#f8dcae" stroke-width="5" stroke-dasharray="10 9" fill="none" stroke-linecap="round"/>`
-        : `<path d="${d}" stroke="#6faa5c" stroke-width="5" stroke-dasharray="2 11" fill="none" stroke-linecap="round" opacity=".7"/>`;
+      s += `<path d="${d}" stroke="#c23b2e" stroke-width="${islandOpen(ii) ? 7 : 5}" stroke-dasharray="15 12" fill="none" stroke-linecap="round" opacity="${islandOpen(ii) ? 1 : .5}"/>`;
     });
     ISLANDS.forEach((isl, ii) => {
       const [x, y] = pos[isl.id], open = islandOpen(ii), st = islandStats(ii);
@@ -418,8 +437,10 @@
         <ellipse class="hit" rx="${R * 1.1}" ry="${R * .9}" fill="transparent"/>
         <g class="isl-body">${open ? `<g transform="scale(${R / 100})">${DECOR[isl.id]()}</g>` : `<g transform="scale(${R / 100})">${fogCloud()}</g>`}</g>
         ${open && revealIslands.includes(isl.id) ? `<g class="lifting" transform="scale(${R / 100})">${fogCloud()}</g>` : ''}
+        ${ii === ISLANDS.length - 1 ? `<path d="M-15 -15 L15 15 M15 -15 L-15 15" transform="translate(${R * .98} ${R * .42})" stroke="#c23b2e" stroke-width="10" stroke-linecap="round"/>` : ''}
         <g class="isl-label" transform="translate(0 ${(R * .86 + 24).toFixed(0)})">
-          <rect x="${-W / 2}" y="-20" width="${W}" height="44" rx="22" fill="#fff"/>
+          <path d="M${-W / 2 + 8} -9 H${-W / 2 - 14} L${-W / 2 - 6} 9 L${-W / 2 - 14} 29 H${-W / 2 + 8}Z M${W / 2 - 8} -9 H${W / 2 + 14} L${W / 2 + 6} 9 L${W / 2 + 14} 29 H${W / 2 - 8}Z" fill="#e0b76c" stroke="${ENCRE}" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M${-W / 2} -20 Q0 -25 ${W / 2} -20 V24 Q0 19 ${-W / 2} 24Z" fill="#fff6dc" stroke="${ENCRE}" stroke-width="2" stroke-linejoin="round"/>
           <text class="il-name" y="-1">${isl.emoji} ${isl.short}</text>
           ${open ? prog(`${st.stars} / ${st.max}`, st.crown) : '<text class="il-prog" y="17">☁️ à découvrir</text>'}
         </g>
@@ -429,11 +450,13 @@
     });
     s += `<g><animateMotion dur="60s" repeatCount="indefinite" path="M-60 ${h - 18} C ${w * .3} ${h - 8}, ${w * .6} ${h - 26}, ${w + 60} ${h - 14}"/>
       <g><animateTransform attributeName="transform" type="rotate" values="-6;6;-6" dur="3s" repeatCount="indefinite"/>
-      <path d="M-15 0 L15 0 L9 8 L-9 8Z" fill="#8a5a3c"/><path d="M1 -28 L1 0 L18 -4Z" fill="#fff"/><path d="M-2 -24 L-2 -2 L-15 -4Z" fill="#ffd1e8"/></g></g>`;
+      <path d="M-15 0 L15 0 L9 8 L-9 8Z" fill="#8a5a3c"/><path d="M1 -28 L1 0 L18 -4Z" fill="#fff"/><path d="M-2 -24 L-2 -2 L-15 -4Z" fill="#ffd1e8"/></g></g>
+      <path d="${plis}" stroke="#a86f2c" stroke-width="2" opacity=".22"/><path d="${plis}" stroke="#fff" stroke-width="2" opacity=".3" transform="translate(2 2)"/></g>
+      <path d="${papier}" fill="none" stroke="#a86f2c" stroke-width="4" stroke-linejoin="round"/>`;
     const lifted = revealIslands;
     revealIslands = [];
     if (lifted.length) setTimeout(() => { Sound.whoosh(); lifted.forEach(id => { const h = $(`#map .isl[data-i="${ISLANDS.findIndex(i => i.id === id)}"] .hit`); if (h) FX.burst(...centerXY(h), { n: 40, speed: 8, colors: ['#fff', '#ffd23f', '#bfe9ff'], shapes: ['star', 'spark'] }); }); }, 900);
-    $('#map').innerHTML = `<svg class="map-svg" id="map-svg" viewBox="0 0 ${w} ${h}" style="--ar:${w}/${h};width:min(100%, calc((100dvh - ${phone.matches ? 130 : 170}px) * ${(w / h).toFixed(3)}))">${s}</svg>`;
+    $('#map').innerHTML = `<svg class="map-svg" id="map-svg" viewBox="0 0 ${w} ${h}" style="--ar:${w}/${h};width:min(100%, calc((100dvh - ${phone.matches ? 130 : 185}px) * ${(w / h).toFixed(3)}))">${s}</svg>`;
     $$('#map .isl').forEach(g => {
       const go = () => {
         const ii = +g.dataset.i;

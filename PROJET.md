@@ -103,7 +103,7 @@ Dans `game.js`, sauf mention :
 - **Sauvegarde** : identifiants de question permanents (ne jamais réutiliser un id publié), champ `v` de version, `open` pour ne jamais reverrouiller ce qui a été ouvert.
 - **Étoiles** : 3 − indice payant − (2 erreurs ou plus), minimum 1.
 - **Boss** : chrono, diadème, jamais de défaite (`startBoss`, `stopBoss`).
-- **Carte** (`renderMap`) : îles en taches, routes, brouillard + nuage endormi, déblocage par `after: '<id d'étape>'`, écran « ☀️ Nouvelle île découverte ! » (`regionReveal`), boussole, baleine, bateau. Deux mises en page : `wide` (ordinateur) et `tall` (téléphone).
+- **Carte** (`renderMap`) : un parchemin aux bords abîmés (`parchemin`), dessiné à l'encre (`ENCRE`). Une île ouverte est en couleurs, une île fermée reste couleur papier. Routes en tirets rouges, pâles vers une île fermée, X rouge sur la dernière île, noms sur des rubans. Îles en taches, brouillard + nuage endormi, déblocage par `after: '<id d'étape>'`, écran « ☀️ Nouvelle île découverte ! » (`regionReveal`), boussole, baleine, bateau. Deux mises en page : `wide` (ordinateur) et `tall` (téléphone).
 - **Chemin d'une île** (`showIsland`) : pierres, panneaux d'étape, décor emoji par île (`PATH_DECO`), ⛵ Départ / 🏰 arrivée, pion qui saute (`hop`).
 - **Transitions** zoom (`vt`, View Transitions API), intro sous les nuages, remise à zéro du zoom à chaque écran.
 - **Mascotte** (`say` + humeurs), bulle qui se déplie.
