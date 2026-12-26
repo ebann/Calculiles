@@ -834,11 +834,13 @@
     const area = $('.play-area'), box = $('#play-fit');
     box.style.zoom = '';
     $('#bubble').classList.remove('open');
-    if ($('#screen-game').hidden || !phone.matches) return;
+    if ($('#screen-game').hidden) return;
     let z = 1;
-    const cs = getComputedStyle(area);
+    const cs = getComputedStyle(area), page = document.documentElement;
     for (let k = 0; k < 6; k++) {
-      const need = box.getBoundingClientRect().height, have = area.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      const need = box.getBoundingClientRect().height;
+      // sur téléphone, la zone défile dans un écran de hauteur fixe ; sur ordinateur, c'est la page qui dépasse
+      const have = phone.matches ? area.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) : need - (page.scrollHeight - page.clientHeight);
       if (need <= have) break;
       z = Math.max(.55, z * have / need - .005);
       box.style.zoom = z.toFixed(3);

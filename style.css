@@ -799,9 +799,10 @@ html[data-vt="next"]::view-transition-new(root) { animation-name: vtNextNew; ani
 .help-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #d4a12c; }
 .help-btn .badge { top: -4px; right: -4px; }
 .help-btn.call { animation: helpCall 1.4s ease-in-out infinite; }
-.help-btn.call::before { content: ''; position: absolute; inset: -6px; border-radius: 50%; border: 4px solid #ffd23f; animation: helpRing 1.4s ease-out infinite; }
+/* l'anneau est un contour qui s'écarte : agrandi avec scale, il dépasserait le bas de la page et ferait clignoter l'ascenseur */
+.help-btn.call::before { content: ''; position: absolute; inset: 0; border-radius: 50%; outline: 4px solid #ffd23f; animation: helpRing 1.4s ease-out infinite; }
 @keyframes helpCall { 0%, 100% { transform: none; } 15% { transform: rotate(-12deg) scale(1.1); } 30% { transform: rotate(10deg) scale(1.1); } 45% { transform: none; } }
-@keyframes helpRing { from { transform: scale(.9); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+@keyframes helpRing { from { outline-offset: -2px; opacity: 1; } to { outline-offset: 24px; opacity: 0; } }
 .bottom-row { gap: 14px; }
 @media (max-width: 600px) {
   .help-btn { width: 56px; height: 56px; box-shadow: 0 4px 0 #d4a12c; }
@@ -952,7 +953,7 @@ html[data-vt="next"]::view-transition-new(root) { animation-name: vtNextNew; ani
   .exercice:has(.coffre) .choix-texte { grid-column: span 2; justify-self: center; }
   .exercice .coffre { width: 240px; }
   .exercice .cf-pierres i { width: 42px; height: 42px; margin: -21px; }
-  .exercice .nombre-pave { margin: 0; }
+  .exercice:has(.coffre) .nombre-pave { margin: 0; }
 }
 
 /* sentier */
