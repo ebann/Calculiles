@@ -854,7 +854,7 @@
       fond: [['polygone', [[-4, -2], [4, -2], [2, 3]], 'pierre'], ['point', [-4, -2], 'A'], ['point', [4, -2], 'B'], ['point', [2, 3], 'C']], rep: [2, -2], decor: 'corde-hauteur',
       pieges: { '0;-2': 'Ça, c\'est le <b>milieu</b> de [AB]. La corde doit arriver à angle droit.', '4;-2': 'B est un bout du côté. La corde n\'y arrive pas à angle droit.', '-4;-2': 'A est un bout du côté. La corde n\'y arrive pas à angle droit.' },
       rappel: { t: '📏 La hauteur', x: '<span>du sommet au côté opposé, à angle droit</span>', h: ['Une hauteur part d\'un sommet et rejoint le côté opposé, ou son prolongement, à angle droit.'] },
-      indices: ['Le côté [AB] est horizontal. Dans quelle direction va une corde à angle droit avec lui ?', 'Descends tout droit depuis C, en suivant le quadrillage.'],
+      indices: ['[AB] est horizontal. Quelle direction est à angle droit avec lui ?', 'Descends tout droit depuis C, en suivant le quadrillage.'],
       fact: 'Dans un triangle qui a un angle plus grand que 90°, deux des trois hauteurs tombent en dehors du triangle !' },
     { id: 'formes-5e-11', code: 'F11', type: 'nombre', notion: 'aire-triangle', name: 'La toile de tente', dessin: 'toile', rep: '20', unite: 'm²',
       texte: 'Une tente a une toile triangulaire. Un côté mesure 8 m et la hauteur qui arrive dessus mesure 5 m : quelle est l\'aire de la toile ?',
@@ -867,7 +867,7 @@
     { id: 'formes-5e-12', code: 'F12', type: 'plan', notion: 'mediane', name: 'Le partage de la salle',
       texte: 'Un mur droit part de A et partage la salle ABC en deux parties de même aire. Pose le X là où il touche [BC].',
       fond: [['polygone', [[1, 4], [-4, -2], [4, -2]], 'pierre'], ['point', [1, 4], 'A'], ['point', [-4, -2], 'B'], ['point', [4, -2], 'C']], rep: [0, -2], decor: 'salle-partagee',
-      pieges: { '1;-2': 'Là, le mur arrive à angle droit : c\'est la <b>hauteur</b>. Les deux parts n\'ont pas la même aire.', '-4;-2': 'Le mur longerait un côté : il n\'y aurait qu\'une seule part.', '4;-2': 'Le mur longerait un côté : il n\'y aurait qu\'une seule part.' },
+      pieges: { '1;-2': 'Là, le mur arrive à angle droit : c\'est la <b>hauteur</b>. Les parts sont <b>inégales</b>.', '-4;-2': 'Le mur longerait un côté : il n\'y aurait qu\'une seule part.', '4;-2': 'Le mur longerait un côté : il n\'y aurait qu\'une seule part.' },
       rappel: { t: '✂️ La médiane', x: '<span>du sommet au milieu du côté opposé</span>', h: [
         'Une médiane joint un sommet au milieu du côté opposé.',
         'Deux triangles de même hauteur et de même côté ont la même aire.'] },
@@ -881,7 +881,7 @@
       rappel: { t: '▱ Le parallélogramme', x: '<span>[AB] et [DC] : parallèles et de même longueur</span>', h: [
         'Dans ABCD, les côtés opposés sont [AB] et [DC], puis [BC] et [AD].',
         'Les côtés opposés sont parallèles et de même longueur.'] },
-      indices: ['On lit les sommets dans l\'ordre : D est relié à C et à A.', 'Compte les carreaux pour aller de B à C. Refais le même trajet en partant de A.'],
+      indices: ['On lit les sommets dans l\'ordre : D est relié à C et à A.', 'Compte les carreaux de B à C, puis refais le même trajet depuis A.'],
       fact: 'Les anciennes balances de marché, celles de Roberval, cachent un parallélogramme articulé : c\'est lui qui garde les plateaux bien droits. L\'idée date de 1669.' },
     { id: 'formes-5e-14', code: 'F14', type: 'nombre', notion: 'parallelogramme', name: 'Le croisement des cordes', dessin: 'cordes-croisees', rep: '6,5', unite: 'm', touches: ',',
       texte: 'ABCD est un parallélogramme. Ses diagonales se coupent en O et AC mesure 13 m : combien mesure OA ?',
@@ -899,7 +899,7 @@
       rappel: { t: '💠 Le losange', x: '<span>4 côtés de même longueur, diagonales perpendiculaires</span>', h: [
         'Un losange est un parallélogramme : ses diagonales se coupent en leur milieu.',
         'En plus, elles sont perpendiculaires.'] },
-      indices: ['Les diagonales d\'un losange se coupent en leur milieu. Où est le milieu de [AC] ?', 'B et D sont à la même distance de ce milieu, de chaque côté.'],
+      indices: ['Les diagonales se coupent en leur milieu. Où est le milieu de [AC] ?', 'B et D sont à la même distance de ce milieu, de chaque côté.'],
       fact: 'Dans un tangram, sept pièces forment un carré : cinq triangles, un carré et un parallélogramme.' },
     { id: 'formes-5e-16', code: 'F16', type: 'choix', notion: 'parallelogrammes-particuliers', name: 'La dalle mystérieuse', dessin: 'batons-croises',
       texte: 'Une dalle a la forme d\'un parallélogramme, et ses deux diagonales ont la même longueur. Quelle est sa forme, à coup sûr ?',
@@ -931,7 +931,7 @@
     { id: 'formes-5e-19', code: 'F19', type: 'plan', notion: 'aire-disque', name: 'Le puits rond',
       texte: 'Le puits est un cercle de diamètre [AB]. Pose le X au centre du puits.',
       fond: [['cercle', [-1, 1], 3], ['segment', [-4, 1], [2, 1]], ['point', [-4, 1], 'A'], ['point', [2, 1], 'B']], rep: [-1, 1], decor: 'puits-dessus',
-      pieges: { '0;1': 'Compte les carreaux de chaque côté : le centre est <b>à la même distance</b> de A et de B.', '-2;1': 'Compte les carreaux de chaque côté : le centre est <b>à la même distance</b> de A et de B.', '-1;0': 'Le centre est <b>sur</b> le segment [AB].' },
+      pieges: { '0;1': 'Compte les carreaux : le centre est <b>à la même distance</b> de A et de B.', '-2;1': 'Compte les carreaux : le centre est <b>à la même distance</b> de A et de B.', '-1;0': 'Le centre est <b>sur</b> le segment [AB].' },
       rappel: { t: '⭕ Rayon et diamètre', x: '<span>diamètre 10 m, rayon 5 m</span>', h: [
         'Le diamètre traverse le cercle en passant par le centre.',
         'Le rayon va du centre au bord : c\'est la moitié du diamètre.'] },

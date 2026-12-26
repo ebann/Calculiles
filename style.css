@@ -760,6 +760,9 @@ body {
 .pl-rond:focus-visible { outline: 3px solid var(--lagon); outline-offset: -5px; }
 .pl-cadre.faux { --choisi: #a08a80; }
 .pl-cadre.gagne, .pl-mini { --choisi: #1f9d5a; }
+/* à la victoire, plus rien ne cache la figure */
+.gagne .pl-coordonnees { display: none; }
+.pl-cadre.gagne .pl-rond:not([aria-pressed="true"]) { opacity: 0; transition: opacity .3s; }
 .pl-mini { display: block; overflow: hidden; width: 100%; max-width: 220px; margin: 0 auto; }
 @media (min-width: 601px) {
   .exercice:has(.pl-cadre) .choix-texte { margin-bottom: 14px; padding: 12px 20px; font-size: 20px; }
@@ -771,6 +774,10 @@ body {
   .pl-cadre { --autour: 275px; width: clamp(240px, 100dvh - var(--autour), 420px); }
 }
 @media (min-width: 601px) and (max-height: 700px) {
+  /* fenêtre de victoire : tout tient sans défiler */
+  .modal-card { max-height: calc(100vh - 24px); }
+  .win-title { font-size: 40px; }
+  .star { font-size: 40px; }
   /* dans la fenêtre de victoire, le plan se met à côté du « Le savais-tu ? » */
   .modal-card:has(.pl-mini) { display: grid; grid-template-columns: 216px minmax(0, 1fr); column-gap: 14px; }
   .modal-card:has(.pl-mini) > :not(#win-scene, .fact) { grid-column: 1 / -1; }

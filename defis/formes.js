@@ -7,9 +7,9 @@
   const { ent, parmi, tire, nb, mesures, formes } = window.OUTILS_DEFIS;
   const UNITES = '[cd]?m[²³]?|L|min|carreaux';
   const colle = mesures(UNITES);
-  // « <b>100</b> cm² », « AB = 6 », « 10 × 10 », « pour π », « demi-tour » et « 60 000 » restent sur la même ligne
+  // « <b>100</b> cm² », « AB = 6 », « 10 × 10 », « pour π », « demi-tour », « sont-ils » et « 60 000 » restent sur la même ligne
   const outils = formes(s => colle(s).replace(new RegExp(`</b> (?=(?:${UNITES})(?![\\p{L}\\d]))`, 'gu'), '</b>\u00a0').replace(/([A-Z]) = (?=\d)/g, '$1\u00a0=\u00a0')
-    .replace(/([\d💎]|<\/b>) ([×÷]) (?=\d|<b>|π)/gu, '$1\u00a0$2\u00a0').replace(/pour π/g, 'pour\u00a0π').replace(/demi-(?=tour|disque)/g, 'demi\u2060-\u2060').replace(/(?<![\d,])\d{1,3}(?=(?:\d{3})+(?!\d))|(?<=\d)\d{3}(?=(?:\d{3})+(?!\d))/g, '$&\u00a0'));
+    .replace(/([\d💎]|<\/b>) ([×÷]) (?=\d|<b>|π)/gu, '$1\u00a0$2\u00a0').replace(/pour π/g, 'pour\u00a0π').replace(/demi-(?=tour|disque)/g, 'demi\u2060-\u2060').replace(/t-ils/g, 't\u2060-\u2060ils').replace(/(?<![\d,])\d{1,3}(?=(?:\d{3})+(?!\d))|(?<=\d)\d{3}(?=(?:\d{3})+(?!\d))/g, '$&\u00a0'));
   const { choix } = outils;
   // un piège négatif ne sert que si le pavé a la touche « − »
   const nombre = (rep, texte, indices, pieges, reste = {}) => outils.nombre(rep, texte, indices, pieges.filter(([p]) => p >= 0 || (reste.touches || '').includes('-')), reste);
