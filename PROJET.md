@@ -118,7 +118,7 @@ Dans `game.js`, sauf mention :
   - Il se recharge seul, une fois, sur la carte ou le chemin d'une île ; jamais pendant un exercice, une victoire, une animation ou avec une fenêtre ouverte.
   - La progression reste. Une sauvegarde illisible est copiée dans `calculiles.v1.secours`.
 - **Auto-vérification** des questions dans la console (`selfTest`).
-- `fitScreen` : la zone de jeu rétrécit sur téléphone pour tenir sans défiler.
+- `fitScreen` : la zone de jeu rétrécit pour tenir dans l'écran sans défiler.
 
 ## 4. Les îles et les questions dans le code
 
