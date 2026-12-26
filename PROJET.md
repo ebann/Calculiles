@@ -83,7 +83,7 @@ Pas en 5e : multiplier ou diviser des relatifs, multiplier ou diviser des fracti
 
 ### Classe à l'accueil
 
-Idée : à l'accueil, à côté du prénom, demander la **classe**. Une élève de 3e verrait les étapes de 5e déjà ouvertes, pour réviser sans devoir tout refaire.
+L'accueil demande le prénom, pas la classe : tout le monde commence en 5e.
 
 ### Types d'exercices pensés pour le thème
 - **Équations** : une balance de bijoux.
