@@ -1,0 +1,71 @@
+/* Les illustrations des questions : `dessin: '<nom>'` dans levels.js.
+   Chaque dessin montre la situation, jamais la réponse. La classe « gagne » lance l'animation de fin :
+   ce qui porte « ds-apres » n'apparaît qu'à ce moment, à la place de « ds-avant ».
+   Toutes les animations sont en CSS (style.css, « dessins ») : elles s'arrêtent si l'appareil demande moins de mouvement. */
+(() => {
+  const E = '#6b3d1c';      // le trait
+  const txt = (x, y, t, s = 15, c = '#1d3b4a') => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${s}" fill="${c}">${t}</text>`;
+  const frac = (x, y, n, d, s = 15) => `${txt(x, y - 3, n, s)}<path d="M${x - s * .5} ${y} h${s}" stroke="#1d3b4a" stroke-width="2"/>${txt(x, y + s * .9, d, s)}`;
+  const etiquette = (x, y, t, l = 58) => `<rect x="${x - l / 2}" y="${y - 12}" width="${l}" height="20" rx="6" fill="#fff6dc" stroke="${E}" stroke-width="1.5"/>${txt(x, y + 3, t, 13)}`;
+  const rubis = (x, y, s = 1, cl = '', k = 0, vers = '') => `<g transform="translate(${x} ${y}) scale(${s})"><g class="${cl}" style="--k:${k};${vers}"><path d="M-9 -4 L-5 -9 H5 L9 -4 L0 9Z" fill="#ff3d62" stroke="#fff" stroke-width="1"/><path d="M-9 -4 L-5 -9 L-3 -4Z M3 -4 L5 -9 L9 -4Z" fill="#ffb0bf"/></g></g>`;
+  const avant = t => `<g class="ds-avant">${t}</g>`, apres = t => `<g class="ds-apres">${t}</g>`;
+  const piece = (x, y, r = 8) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#ffd23f" stroke="#c98a12" stroke-width="2"/><circle cx="${x}" cy="${y}" r="${r * .5}" fill="#ffe88f"/>`;
+  // un petit coffre posé en (x, y), de 60 de large ; son couvercle peut se lever
+  const coffre = (x, y, s = 1, cl = '') => `<g class="${cl}"><g transform="translate(${x} ${y}) scale(${s})"><path d="M-26 -22 H26 V-8 H-26Z" fill="#5a2f14"/><g class="ds-lueur">${[-14, 0, 14].map(a => piece(a, -24, 7)).join('')}</g>
+    <path class="ds-couvercle" d="M-29 -20 V-28 Q-29 -44 -12 -44 H12 Q29 -44 29 -28 V-20Z" fill="#c9803f" stroke="${E}" stroke-width="2.5"/>
+    <rect x="-29" y="-21" width="58" height="21" rx="4" fill="#c9803f" stroke="${E}" stroke-width="2.5"/><path d="M-28 -17 H28" stroke="#ffd23f" stroke-width="4"/><rect x="-5" y="-22" width="10" height="11" rx="2" fill="#ffe88f" stroke="${E}" stroke-width="1.5"/></g></g>`;
+  const sac = (x, y, t, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-14 -46 Q-34 -26 -30 -6 Q-28 2 0 2 Q28 2 30 -6 Q34 -26 14 -46Z" fill="#d7a560" stroke="${E}" stroke-width="2.5"/><path d="M-18 -56 Q0 -50 18 -56 L12 -45 H-12Z" fill="#e8c086" stroke="${E}" stroke-width="2.5" stroke-linejoin="round"/><path d="M-14 -45 H14" stroke="#c23b2e" stroke-width="4" stroke-linecap="round"/>${txt(0, -13, t, t.length > 3 ? 14 : 20)}</g>`;
+  const lingot = (x, y) => `<path d="M${x - 26} ${y} L${x - 19} ${y - 20} H${x + 19} L${x + 26} ${y}Z" fill="#f7bd2e" stroke="#8a5a14" stroke-width="2.5" stroke-linejoin="round"/><path d="M${x - 15} ${y - 16} H${x + 4} L${x} ${y - 4} H${x - 19}Z" fill="#ffe88f"/>`;
+  // la balance hésite tant qu'on n'a pas répondu ; « gagne » la fait pencher à gauche
+  const balance = (g, d, noms = ['', '']) => `<path d="M136 108 H184 L174 98 H146Z M156 100 V24 H164 V100Z" fill="#c98a12" stroke="${E}" stroke-width="2"/>
+    <g class="ds-fleau"><path d="M70 21 H250 V27 H70Z" fill="#ffd23f" stroke="${E}" stroke-width="2"/>${[[72, g], [248, d]].map(([x, c], k) => `<g class="ds-plateau" style="transform-origin:${x}px 24px"><path d="M${x} 24 L${x - 40} 82 M${x} 24 L${x + 40} 82" stroke="${E}" stroke-width="2"/>${c}<path d="M${x - 46} 80 H${x + 46} Q${x + 30} 96 ${x} 96 Q${x - 30} 96 ${x - 46} 80Z" fill="#ffd23f" stroke="${E}" stroke-width="2"/>${txt(x, 92, noms[k], 13)}</g>`).join('')}</g><circle cx="160" cy="24" r="8" fill="#c23b2e" stroke="${E}" stroke-width="2"/>`;
+  const fleche = (x, y1, y2, c) => { const p = y2 + (y1 < y2 ? -8 : 8), d = `M${x} ${y1} V${y2} M${x - 7} ${p} L${x} ${y2} L${x + 7} ${p}`; return `<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${d}" stroke="#1d3b4a" stroke-width="8"/><path d="${d}" stroke="${c}" stroke-width="4"/></g>`; };
+
+  // chaque dessin : [hauteur, contenu], pour une largeur de 320
+  const DESSINS = {
+    'deux-coffres': [112, () => balance(coffre(72, 80, .9) + etiquette(72, 72, '4,7 kg'), coffre(248, 80, .9) + etiquette(248, 72, '4,65 kg', 64))],
+    'deux-sacs': [84, () => `<g class="ds-gauche">${sac(92, 78, '35', 1.15)}</g>${avant(txt(160, 56, '+', 30))}<g class="ds-droite">${sac(228, 78, '', 1.15)}${avant(txt(228, 63, 'autant', 16))}${apres(txt(228, 63, '35', 23))}</g>${[[30, 70], [160, 78], [292, 66], [46, 40], [278, 34]].map(([x, y], k) => rubis(x, y, .9, 'ds-brille', k)).join('')}`],
+    'carte-dechiree': [100, () => `<path d="M26 8 L204 6 L196 26 L210 44 L198 64 L208 94 L24 92 L30 50Z" fill="#f3d899" stroke="${E}" stroke-width="2.5" stroke-linejoin="round"/><path d="M50 74 Q80 30 118 58 T186 36" stroke="#c23b2e" stroke-width="4" stroke-dasharray="9 8" fill="none" stroke-linecap="round"/><path d="M52 26 l8 -12 l8 12Z M66 28 l7 -10 l7 10Z" fill="#8a5a2b"/>${etiquette(116, 84, '64 morceaux', 92)}
+      <g class="ds-morceau"><path d="M212 6 L296 8 L292 50 L298 92 L216 94 L206 64 L218 44 L204 26Z" fill="#fff6dc" stroke="${E}" stroke-width="2.5" stroke-dasharray="6 6" stroke-linejoin="round"/>${avant(txt(254, 62, '?', 38, '#c23b2e'))}${apres(txt(254, 60, '36', 30))}</g>`],
+    pesee: [112, () => balance(lingot(72, 80) + frac(116, 58, 3, 4) + txt(134, 63, 'kg', 13), lingot(248, 80) + frac(291, 58, 5, 8) + txt(309, 63, 'kg', 13), ['Zoé', 'Léo'])],
+    // les points de suite disent qu'on ne connaît pas encore le nombre de sacs
+    'rubis-sacs': [94, () => `${[[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [.5, 1], [1.5, 1], [2.5, 1], [3.5, 1], [1, 2], [2, 2], [3, 2], [1.5, 3], [2.5, 3]].map(([a, b], k) => rubis(26 + a * 19, 82 - b * 14, 1, 'ds-vole', k, `--x:${(k % 2 ? 246 : 184) - 26 - a * 19}px;--y:${b * 14 - 58}px`)).join('')}${etiquette(64, 16, '36 rubis', 72)}<path d="M126 62 H148 M141 55 L148 62 L141 69" stroke="${E}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      ${[184, 246].map((x, k) => `<g class="ds-sac" style="--k:${k}">${sac(x, 90, '', .9)}${avant(txt(x, 78, '?', 22))}${apres(txt(x, 78, '4', 22))}</g>`).join('')}${[286, 297, 308].map(x => `<circle cx="${x}" cy="74" r="3" fill="${E}"/>`).join('')}${apres(etiquette(215, 14, '9 sacs', 62))}`],
+    'quatre-coffres': [78, () => ['412', '528', '734', '621'].map((n, k) => coffre(42 + k * 79, 74, 1.1, k === 3 ? 'ds-bon' : '') + etiquette(42 + k * 79, 66, n, 42)).join('')],
+    'cube-or': [128, () => {
+      const c = 16, dx = c * .866, dy = c / 2, X = 160, Y = 60, p = (a, b) => `${(X + a).toFixed(1)} ${(Y + b).toFixed(1)}`;
+      let s = '';
+      for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
+        const face = (o, u, v, f) => { const q = (m, n) => p(o[0] + u[0] * m + v[0] * n, o[1] + u[1] * m + v[1] * n); return `<path class="ds-brille" style="--k:${i + j}" d="M${q(i, j)}L${q(i + 1, j)}L${q(i + 1, j + 1)}L${q(i, j + 1)}Z" fill="${f}" stroke="#8a5a14" stroke-width="1.6" stroke-linejoin="round"/>`; };
+        s += face([0, 0], [dx, -dy], [-dx, -dy], '#ffe88f') + face([0, 0], [-dx, -dy], [0, c], '#f7bd2e') + face([0, 0], [dx, -dy], [0, c], '#d9941c');
+      }
+      return `<g class="ds-cube">${s}</g>${txt(52, 60, '4³', 30)}${txt(52, 80, 'petits cubes', 13)}`;
+    }],
+    // à l'échelle : 11,5 par mètre
+    plongee: [118, () => `<path d="M0 26 H320 V106 Q320 118 308 118 H12 Q0 118 0 106Z" fill="#7fd0f2"/><path d="M0 70 H320 V106 Q320 118 308 118 H12 Q0 118 0 106Z" fill="#3f9fd6"/><path class="ds-vague" d="M0 27 ${'q10 -9 20 0 t20 0 '.repeat(8)}V34 H0Z" fill="#d4f5ff"/>${txt(30, 18, '0 m')}<path d="M58 55 H262" stroke="#fff" stroke-width="2" stroke-dasharray="5 5"/>${txt(30, 60, '−2,5 m', 14)}
+      ${apres(`<path d="M58 101 H262" stroke="#fff" stroke-width="2" stroke-dasharray="5 5"/>${txt(30, 106, '−6,5 m', 14, '#fff')}`)}
+      <g class="ds-plongeur"><g transform="translate(148 55)"><path d="M-6 0 Q-28 -10 -38 6 M-6 4 Q-26 4 -36 16" stroke="#1d3b4a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M-46 0 L-34 6 L-42 14Z M-44 14 L-32 16 L-40 25Z" fill="#ffb703"/><rect x="-10" y="-8" width="28" height="17" rx="8" fill="#1d3b4a"/><rect x="-10" y="-16" width="22" height="9" rx="4" fill="#ffd23f"/><circle cx="26" cy="0" r="10" fill="#ffd9b3"/><path d="M17 -5 Q26 -16 35 -5Z" fill="#8a5a3c"/><rect x="24" y="-5" width="13" height="9" rx="4" fill="#c4f1ff" stroke="#c23b2e" stroke-width="2.5"/></g>
+        ${[0, 1, 2].map(k => `<circle class="ds-bulle" style="--k:${k}" cx="${190 + k * 7}" cy="46" r="${3 + k}" fill="#fff" opacity=".7"/>`).join('')}</g>${fleche(226, 58, 100, '#fff')}${txt(250, 86, '4 m', 17, '#fff')}<path d="M286 118 q-8 -14 0 -24 q8 -10 0 -20 M300 118 q8 -10 2 -20" stroke="#1f8a5c" stroke-width="5" fill="none" stroke-linecap="round"/>`],
+    // à l'échelle : 9 par niveau, sans graduation pour ne pas donner la réponse
+    ascenseur: [124, () => `<path d="M0 62 H320 V112 Q320 124 308 124 H12 Q0 124 0 112Z" fill="#a98058"/><path d="M0 59 H320 V67 H0Z" fill="#6bb84f"/><path d="M124 4 H196 V122 H124Z" fill="#cfe9f2"/><path d="M124 62 H196 V122 H124Z" fill="#4b382c"/><path d="M116 4 H204 M124 4 V122 M196 4 V122" stroke="${E}" stroke-width="5" stroke-linecap="round"/>${txt(78, 54, 'niveau 0', 14)}${txt(74, 94, 'niveau −3', 14, '#fff')}<path d="M110 89 H120" stroke="#fff" stroke-width="3"/>
+      ${apres(`${txt(74, 112, 'niveau −5', 14, '#ffe56b')}<path d="M110 107 H120" stroke="#ffe56b" stroke-width="3"/>`)}
+      <g class="ds-cabine"><path d="M160 -80 V76" stroke="#8a7a5a" stroke-width="2.5"/><rect x="138" y="75" width="44" height="28" rx="4" fill="#ffd23f" stroke="${E}" stroke-width="3"/><rect x="144" y="80" width="32" height="18" rx="2" fill="#fff6dc"/><path d="M152 98 Q160 88 168 98Z" fill="#2f86e0"/><circle cx="160" cy="89" r="5.5" fill="#ffd9b3"/><path d="M153 88 Q160 78 167 88Z" fill="#c23b2e"/></g>
+      ${fleche(232, 89, 17, '#6fe3a0')}${txt(214, 40, '8', 18)}${fleche(282, 17, 107, '#ff9a8a')}${txt(262, 40, '10', 18)}${rubis(26, 108, .7, 'ds-brille', 1)}${rubis(222, 112, .6, 'ds-brille', 3)}`],
+    phare: [104, () => `<path class="ds-rayon" d="M293 22 L200 4 V36Z" fill="#fff3a6"/><path d="M0 78 Q160 66 320 78 V104 H0Z" fill="#b7d98a"/><path d="M36 84 H266" stroke="#fff6dc" stroke-width="12" stroke-linecap="round"/><path d="M36 84 H220" stroke="#c23b2e" stroke-width="4" stroke-dasharray="9 7"/><path d="M224 84 H266" stroke="#2f86e0" stroke-width="4" stroke-dasharray="9 7"/><path d="M36 66 V60 H220 V66 M224 66 V60 H266 V66" stroke="${E}" stroke-width="2.5" fill="none"/>
+      ${frac(122, 34, 2, 3)}${txt(144, 39, 'km', 13)}${frac(238, 34, 1, 6)}${txt(258, 39, 'km', 13)}<g class="ds-marche"><circle cx="36" cy="58" r="6" fill="#ffd9b3"/><path d="M27 57 H45 L40 50 H32Z" fill="#e0a93a"/><path d="M30 64 H42 L45 82 H27Z" fill="#17a398"/><path d="M33 82 V88 M39 82 V88" stroke="#1d3b4a" stroke-width="3"/></g>
+      <path d="M282 90 L287 32 H299 L304 90Z" fill="#fff" stroke="${E}" stroke-width="2"/><path d="M284 72 H302 L301 58 H285.5Z M286 48 H300 L299.5 40 H286.5Z" fill="#ff5a4f"/><rect x="286" y="16" width="14" height="15" fill="#ffe56b" stroke="${E}" stroke-width="2"/><path d="M283 17 Q293 2 303 17Z" fill="#ff5a4f" stroke="${E}" stroke-width="2"/>`],
+    corde: [108, () => { const bout = (x1, x2) => `<path d="M${x1} 58 H${x2}" stroke="${E}" stroke-width="15" stroke-linecap="round"/><path d="M${x1} 58 H${x2}" stroke="#e3b36a" stroke-width="11" stroke-linecap="round"/><path d="M${x1} 58 H${x2}" stroke="#a8772a" stroke-width="11" stroke-dasharray="2 9"/>`; return `<path d="M20 40 V34 H300 V40" stroke="${E}" stroke-width="2.5" fill="none"/>${frac(94, 14, 7, 8, 13)}${txt(114, 19, 'm', 13)}
+      <g class="ds-coupe">${bout(26, 172)}<path d="M20 74 V80 H176 V74" stroke="${E}" stroke-width="2.5" fill="none"/><rect x="72" y="66" width="52" height="30" rx="6" fill="#fff6dc"/>${frac(90, 81, 1, 2, 13)}${txt(110, 86, 'm', 13)}</g>${bout(188, 294)}<path d="M184 74 V80 H300 V74" stroke="${E}" stroke-width="2.5" fill="none"/>${avant(txt(242, 98, '?', 20, '#c23b2e'))}${apres(frac(236, 93, 3, 8, 13) + txt(256, 98, 'm', 13))}
+      <g class="ds-ciseaux"><path d="M172 36 L184 74 M188 36 L176 74" stroke="#8fa3a8" stroke-width="5" stroke-linecap="round"/><circle cx="169" cy="28" r="7" fill="none" stroke="#c23b2e" stroke-width="5"/><circle cx="191" cy="28" r="7" fill="none" stroke="#c23b2e" stroke-width="5"/></g>`; }],
+    achats: [96, () => `<g class="ds-achat" style="--k:0"><g transform="translate(50 6)"><path d="M-28 6 L-10 0 L8 6 L28 0 V44 L8 50 L-10 44 L-28 50Z" fill="#f3d899" stroke="${E}" stroke-width="2.5" stroke-linejoin="round"/><path d="M-10 0 V44 M8 6 V50" stroke="${E}" stroke-width="1.5" opacity=".5"/><path d="M-20 38 Q-6 14 6 28 T20 14" stroke="#c23b2e" stroke-width="3" stroke-dasharray="6 5" fill="none"/></g></g>${etiquette(42, 80, '3', 26)}${piece(66, 78)}
+      ${txt(100, 42, '+', 24)}${[0, 1, 2, 3].map(k => `<g transform="translate(${138 + k * 48} 0)"><g class="ds-achat" style="--k:${k + 1}"><path d="M-5 32 H5 L3 62 H-3Z" fill="#8a5a3c" stroke="${E}" stroke-width="2"/><g class="ds-flamme" style="--k:${k}"><path d="M0 4 Q14 18 8 28 Q0 36 -8 28 Q-14 18 0 4Z" fill="#ff8f3f"/><path d="M0 14 Q7 22 4 28 Q0 32 -4 28 Q-7 22 0 14Z" fill="#ffe56b"/></g></g>${etiquette(-7, 80, '5', 24)}${piece(14, 78, 7)}</g>`).join('')}`],
+  };
+
+  // → le dessin, ou '' si la question n'en a pas
+  window.dessin = (nom, gagne) => {
+    if (!DESSINS[nom]) return '';
+    const [h, contenu] = DESSINS[nom];
+    return `<svg class="dessin ds-${nom}${gagne ? ' gagne' : ''}" viewBox="0 0 320 ${h}" aria-hidden="true">${contenu()}</svg>`;
+  };
+  window.dessin.existe = nom => nom in DESSINS;
+})();

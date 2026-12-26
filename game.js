@@ -315,42 +315,58 @@
     ${[-168, -128, -90, -52, -12].map((a, k) => `<path d="M0 0 Q16 -11 34 2 Q16 3 0 0Z" fill="${k % 2 ? '#3dbb66' : '#2f9e55'}" transform="rotate(${a + 8})"/>`).join('')}
     <circle cx="-3" cy="4" r="3.6" fill="#7d5230"/><circle cx="4" cy="4" r="3.6" fill="#8a5a3c"/></g></g></g>`;
   const waves = (y, w, c, dur) => `<g><animateTransform attributeName="transform" type="translate" values="-5 0;5 0;-5 0" dur="${dur}s" repeatCount="indefinite"/><path d="M${-w} ${y} ${`q${w / 8} -7 ${w / 4} 0 `.repeat(8)}" stroke="${c}" stroke-width="3.5" fill="none" stroke-linecap="round"/></g>`;
-  const sailboat = (x, y, sc, c, b) => `<g transform="translate(${x} ${y}) scale(${sc})"><g><animateTransform attributeName="transform" type="rotate" values="-5;5;-5" dur="3s" begin="${b}s" repeatCount="indefinite"/>
-    <path d="M1 -40 V-6 H22Z" fill="#fff"/><path d="M-3 -34 V-6 H-19Z" fill="${c}"/><rect x="-2" y="-42" width="3" height="40" rx="1.5" fill="#8a5a3c"/><path d="M-24 -4 H24 L16 9 H-16Z" fill="#a06c3f"/><path d="M-22 0 H22" stroke="#ffd23f" stroke-width="2.5"/></g></g>`;
   const clover = (x, y, sc, b) => `<g transform="translate(${x} ${y}) scale(${sc})"><g><animateTransform attributeName="transform" type="rotate" values="-7;7;-7" dur="3s" begin="${b}s" repeatCount="indefinite"/>
     <path d="M0 0 Q3 9 -1 18" stroke="#1f8a45" stroke-width="3" fill="none" stroke-linecap="round"/>${[0, 90, 180, 270].map(a => `<path d="M0 0 C-12 -5 -9 -17 0 -12 C9 -17 12 -5 0 0Z" fill="#2fbf5f" transform="rotate(${a + 45})"/>`).join('')}<circle r="2" fill="#8be89f"/></g></g>`;
   const die = (pips) => `<rect x="-11" y="-11" width="22" height="22" rx="5" fill="#fff" stroke="#d8c8f0" stroke-width="1.5"/>${pips.map(([x, y]) => `<circle cx="${x * 5.5}" cy="${y * 5.5}" r="2.3" fill="#8b5cf6"/>`).join('')}`;
 
   // les décors animés de chaque île (dessinés pour un rayon de 100)
   const DECOR = {
-    nombres: () => `<path d="M-74 14 Q-66 -22 -26 -20 Q0 -18 10 2 Q22 24 58 22 Q72 40 38 52 Q-10 66 -48 50 Q-74 40 -74 14Z" fill="#fff1c9"/>
-      <path d="M-62 18 Q-56 -10 -26 -9 Q-6 -8 2 10 Q14 34 46 33 Q50 42 26 46 Q-10 54 -42 42 Q-62 34 -62 18Z" fill="#5cc8ff"/>
-      <ellipse cx="-30" cy="10" rx="17" ry="5" fill="#d4f5ff">${loop('opacity', '.9;.2;.9', 3)}</ellipse>${waves(29, 24, '#c9f1ff', 4)}
-      ${palm(-56, 4, .85, 0)}${palm(58, 14, 1.05, 1)}
-      <path d="M-14 -24 Q-12 -58 14 -60 Q42 -58 42 -22 Q30 -10 12 -12 Q-8 -14 -14 -24Z" fill="#a99a8c"/><path d="M-14 -24 Q-12 -58 14 -60 Q2 -44 6 -13 Q-8 -14 -14 -24Z" fill="#c2b5a6"/>
-      ${gem(12, -36, 1.15, '#ff3d62', '#ffb0bf')}${gem(34, 2, .7, '#ff3d62', '#ffb0bf')}${gem(-12, 58, .5, '#ff3d62', '#ffb0bf')}`,
-    lettres: () => `${[[-60, -18, 25], [-34, -34, 24], [34, -34, 25], [60, -16, 24], [0, -40, 26]].map(([x, y, r], k) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${k % 2 ? '#1f8a4c' : '#2aa35b'}"/>`).join('')}
-      ${palm(-64, 30, 1.1, 0)}${palm(62, 32, 1.15, .8)}
-      <g transform="translate(0 40)"><path d="M-23 0 L-18 -58 Q0 -72 18 -58 L23 0Z" fill="#9aa39a"/><path d="M-23 0 L-18 -58 Q-8 -66 -4 -66 L-8 0Z" fill="#b7bfb4"/><path d="M-18 -58 Q-6 -52 0 -60 Q8 -52 18 -58 Q0 -74 -18 -58Z" fill="#3dbb66"/>
-        <text y="-20" text-anchor="middle" font-size="36" font-weight="700" fill="#4b5a4e">x</text><rect x="-28" y="-4" width="56" height="10" rx="4" fill="#7f897f"/></g>
-      <g transform="translate(26 -28)"><g><animateTransform attributeName="transform" type="rotate" values="-6;8;-6" dur="2.4s" repeatCount="indefinite"/><path d="M-3 6 L-12 26 L0 14Z" fill="#3f7bff"/><ellipse rx="10" ry="13" fill="#ff5a4f"/><path d="M-9 -2 Q-12 12 0 14 Q-2 4 -9 -2Z" fill="#ffd23f"/><circle cx="3" cy="-6" r="4" fill="#fff"/><circle cx="4" cy="-6" r="2" fill="#3a1d4d"/><path d="M8 -6 Q17 -5 10 3Z" fill="#ffb703"/></g></g>
-      ${gem(-34, 42, .85, '#12b76a', '#a6f4c5')}${gem(38, 46, .65, '#12b76a', '#a6f4c5')}`,
-    proportions: () => `<ellipse cx="0" cy="10" rx="82" ry="48" fill="#fff1c9"/><ellipse cx="0" cy="8" rx="75" ry="41" fill="#3aa9f0"/><ellipse cx="0" cy="2" rx="62" ry="28" fill="#6cc9ff"/>
-      ${waves(-14, 40, '#d4f3ff', 4)}${sailboat(-30, 4, .62, '#ffb3d9', .4)}${waves(10, 56, '#c4ecff', 5)}${sailboat(20, 20, 1.24, '#ffd23f', 0)}${waves(34, 46, '#e6f8ff', 3.4)}
-      <g><animateTransform attributeName="transform" type="translate" values="-8 0;12 -5;-8 0" dur="6s" repeatCount="indefinite"/><path d="M-62 -48 q7 -8 13 0 q7 -8 13 0" stroke="#6d5a8a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-36 -62 q5 -6 9 0 q5 -6 9 0" stroke="#6d5a8a" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>
-      ${gem(-56, 40, .85, '#2563eb', '#a9c8ff')}${gem(60, 40, .6, '#2563eb', '#a9c8ff')}`,
-    formes: () => `<rect x="-68" y="36" width="136" height="12" rx="3" fill="#cdbf9f"/><rect x="-60" y="25" width="120" height="12" rx="3" fill="#dfd3b6"/><rect x="-52" y="15" width="104" height="11" rx="3" fill="#efe6cf"/>
-      <rect x="-42" y="-22" width="84" height="38" fill="#a8967c"/><path d="M-12 16 V-6 A12 12 0 0 1 12 -6 V16Z" fill="#4f4160"/>
-      ${[-44, -23, 23, 44].map(x => `<rect x="${x - 6}" y="-20" width="12" height="35" fill="#fffaf0"/><path d="M${x + 1.5} -18 V13" stroke="#dfd3b6" stroke-width="3"/><rect x="${x - 8}" y="-25" width="16" height="6" rx="2" fill="#efe6cf"/><rect x="${x - 8}" y="11" width="16" height="5" rx="2" fill="#efe6cf"/>`).join('')}
-      <rect x="-56" y="-33" width="112" height="9" rx="2" fill="#dfd3b6"/><path d="M-58 -33 L0 -66 L58 -33Z" fill="#fffaf0" stroke="#dfd3b6" stroke-width="3" stroke-linejoin="round"/><circle cy="-44" r="7" fill="#ffd23f"/><path d="M-32 -38 L-20 -45 V-38Z M32 -38 L20 -45 V-38Z" fill="#b9a5e8"/>
-      <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur="2.6s" repeatCount="indefinite"/>${gem(0, -84, .95, '#7fdcff', '#ffffff')}</g>
-      ${tree(-74, 22, .7, 0)}${tree(76, 24, .65, 1)}`,
-    hasard: () => `<path d="M-66 34 Q-70 -22 -34 -46 Q-4 -72 32 -48 Q70 -24 66 34Z" fill="#8f86a3"/><path d="M-66 34 Q-70 -22 -34 -46 Q-12 -63 8 -59 Q-36 -36 -34 34Z" fill="#aaa1bd"/><path d="M-40 -42 Q-6 -72 36 -45 Q20 -50 10 -42 Q0 -52 -12 -43 Q-24 -50 -40 -42Z" fill="#3dbb66"/>
-      <path d="M-34 36 Q-36 -20 0 -24 Q36 -20 34 36Z" fill="#3b2a5c"/><path d="M-24 -10 L-19 4 L-14 -16Z M8 -22 L13 -8 L18 -18Z" fill="#8f86a3"/>
-      ${gem(-16, 16, .8, '#a855f7', '#e4c8ff')}${gem(13, 4, .62, '#a855f7', '#e4c8ff')}
-      <g transform="translate(12 34)"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -15;0 0;0 0" keyTimes="0;.2;.4;1" dur="2.2s" repeatCount="indefinite"/><g transform="rotate(12)">${die([[-1, -1], [1, 1], [0, 0], [-1, 1], [1, -1]])}</g></g></g>
-      <g transform="translate(-14 42) rotate(-14) scale(.85)">${die([[-1, -1], [0, 0], [1, 1]])}</g>
-      ${clover(-58, 38, 1, 0)}${clover(56, 34, 1.15, .6)}${clover(38, 48, .7, 1.1)}${clover(-38, 52, .65, 1.6)}`,
+    // une crique de pirates : l'épave, le coffre, et un piquet gradué au-dessus et en dessous de la mer
+    nombres: () => `<path d="M-80 16 Q-74 -30 -20 -32 Q48 -36 74 -4 Q88 30 46 50 Q-6 68 -52 52 Q-82 42 -80 16Z" fill="#fff1c9"/>
+      <path d="M-64 16 Q-58 -14 -16 -14 Q30 -14 34 10 Q38 26 14 34 Q-14 46 -44 38 Q-66 32 -64 16Z" fill="#35aee8"/><path d="M-54 16 Q-48 -6 -16 -6 Q20 -6 24 10 Q24 20 4 26 Q-20 34 -40 29 Q-56 26 -54 16Z" fill="#6fd0f7"/>
+      ${palm(66, 0, .95, 1)}
+      <g transform="translate(-16 14) rotate(-13)"><path d="M-4 -4 L-9 -72 L-3 -72 L4 -4Z" fill="#8a5a3c"/><path d="M-34 -58 L24 -62 L23 -57 L-33 -53Z" fill="#a06c3f"/><path d="M-30 -54 L20 -57 Q26 -38 17 -22 L8 -29 L2 -18 L-6 -28 L-14 -17 L-20 -27 L-29 -20 Q-24 -38 -30 -54Z" fill="#fffaf0" stroke="#d9c9a4" stroke-width="2"/>
+        <circle cx="-5" cy="-42" r="7" fill="#5b4636"/><path d="M-9 -37 H-1 V-32 H-9Z" fill="#5b4636"/><circle cx="-8" cy="-43" r="2" fill="#fffaf0"/><circle cx="-2" cy="-43" r="2" fill="#fffaf0"/><path d="M-8 -72 L14 -78 L10 -71 L15 -65 L-7 -66Z" fill="#c23b2e"/>
+        <path d="M-46 -16 L-34 -12 L-28 -4 L-10 -8 L2 -3 L22 -8 L38 -18 Q38 6 20 16 H-24 Q-44 8 -46 -16Z" fill="#8a5a3c"/><path d="M-43 -4 Q0 8 36 -6 M-37 6 Q0 16 30 5" stroke="#5f3a22" stroke-width="2.5" fill="none"/><path d="M-12 1 L-2 -1 L2 6 L-6 12 L-14 8Z" fill="#3a2314"/></g>
+      ${waves(26, 32, '#d4f5ff', 4)}
+      <g transform="translate(-62 26)"><rect x="-4" y="-34" width="8" height="54" rx="3" fill="#fff" stroke="#8a5a3c" stroke-width="2"/><path d="M-4 -24 H4 M-4 -14 H4 M-4 6 H4 M-4 14 H4" stroke="#8a5a3c" stroke-width="2"/><path d="M-8 -4 H8" stroke="#c23b2e" stroke-width="4"/></g>
+      <g transform="translate(46 36)"><path d="M-22 -8 L-18 -30 Q0 -38 20 -29 L22 -8Z" fill="#b97a3a" stroke="#5f3a22" stroke-width="2.5"/><path d="M-20 -6 Q-10 -20 0 -14 Q12 -20 20 -6Z" fill="#ffd23f"/>${[[-10, -11], [2, -14], [12, -9], [-2, -8]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4.5" fill="#ffe88f" stroke="#c98a12" stroke-width="1.5"/>`).join('')}
+        <rect x="-23" y="-7" width="46" height="22" rx="4" fill="#c9803f" stroke="#5f3a22" stroke-width="2.5"/><path d="M-23 0 H23" stroke="#ffd23f" stroke-width="4"/><rect x="-5" y="-4" width="10" height="11" rx="2" fill="#ffe88f" stroke="#5f3a22" stroke-width="1.5"/></g>
+      ${gem(14, 50, .6, '#ff3d62', '#ffb0bf')}${gem(74, 40, .6, '#ff3d62', '#ffb0bf')}${sparkle(40, 16, .3)}`,
+    // des ruines : une lettre gravée cache un nombre
+    lettres: () => `${[[-64, -14, 22], [64, -14, 22], [-44, -34, 20], [46, -36, 20]].map(([x, y, r], k) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${k % 2 ? '#1f8a4c' : '#2aa35b'}"/>`).join('')}${palm(-70, 34, .95, 0)}
+      <path d="M-40 34 V-46 H-20 V-14 A20 20 0 0 1 20 -14 V-46 H40 V34 H20 V-12 A20 20 0 0 0 -20 -12 V34Z" fill="#aab3a6"/><path d="M-40 -46 H-20 V34 H-28 V-38 H-40Z M20 -46 H28 V34 H20Z" fill="#c3cabd"/><path d="M-48 -62 H22 L28 -56 H48 V-44 H-48Z" fill="#bcc4b6" stroke="#7f897f" stroke-width="2"/>
+      <text y="-47" text-anchor="middle" font-size="14" font-weight="700" letter-spacing="5" fill="#4b5a4e">a b c</text><path d="M-48 -62 Q-44 -46 -38 -40 M44 -46 Q48 -28 40 -18" stroke="#3dbb66" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-52 -58 Q-34 -72 -12 -62 Q-30 -54 -52 -58Z" fill="#3dbb66"/>
+      <g transform="translate(-44 44) rotate(-7)"><path d="M-17 0 V-30 Q-17 -46 0 -46 Q17 -46 17 -30 V0Z" fill="#dfe4d8" stroke="#7f897f" stroke-width="2.5"/><text y="-13" text-anchor="middle" font-size="32" font-weight="700" fill="#17774a">x</text></g>
+      <g transform="translate(46 46) rotate(8)"><path d="M-17 0 V-34 L-6 -42 L4 -36 L17 -44 V0Z" fill="#dfe4d8" stroke="#7f897f" stroke-width="2.5"/><text y="-10" text-anchor="middle" font-size="30" font-weight="700" fill="#17774a">y</text></g>
+      <g transform="translate(0 50)"><path d="M-22 0 L-19 -17 H19 L22 0Z" fill="#cfd5c8" stroke="#7f897f" stroke-width="2.5"/><text y="-3" text-anchor="middle" font-size="15" font-weight="700" fill="#4b5a4e">x = ?</text></g>
+      <g transform="translate(20 -76)"><g><animateTransform attributeName="transform" type="rotate" values="-6;8;-6" dur="2.4s" repeatCount="indefinite"/><path d="M-3 6 L-12 26 L0 14Z" fill="#3f7bff"/><ellipse rx="10" ry="13" fill="#ff5a4f"/><path d="M-9 -2 Q-12 12 0 14 Q-2 4 -9 -2Z" fill="#ffd23f"/><circle cx="3" cy="-6" r="4" fill="#fff"/><circle cx="4" cy="-6" r="2" fill="#3a1d4d"/><path d="M8 -6 Q17 -5 10 3Z" fill="#ffb703"/></g></g>
+      ${gem(0, 16, .9, '#12b76a', '#a6f4c5')}${gem(74, 48, .5, '#12b76a', '#a6f4c5')}`,
+    // un marché : les étals, les prix et la balance
+    proportions: () => `${[[-44, '#2f86e0', '#ff8f3f', '#ffb703'], [44, '#e0457b', '#7ac74f', '#b7e07a']].map(([x, c, f1, f2]) => `<g transform="translate(${x} 0)"><path d="M-32 -30 V28 M32 -30 V28" stroke="#8a5a3c" stroke-width="5"/>
+        <rect x="-30" y="-24" width="60" height="30" fill="#5b4636" opacity=".55"/>${[-20, -7, 6, 19].map((q, k) => `<circle cx="${q}" cy="-1" r="7" fill="${k % 2 ? f1 : f2}"/>`).join('')}${[-13, 0, 13].map((q, k) => `<circle cx="${q}" cy="-10" r="7" fill="${k % 2 ? f2 : f1}"/>`).join('')}
+        <path d="M-37 5 H37 V28 H-37Z" fill="#c9803f" stroke="#7d5230" stroke-width="2.5"/><path d="M-36 13 H36 M-36 21 H36" stroke="#7d5230" stroke-width="1.5" opacity=".6"/>
+        <path d="M-34 -54 H34 L42 -28 H-42Z" fill="#fff"/>${[-3, -1, 1].map(k => `<path d="M${k * 34 / 3} -54 h${34 / 3} L${(k + 1) * 14} -28 h-14Z" fill="${c}"/>`).join('')}${[-3, -2, -1, 0, 1, 2].map(k => `<path d="M${k * 14} -28 a7 7 0 0 0 14 0Z" fill="${k % 2 ? c : '#fff'}"/>`).join('')}<path d="M-34 -54 H34 L42 -28 H-42Z" fill="none" stroke="#7d5230" stroke-width="2"/></g>`).join('')}
+      <g transform="translate(-44 -65) rotate(-4)"><path d="M-12 6 V14 M12 6 V14" stroke="#8a5a2b" stroke-width="3"/><rect x="-23" y="-10" width="46" height="20" rx="4" fill="#fff6dc" stroke="#8a5a2b" stroke-width="1.5"/><text y="5" text-anchor="middle" font-size="14" font-weight="700" fill="#c2255c">−20 %</text></g>
+      <g transform="translate(4 52)"><path d="M-16 4 H16 L10 -4 H-10Z M-3 -2 V-58 H3 V-2Z" fill="#c98a12" stroke="#7d5230" stroke-width="1.5"/><g transform="translate(0 -56)"><g><animateTransform attributeName="transform" type="rotate" values="-6;6;-6" dur="4s" repeatCount="indefinite"/><path d="M-32 -2 H32 V2 H-32Z" fill="#ffd23f" stroke="#7d5230" stroke-width="1.5"/>
+        ${[-30, 30].map(x => `<path d="M${x} 0 L${x - 13} 26 M${x} 0 L${x + 13} 26" stroke="#7d5230" stroke-width="1.5"/><path d="M${x - 15} 26 H${x + 15} Q${x} 42 ${x - 15} 26Z" fill="#ffd23f" stroke="#7d5230" stroke-width="1.5"/>`).join('')}<circle cx="-34" cy="21" r="5" fill="#ffe88f" stroke="#c98a12" stroke-width="1.5"/><circle cx="-25" cy="21" r="5" fill="#ffe88f" stroke="#c98a12" stroke-width="1.5"/>${gem(30, 17, .6, '#2563eb', '#a9c8ff')}</g></g></g>
+      ${gem(-66, 44, .7, '#2563eb', '#a9c8ff')}${gem(68, 44, .6, '#2563eb', '#a9c8ff')}`,
+    // des pyramides, pour la géométrie
+    formes: () => `<ellipse cx="0" cy="36" rx="88" ry="22" fill="#f7dfa0"/><circle cx="-54" cy="-50" r="13" fill="#ffd23f">${loop('r', '13;15;13', 3)}</circle>
+      <path d="M34 -26 L-2 34 H82Z" fill="#e8bd62"/><path d="M34 -26 L48 34 H82Z" fill="#bd8a3a"/>
+      <path d="M-14 -64 L-78 38 H22Z" fill="#f6d27c"/><path d="M-14 -64 L22 38 H52Z" fill="#cf9b45"/>${[-40, -18, 4, 22].map((y, k) => { const t = (y + 64) / 102; return `<path d="M${(-14 - 64 * t).toFixed(1)} ${y} L${(-14 + 36 * t).toFixed(1)} ${y} L${(-14 + 66 * t).toFixed(1)} ${y}" stroke="#a8772a" stroke-width="1.6" fill="none" opacity=".65"/>`; }).join('')}
+      <path d="M-14 -64 L-26.500 -44 H-7Z" fill="#fff6c9"/><path d="M-14 -64 L-7 -44 H-1Z" fill="#ffd23f"/><path d="M-38 38 V22 L-28 12 L-18 22 V38Z" fill="#5b3d22"/>
+      <path d="M58 44 L61 -4 L66 -13 L71 -4 L74 44Z" fill="#fff0c4" stroke="#a8772a" stroke-width="2"/><path d="M63 6 h6 M66 14 l4 6 h-8Z M62 28 h8 v6 h-8Z" stroke="#8a5a2b" stroke-width="1.8" fill="none"/>
+      ${palm(-74, 48, .7, 0)}<g transform="translate(4 52)"><path d="M-22 0 V-22 L16 0Z" fill="#8a7bd0" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><path d="M-22 -7 H-15 V0" stroke="#fff" stroke-width="2" fill="none"/></g>
+      <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur="2.6s" repeatCount="indefinite"/>${gem(-14, -84, .95, '#7fdcff', '#ffffff')}</g>`,
+    // une fête foraine : la grande roue tourne, les dés sautent
+    hasard: () => { const N = 8, R = 36, bouts = [...Array(N)].map((_, k) => [Math.cos(k * 2 * Math.PI / N) * R, Math.sin(k * 2 * Math.PI / N) * R]); return `<path d="M-26 -30 L-46 38 H-38 L-24 -10 L-10 38 H-2Z" fill="#6d5a8a"/>
+      <g transform="translate(-24 -30)"><g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="24s" repeatCount="indefinite"/><circle r="${R}" fill="#fff" opacity=".35"/><circle r="${R}" fill="none" stroke="#a55fe0" stroke-width="5"/><circle r="22" fill="none" stroke="#a55fe0" stroke-width="2"/><path d="${bouts.map(([x, y]) => `M0 0L${x.toFixed(1)} ${y.toFixed(1)}`).join('')}" stroke="#a55fe0" stroke-width="2.5"/>
+        ${bouts.map(([x, y], k) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="8" fill="${['#ff5a4f', '#ffd23f', '#3dbb66', '#4fb0ff'][k % 4]}" stroke="#fff" stroke-width="2"/>`).join('')}<circle r="7" fill="#ffd23f" stroke="#fff" stroke-width="2"/></g></g>
+      <g transform="translate(42 0)"><path d="M-32 -4 H32 L28 38 H-28Z" fill="#fff"/><path d="M-32 -4 h13 L-17 38 H-28Z M-6 -4 H6 V38 H-6Z M19 -4 H32 L28 38 H17Z" fill="#ff5a7a"/><path d="M0 -44 L-38 -2 H38Z" fill="#fff"/><path d="M0 -44 L-38 -2 H-20Z M0 -44 L-7 -2 H7Z M0 -44 L20 -2 H38Z" fill="#ff5a7a"/><path d="M0 -44 L-38 -2 H38Z" fill="none" stroke="#b03a63" stroke-width="2" stroke-linejoin="round"/><path d="M-9 38 Q-9 12 0 8 Q9 12 9 38Z" fill="#5b2a4d"/><path d="M0 -44 V-60 L16 -54 L0 -48" fill="#ffd23f" stroke="#8a5a2b" stroke-width="2" stroke-linejoin="round"/></g>
+      <g transform="translate(14 44)"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -15;0 0;0 0" keyTimes="0;.2;.4;1" dur="2.2s" repeatCount="indefinite"/><g transform="rotate(12) scale(1.15)">${die([[-1, -1], [1, 1], [0, 0], [-1, 1], [1, -1]])}</g></g></g>
+      <g transform="translate(-16 48) rotate(-14)">${die([[-1, -1], [0, 0], [1, 1]])}</g>
+      ${gem(-62, 42, .8, '#a855f7', '#e4c8ff')}${gem(76, 44, .55, '#a855f7', '#e4c8ff')}${clover(44, 48, .7, 1.1)}`; },
     algo: () => `<path d="M-52 44 Q-48 18 -16 22 Q0 12 20 22 Q50 18 54 44 Q0 58 -52 44Z" fill="#9b958a"/><path d="M-52 44 Q-48 18 -16 22 Q-22 34 -10 50 Q-36 50 -52 44Z" fill="#b8b2a6"/>
       <g opacity=".75">${loop('opacity', '.85;.25;.85', 3)}<path d="M0 -56 L-84 -78 V-34Z M0 -56 L84 -78 V-34Z" fill="#fff3a6"/></g>
       <path d="M-17 28 L-11 -42 H11 L17 28Z" fill="#fff"/><path d="M-16.5 22 L-15 4 H15 L16.5 22Z M-14 -8 L-12.6 -25 H12.6 L14 -8Z" fill="#ff6b5e"/><path d="M4 -42 H11 L17 28 H8Z" fill="#3a2556" opacity=".1"/>
@@ -361,8 +377,8 @@
 
   const LINKS = [['nombres', 'lettres'], ['nombres', 'proportions'], ['lettres', 'proportions'], ['lettres', 'formes'], ['proportions', 'hasard'], ['formes', 'hasard'], ['hasard', 'algo']];
   const MAP_EXTRA = {
-    wide: { compass: [915, 95], whale: [100, 95], islets: [[55, 585, 18], [945, 560, 20]] },
-    tall: { compass: [530, 915], whale: [100, 65], islets: [[563, 565, 13], [52, 955, 12]] },
+    wide: { compass: [915, 95], galion: [102, 102], islets: [[55, 585, 18], [945, 560, 20]] },
+    tall: { compass: [530, 915], galion: [92, 92], islets: [[563, 565, 13], [52, 955, 12]] },
   };
   const ENCRE = '#8a5a2b';
   const compass = (x, y) => `<g transform="translate(${x} ${y})"><g><animateTransform attributeName="transform" type="rotate" values="-6;6;-6" dur="5s" repeatCount="indefinite"/>
@@ -371,12 +387,14 @@
     <path d="M0 -40 L7 0 L0 40 L-7 0Z M-40 0 L0 -7 L40 0 L0 7Z" fill="#fff8e6" stroke="${ENCRE}" stroke-width="1.5" stroke-linejoin="round"/>
     <path d="M0 -40 L7 0 H0Z M0 40 L-7 0 H0Z M40 0 L0 7 V0Z M-40 0 L0 -7 V0Z" fill="#c23b2e"/><circle r="4.5" fill="#ffd23f" stroke="${ENCRE}" stroke-width="1.5"/></g>
     <text y="-45" font-size="17" font-weight="700" fill="${ENCRE}">N</text></g>`;
-  const whale = (x, y) => `<g transform="translate(${x} ${y})"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 5;0 0" dur="2.6s" repeatCount="indefinite"/>
-    <path d="M-32 8 Q-32 -22 0 -22 Q26 -22 30 0 Q40 -6 46 -16 Q50 4 34 12 Q18 20 -8 18 Q-32 18 -32 8Z" fill="#7fb3b5" stroke="${ENCRE}" stroke-width="2"/>
-    <path d="M-28 10 Q0 22 28 10 Q0 16 -28 10Z" fill="#e4efdf"/>
-    <circle cx="-16" cy="-4" r="3.2" fill="#3a1d4d"/><circle cx="-15" cy="-5" r="1" fill="#fff"/><circle cx="-20" cy="5" r="4.5" fill="#ff8fc0" opacity=".55"/>
-    <path d="M-10 6 Q-6 9 -2 6" stroke="#3a1d4d" stroke-width="2" fill="none" stroke-linecap="round"/>
-    ${[0, 1, 2].map(k => `<circle cx="${-8 + k * 5}" cy="-26" r="3" fill="#7fb3b5" opacity="0">${loop('cy', '-26;-50', 1.6, k * .35)}${loop('opacity', '1;0', 1.6, k * .35)}</circle>`).join('')}</g></g>`;
+  // le galion : il tangue, ses voiles et son pavillon claquent
+  const galion = (x, y) => `<g transform="translate(${x} ${y})"><g><animateTransform attributeName="transform" type="rotate" values="-3;3;-3" dur="4s" repeatCount="indefinite"/><g stroke="${ENCRE}" stroke-width="2" stroke-linejoin="round">
+    <path d="M-22 6 V-46 M4 6 V-58 M27 6 V-42 M40 0 L62 -14" stroke-width="3.5" fill="none"/>
+    ${[[-22, -40, 11, 17], [-22, -20, 14, 18], [4, -51, 12, 19], [4, -29, 16, 23], [27, -36, 9, 15], [27, -18, 11, 15]].map(([a, b, l, t]) => `<path d="M${a - l} ${b} H${a + l} Q${a + l + 7} ${b + t / 2} ${a + l} ${b + t} H${a - l} Q${a - l + 7} ${b + t / 2} ${a - l} ${b + t}Z" fill="#fffaf0"/>`).join('')}
+    <path d="M36 -34 L60 -13 L38 -6Z" fill="#fffaf0"/><path d="M4 -66 L-15 -63 L-11 -58 L-16 -54 L4 -55Z" fill="#3a2a22">${loop('d', 'M4 -66 L-15 -63 L-11 -58 L-16 -54 L4 -55Z;M4 -66 L-14 -67 L-11 -62 L-15 -57 L4 -55Z;M4 -66 L-15 -63 L-11 -58 L-16 -54 L4 -55Z', 1.4)}</path>
+    <path d="M-46 -14 H-28 V-2 H30 L48 -8 Q44 16 30 22 H-32 Q-44 12 -46 -14Z" fill="#a06c3f"/><path d="M-45 -5 H-28 M-43 6 Q0 12 43 4" stroke="#ffd23f" stroke-width="3" fill="none"/></g>
+    ${[-26, -10, 6, 22].map(a => `<rect x="${a - 3}" y="11" width="6" height="6" rx="1" fill="#4a2c17"/>`).join('')}<rect x="-41" y="-11" width="7" height="5" rx="1" fill="#ffe88f"/></g>
+    <path d="M-54 24 q9 -8 18 0 t18 0 t18 0 t18 0 t18 0 t18 0" stroke="${ENCRE}" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"/></g>`;
   const FOG = [[-58, -8, 44], [-14, -34, 54], [46, -14, 46], [-34, 28, 42], [24, 30, 48], [0, -2, 56]];
   // la progression d'une île : une pièce d'or, puis le compte
   const prog = (txt, crown) => { const x = -(txt.length * 6.4 + (crown ? 20 : 0)) / 2; return `<g transform="translate(${x - 5} 12.5)"><circle r="6" fill="#ffd23f" stroke="#c98a12" stroke-width="1.6"/><circle r="3" fill="#ffe88f"/></g><text class="il-prog" x="8" y="17">${txt}${crown ? ' 👑' : ''}</text>`; };
@@ -408,7 +426,7 @@
     s += [[62, '#c4b27c'], [59, '#dfdcae'], [40, '#a9a87c'], [37, '#c2d9bb'], [18, ENCRE], [13, '#ffe7ae']]
       .map(([trait, c]) => `<g fill="${c}" stroke="${c}" stroke-width="${trait}" stroke-linejoin="round">${land}</g>`).join('') + `<g fill="#e3dc9c">${land}</g>`;
     s += X.islets.map(([x, y, r], k) => `<g transform="translate(${x} ${y})"><path d="${blobPath(r + 6, k + 3)}" fill="#ffe7ae" stroke="${ENCRE}" stroke-width="2.5"/><path d="${blobPath(r, k + 3)}" fill="#e3dc9c"/>${k === 0 ? `<g transform="translate(2 4) scale(.45)">${tree(0, 0, 1, 0)}</g>` : ''}</g>`).join('');
-    s += compass(...X.compass) + whale(...X.whale);
+    s += compass(...X.compass) + galion(...X.galion);
     LINKS.forEach(([a, b], k) => {
       const x = (pos[a][0] + pos[b][0]) / 2, y = (pos[a][1] + pos[b][1]) / 2;
       const free = (tx, ty) => ISLANDS.every(i => Math.hypot(tx - pos[i.id][0], ty - pos[i.id][1]) > R * 1.2);
@@ -489,11 +507,11 @@
 
   /* ---------- une île : le chemin des étapes ---------- */
   const PATH_DECO = {
-    nombres: ['🌴', '🐚', '🦀', '⛱️', '🐠', '🪨', '⭐', '🌺'],
-    lettres: ['🌿', '🦜', '🐒', '🌺', '🍌', '🦋', '🌴', '🐸'],
-    proportions: ['⛵', '🐬', '🐚', '🐟', '⚓', '🪸', '🐙', '🌊'],
-    formes: ['🏺', '🌿', '🧭', '🪨', '🕊️', '🌻', '📐', '🦎'],
-    hasard: ['🍀', '🎲', '🦇', '🍄', '🪨', '🐞', '🔮', '🌼'],
+    nombres: ['🏴‍☠️', '🐚', '🦀', '⚓', '🪙', '🦜', '🛶', '🌴'],
+    lettres: ['🗿', '🦜', '📜', '🌿', '🗝️', '🦋', '🪨', '🐒'],
+    proportions: ['⚖️', '🍎', '🧺', '🍋', '🪙', '🥖', '🏷️', '🧀'],
+    formes: ['🏺', '🐪', '📐', '🌵', '🧭', '🦂', '🌴', '☀️'],
+    hasard: ['🎡', '🎲', '🎪', '🍀', '🎯', '🎈', '🔮', '🍿'],
     algo: ['🐚', '⚙️', '🦭', '🧩', '🔦', '🐦', '⚓', '⭐'],
   };
   let hopFrom = null;      // la question qu'on vient de réussir : Pépite sautera de là jusqu'à la suivante

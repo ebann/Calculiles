@@ -12,7 +12,7 @@ La clé de sauvegarde (`calculiles.v1`) et le nom du cache hors-ligne (`calculil
 - **Chasse au trésor**, exploration d'un archipel. Pas de forbans ni de sabres.
 - Style **kawaii** : or, bijoux, pierres précieuses, couleurs douces, animations rebondies.
 - La joueuse est une petite exploratrice. Chaque île cache un trésor ; chaque exercice réussi révèle un **morceau de la carte au trésor**.
-- **Boss** de chaque île = un **coffre à cadenas à code** : la bonne réponse est la combinaison ; le coffre s'ouvre et libère des pierres précieuses.
+- **Boss** de chaque île = un **coffre à digicode** : la bonne réponse est le code ; le coffre s'ouvre et libère des pierres précieuses.
 
 ### Mascotte
 **Pépite**, une petite pépite d'or, toute bosselée, avec des yeux et des joues roses.
@@ -37,10 +37,10 @@ Une île par grand domaine du programme. Dans chaque île, les **étapes montent
 | Île | Domaine | Étape 5e | Étape 4e | Étape 3e | Trésor |
 |---|---|---|---|---|---|
 | 💎 La Crique des Nombres | nombres | relatifs (+ et −), fractions (comparer, + et −), priorités, multiples et diviseurs, carrés et cubes | relatifs et fractions (× et ÷), puissances d'exposant positif, racine carrée (définition, encadrement) | fractions irréductibles, facteurs premiers, exposants négatifs et notation scientifique, équations x² = a | rubis |
-| 🌴 La Jungle des Lettres | calcul littéral | formules, substitution, distributivité simple, équations ax = c et x + b = c | développer, factoriser, équations ax + b = c et ax + b = cx + d | double distributivité, identités remarquables, équations produit nul, inéquations | émeraudes |
-| 🌊 La Baie des Proportions | proportions, fonctions | proportionnalité, pourcentages, échelles, vitesse moyenne, tableaux de valeurs, graphiques | ratios, quatrième proportionnelle, hausses et baisses en %, formule et graphique d'une grandeur en fonction d'une autre | image et antécédent, fonctions linéaires et affines | saphirs |
-| 🏛️ Le Temple des Formes | géométrie | repérage, angles et parallèles, triangles, symétrie centrale, parallélogrammes, aires et volumes | Pythagore, droite des milieux, translations, pyramides et cônes | Thalès, trigonométrie (cosinus, sinus, tangente), vecteurs, boule | diamants |
-| 🍀 La Grotte du Hasard | données, hasard | diagrammes, fréquences, moyenne, premières probabilités | moyenne pondérée, médiane, étendue, probabilités (évènement contraire, deux épreuves) | quartiles, boites à moustaches, probabilités (réunion et intersection) | améthystes |
+| 🗿 Les Ruines des Lettres | calcul littéral | formules, substitution, distributivité simple, équations ax = c et x + b = c | développer, factoriser, équations ax + b = c et ax + b = cx + d | double distributivité, identités remarquables, équations produit nul, inéquations | émeraudes |
+| ⚖️ Le Marché des Proportions | proportions, fonctions | proportionnalité, pourcentages, échelles, vitesse moyenne, tableaux de valeurs, graphiques | ratios, quatrième proportionnelle, hausses et baisses en %, formule et graphique d'une grandeur en fonction d'une autre | image et antécédent, fonctions linéaires et affines | saphirs |
+| 📐 Les Pyramides des Formes | géométrie | repérage, angles et parallèles, triangles, symétrie centrale, parallélogrammes, aires et volumes | Pythagore, droite des milieux, translations, pyramides et cônes | Thalès, trigonométrie (cosinus, sinus, tangente), vecteurs, boule | diamants |
+| 🎡 La Fête du Hasard | données, hasard | diagrammes, fréquences, moyenne, premières probabilités | moyenne pondérée, médiane, étendue, probabilités (évènement contraire, deux épreuves) | quartiles, boites à moustaches, probabilités (réunion et intersection) | améthystes |
 | 🗼 Le Phare des Algorithmes (bonus) | algorithmique | blocs façon Scratch à remettre dans l'ordre, boucles « répéter n fois » | conditions, variables | conditions composées, boucles « répéter jusqu'à » | le collier final |
 
 Le tableau suit le [programme de mathématiques du cycle 4](https://www.education.gouv.fr/bo/2026/Hebdo10/MENE2602912A) (annexe 2, Bulletin officiel n° 10 du 5 mars 2026) pour les trois classes. Une notion absente du programme n'y entre pas : ni PGCD, ni homothéties.
@@ -92,7 +92,7 @@ L'accueil demande le prénom, pas la classe : tout le monde commence en 5e.
 - **Coordonnées** : placer le « X » du trésor sur la carte.
 - **Calcul mental** : le chrono du boss.
 - **Premières fractions** : guidage pas à pas (comme la 1re fabrication d'atome d'ArchiPerles).
-- **Boss** : entrer la combinaison du cadenas avant la fin du chrono.
+- **Boss** : taper le code du coffre avant la fin du chrono.
 
 ---
 
@@ -103,7 +103,7 @@ Dans `game.js`, sauf mention :
 - **Sauvegarde** : identifiants de question permanents (ne jamais réutiliser un id publié), champ `v` de version, `open` pour ne jamais reverrouiller ce qui a été ouvert.
 - **Étoiles** : 3 − indice payant − (2 erreurs ou plus), minimum 1.
 - **Boss** : chrono, diadème, jamais de défaite (`startBoss`, `stopBoss`).
-- **Carte** (`renderMap`) : un parchemin aux bords abîmés (`parchemin`), dessiné à l'encre (`ENCRE`). Une île ouverte est en couleurs, une île fermée reste couleur papier. Routes en tirets rouges, pâles vers une île fermée, X rouge sur la dernière île, noms sur des rubans. Îles en taches, brouillard + nuage endormi, déblocage par `after: '<id d'étape>'`, écran « ☀️ Nouvelle île découverte ! » (`regionReveal`), boussole, baleine, bateau. Deux mises en page : `wide` (ordinateur) et `tall` (téléphone).
+- **Carte** (`renderMap`) : un parchemin aux bords abîmés (`parchemin`), dessiné à l'encre (`ENCRE`). Une île ouverte est en couleurs, une île fermée reste couleur papier. Routes en tirets rouges, pâles vers une île fermée, X rouge sur la dernière île, noms sur des rubans. Îles en taches, brouillard + nuage endormi, déblocage par `after: '<id d'étape>'`, écran « ☀️ Nouvelle île découverte ! » (`regionReveal`), boussole, galion, bateau. Deux mises en page : `wide` (ordinateur) et `tall` (téléphone).
 - **Chemin d'une île** (`showIsland`) : pierres, panneaux d'étape, décor emoji par île (`PATH_DECO`), ⛵ Départ / 🏰 arrivée, pion qui saute (`hop`).
 - **Transitions** zoom (`vt`, View Transitions API), intro sous les nuages, remise à zéro du zoom à chaque écran.
 - **Mascotte** (`say` + humeurs), bulle qui se déplie.
@@ -127,14 +127,15 @@ Dans `game.js`, sauf mention :
 - Chaque question a un `code` court, une lettre et deux chiffres, affiché en haut de l'écran pour la nommer dans un signalement. La lettre est celle de l'île (N, L, P, F, H, A). Les défis prennent D, un code par recette. Un code est permanent et jamais réutilisé.
 - Une île s'ouvre quand l'étape `after` est finie. Une île sans question reste sous les nuages, même avec `?all`.
 - Le boss est la dernière question de l'étape 3e. Une île sans étape 3e n'a pas de boss.
-- Un boss est une question `nombre` dont la réponse est un entier positif : `selfTest` signale les autres. `types/nombre.js` l'habille en coffre à cadenas, avec une molette par chiffre. Le pavé n'a alors ni virgule, ni moins, ni barre de fraction.
+- Un boss est une question `nombre` dont la réponse est un entier positif : `selfTest` signale les autres. `types/nombre.js` montre un coffre et un digicode, avec une case par chiffre à l'écran et un voyant : rouge si le code est faux, vert s'il est bon. Le digicode n'a que des chiffres.
+- `coffre: true` donne le même coffre à une question `nombre` ordinaire : ni chrono, ni diadème, ni 👑 sur le chemin.
 - Le total affiché ne compte que les questions qui existent.
 - Une notion : `{ id, ile, nom, coupe, teinte, fiche, exemple }`. Son id est permanent. La fiche tient en deux ou trois phrases, avec un exemple résolu. Chaque question porte `notion: '<id>'`.
 - Quand toutes les questions d'une notion sont réussies, sa pierre est notée dans `save.collection`. L'écrin écrit le nom de la notion sous la pierre. Elle ne se perd jamais, même si la notion reçoit d'autres questions.
 - Chaque notion a sa pierre : `coupe` donne la forme (`COUPES` et `DESSINS`, dans `game.js`), `teinte` la couleur. Une coupe ne sert qu'une fois par île, et les teintes d'une île restent dans la même famille. `PIERRES` donne le nom de la pierre de chaque île.
 - Une pierre qui a des défis passe par trois états, notés dans `save.collection[<notion>]` : 1 brute, 2 taillée, 3 brillante. L'état ne baisse jamais. Sans défi, la pierre garde son dessin fini.
 - `selfTest` signale une question ou un défi mal écrit, un code absent ou en double, une question rangée dans aucune île ou dans deux, sans notion ou de notion inconnue, une notion sans question, et une pierre sans dessin ou déjà prise dans l'île.
-- Dans `game.js` : `MAP` et `LINKS` placent les îles, `DECOR` dessine leur décor sur la carte, `PATH_DECO` celui de leur chemin.
+- Dans `game.js` : `MAP` et `LINKS` placent les îles, `DECOR` dessine leur décor sur la carte, `PATH_DECO` celui de leur chemin. Le nom et le décor d'une île ont toujours un rapport avec ses maths.
 
 ### Les défis
 
@@ -169,11 +170,15 @@ Dans `game.js`, sauf mention :
    - Le moteur garde ce qui est commun : erreurs, sons, étoiles, boss, sauvegarde, tuto, victoire.
    - Le 1er appui sur 💡 ouvre `rappel` (gratuit). Les suivants appellent `hint` : ils coûtent une étoile en tout. `step` continue de monter : après le dernier indice, le type redonne le dernier.
    - `selfTest` appelle `verifie` sur chaque question.
-   - Exemple : `types/choix.js`. Une question : `{ id, type: 'choix', name, texte, choix: […], ok: <indice>, indices: […], rappel, pieges, fact }`. `pieges: { '<choix faux>': '<message>' }` explique une erreur. Les textes acceptent du HTML, sauf `fact`.
-   - Type `nombre` (`types/nombre.js`) : on tape la réponse sur un pavé, ou au clavier d'un ordinateur. Une question : `{ id, type: 'nombre', name, texte, rep, unite, irreductible, touches, indices, rappel, pieges, fact }`.
+   - Exemple : `types/choix.js`. Une question : `{ id, type: 'choix', name, texte, choix: […], ok: <indice>, indices: […], rappel, pieges, dessin, fact }`. `pieges: { '<choix faux>': '<message>' }` explique une erreur. Les textes acceptent du HTML, sauf `fact`.
+   - Type `nombre` (`types/nombre.js`) : on tape la réponse sur un pavé, ou au clavier d'un ordinateur. Une question : `{ id, type: 'nombre', name, texte, rep, unite, irreductible, touches, indices, rappel, pieges, dessin, coffre, fact }`.
      - `rep` : `'12'`, `'-3,5'` ou `'3/4'`. Toute écriture égale est acceptée ; avec `irreductible: true`, il faut la plus simple.
      - `touches: ',-/'` ajoute au pavé la virgule, le moins ou la barre de fraction. Chiffres seuls par défaut.
      - `pieges: { '<réponse fausse>': '<message>' }` : le message de la mascotte pour une erreur classique.
+   - `dessins.js` range les illustrations des types `choix` et `nombre`. `dessin: '<nom>'` montre la sienne entre l'énoncé et la réponse. `verifie` signale un nom inconnu.
+     - **Un dessin montre la situation et ne donne jamais la réponse** : ni résultat écrit, ni balance penchée, ni coffre différent des autres.
+     - La bonne réponse ajoute la classe `gagne` au dessin : elle lance l'animation de fin et montre ce qui porte `ds-apres`. La fenêtre de victoire reprend le dessin gagné.
+     - Les animations sont en CSS, dans `style.css` : elles s'arrêtent si l'appareil demande moins de mouvement.
    - `types/sentier.js` : `{ id, type: 'sentier', mode: 'placer' | 'calcul', name, texte, min, max, depart, pas, rep, indices, rappel, fact }`. Nombres entiers. `pas` est le déplacement signé : −2 − (−6) s'écrit `depart: -2, pas: 6`. Sans précision, le sentier va de −10 à 10 et le départ est 0.
    - `types/partage.js` : `{ id, type: 'partage', mode: 'montrer' | 'egale' | 'collection', name, texte, cible: '3/4', parts, indices, rappel, fact }`. `parts` est le nombre de parts à obtenir (`egale`, l'énoncé le fait deviner) ou de pièces (`collection`). Pour un coach : `.pt-moins`, `.pt-nombre`, `.pt-plus`, et `.pt-part`, qui a `aria-pressed="true"` quand elle est prise.
 2. **Une seule question bidon**, et vérifier toute la boucle : carte → île → exercice → victoire → pièces → boss → région suivante.

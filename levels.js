@@ -72,7 +72,7 @@
   ];
 
   const QUESTIONS = [
-    { id: 'nombres-5e-01', code: 'N01', type: 'choix', notion: 'comparer-decimaux', name: 'Le coffre le plus lourd',
+    { id: 'nombres-5e-01', code: 'N01', type: 'choix', notion: 'comparer-decimaux', name: 'Le coffre le plus lourd', dessin: 'deux-coffres',
       texte: 'Un coffre pèse 4,7 kg, un autre 4,65 kg. Lequel est le plus lourd ?',
       choix: ['celui de 4,7 kg', 'celui de 4,65 kg', 'ils pèsent pareil'], ok: 0,
       rappel: { t: '🔎 Comparer deux nombres décimaux', x: '<b>2,3 = 2,30</b>', h: [
@@ -81,7 +81,7 @@
         'Un zéro ajouté à la fin des décimales ne change pas le nombre.'] },
       indices: ['Écris les deux nombres avec deux chiffres après la virgule.', 'Les parties entières sont égales : compare les <b>dixièmes</b>.'],
       fact: 'En France, les décimaux s\'écrivent avec une virgule. Aux États-Unis, on met un point : 4.7 !' },
-    { id: 'nombres-5e-02', code: 'N02', type: 'choix', notion: 'double', name: 'Le double de rubis',
+    { id: 'nombres-5e-02', code: 'N02', type: 'choix', notion: 'double', name: 'Le double de rubis', dessin: 'deux-sacs',
       texte: 'Tu as 35 rubis dans ton sac. Tu en trouves encore autant dans la crique. Combien en as-tu maintenant ?',
       choix: ['37', '60', '70', '75'], ok: 2,
       rappel: { t: '✌️ Le double d\'un nombre', x: '<b>double de 14 = 14 + 14 = 28</b>', h: [
@@ -89,7 +89,7 @@
         'Astuce : on double les dizaines, puis les unités, et on ajoute.'] },
       indices: ['« Autant » veut dire : encore 35.', 'Double 30, double 5, puis ajoute les deux résultats.'],
       fact: 'Doubler, ça va vite : en partant de 1, dix doublements de suite donnent déjà 1 024 !' },
-    { id: 'nombres-5e-03', code: 'N03', type: 'choix', notion: 'completer-100', name: 'Les morceaux manquants',
+    { id: 'nombres-5e-03', code: 'N03', type: 'choix', notion: 'completer-100', name: 'Les morceaux manquants', dessin: 'carte-dechiree',
       texte: 'La carte au trésor compte 100 morceaux. Tu en as déjà 64. Combien en manque-t-il ?',
       choix: ['34', '36', '44', '46'], ok: 1,
       rappel: { t: '💯 Compléter jusqu\'à 100', x: '<b>82 → 90 → 100 : 8 + 10 = 18</b>', h: [
@@ -128,7 +128,7 @@
         'Ajouter un négatif, c\'est descendre.'] },
       indices: ['Pars du drapeau 🚩 et compte 5 crans vers le bas.', 'Après 3 crans, tu es à 0. Continue à descendre.'],
       fact: 'En Chine ancienne, on calculait avec des baguettes : rouges pour les nombres positifs, noires pour les négatifs.' },
-    { id: 'nombres-5e-08', code: 'N08', type: 'nombre', notion: 'additionner-relatifs', name: 'La plongée', rep: '-6,5', unite: 'm', touches: ',-',
+    { id: 'nombres-5e-08', code: 'N08', type: 'nombre', notion: 'additionner-relatifs', name: 'La plongée', dessin: 'plongee', rep: '-6,5', unite: 'm', touches: ',-',
       texte: `Tu nages à −2,5 m, puis tu descends encore de 4 m. Calcule ${calcul('−2,5 + (−4)')}.`,
       rappel: { t: '➕ Ajouter deux négatifs', x: calcul('−1,5 + (−3) = −4,5'), h: [
         'Ajouter un négatif, c\'est descendre.',
@@ -150,7 +150,7 @@
         'On remplace « − (−3) » par « + 3 ».'] },
       indices: ['Tu pars de −2. Soustraire −6, est-ce monter ou descendre ?', 'Cherche l\'opposé de −6, puis ajoute-le à −2.'],
       fact: 'Les signes + et − apparaissent en 1489 dans un livre imprimé en Allemagne, écrit par Johannes Widmann.' },
-    { id: 'nombres-5e-11', code: 'N11', type: 'nombre', notion: 'enchainer-relatifs', name: 'L\'ascenseur de la mine', rep: '-5', touches: '-',
+    { id: 'nombres-5e-11', code: 'N11', type: 'nombre', notion: 'enchainer-relatifs', name: 'L\'ascenseur de la mine', dessin: 'ascenseur', rep: '-5', touches: '-',
       texte: `L'ascenseur part du niveau −3, monte de 8, puis descend de 10. Calcule ${calcul('−3 + 8 − 10')}.`,
       rappel: { t: '🛗 Enchaîner + et −', x: calcul('−4 + 6 − 5 = 2 − 5 = −3'), h: [
         'Avec seulement des + et des −, on calcule de gauche à droite.',
@@ -182,7 +182,7 @@
         'Pour changer le nombre du bas, on multiplie le haut et le bas par le même nombre.'] },
       indices: ['Des sixièmes, ce sont des parts égales. Combien en faut-il pour faire un lingot entier ?', `Découpe en 6. ${calcul(`${fr(1, 3)} = ${fr(2, 6)}`)} : combien de sixièmes pour ${fr(2, 3)} ?`],
       fact: 'Avec des parts pareilles, on compare facilement 2/3 et 5/6 : 4 parts sur 6, c\'est moins que 5 parts sur 6. Donc 2/3 est plus petit que 5/6.' },
-    { id: 'nombres-5e-15', code: 'N15', type: 'choix', notion: 'comparer-fractions', name: 'La pesée de l\'or',
+    { id: 'nombres-5e-15', code: 'N15', type: 'choix', notion: 'comparer-fractions', name: 'La pesée de l\'or', dessin: 'pesee',
       texte: `Zoé a ${fr(3, 4)}\u00a0kg d'or et Léo ${fr(5, 8)}\u00a0kg. Qui en a le plus ?`,
       choix: ['Léo', 'Zoé', 'ils en ont autant'], ok: 1,
       rappel: { t: '⚖️ Comparer deux fractions', x: `<span>${calcul(`${fr(1, 3)} = ${fr(3, 9)}`)}, donc ${calcul(`${fr(1, 3)} &lt; ${fr(4, 9)}`)}</span>`, h: [
@@ -197,7 +197,7 @@
         'On écrit les fractions avec le même nombre en bas, puis on ajoute les nombres du haut.'] },
       indices: ['Découpe le lingot pour pouvoir montrer des quarts.', `Combien de quarts y a-t-il dans ${fr(1, 2)} ? Ajoute ensuite ${fr(1, 4)}.`],
       fact: 'En musique aussi on ajoute des fractions : une blanche dure la moitié d\'une ronde, et une noire en dure le quart.' },
-    { id: 'nombres-5e-17', code: 'N17', type: 'nombre', notion: 'additionner-fractions', name: 'Le chemin du phare', rep: '5/6', unite: 'km', touches: '/',
+    { id: 'nombres-5e-17', code: 'N17', type: 'nombre', notion: 'additionner-fractions', name: 'Le chemin du phare', dessin: 'phare', rep: '5/6', unite: 'km', touches: '/',
       texte: `Tu marches ${fr(2, 3)}\u00a0km, puis encore ${fr(1, 6)}\u00a0km. Quelle distance as-tu parcourue ?`,
       rappel: { t: '➕ Additionner des fractions', x: calcul(`${fr(1, 2)} + ${fr(3, 8)} = ${fr(4, 8)} + ${fr(3, 8)} = ${fr(7, 8)}`), h: [
         'On écrit d\'abord les fractions avec le même nombre en bas.',
@@ -205,7 +205,7 @@
       indices: ['Des tiers et des sixièmes : change les tiers en sixièmes.', `Trouve combien de sixièmes valent ${fr(2, 3)}, puis ajoute ${fr(1, 6)}.`],
       pieges: { '3/9': 'On n\'ajoute pas les nombres du bas : il faut d\'abord des parts de la même taille.', '3/6': `${fr(2, 3)}, ce n'est pas ${fr(2, 6)} : change aussi le nombre du haut.` },
       fact: 'Ajoute une moitié, puis un quart, puis un huitième, et ainsi de suite : tu t\'approches de 1 sans jamais l\'atteindre !' },
-    { id: 'nombres-5e-18', code: 'N18', type: 'nombre', notion: 'additionner-fractions', name: 'La corde coupée', rep: '3/8', unite: 'm', touches: '/',
+    { id: 'nombres-5e-18', code: 'N18', type: 'nombre', notion: 'additionner-fractions', name: 'La corde coupée', dessin: 'corde', rep: '3/8', unite: 'm', touches: '/',
       texte: `Ta corde mesure ${fr(7, 8)}\u00a0m. Tu coupes ${fr(1, 2)}\u00a0m : quelle longueur reste-t-il ?`,
       rappel: { t: '➖ Soustraire des fractions', x: calcul(`${fr(5, 6)} − ${fr(1, 3)} = ${fr(5, 6)} − ${fr(2, 6)} = ${fr(3, 6)}`), h: [
         'Comme pour l\'addition, il faut le même nombre en bas.',
@@ -215,7 +215,7 @@
       fact: 'En 1791, on a choisi la longueur du mètre ainsi : un dix-millionième du chemin entre le pôle Nord et l\'équateur.' },
 
     // opérations
-    { id: 'nombres-5e-19', code: 'N19', type: 'nombre', notion: 'priorites', name: 'Les achats du départ', rep: '23', unite: 'pièces',
+    { id: 'nombres-5e-19', code: 'N19', type: 'nombre', notion: 'priorites', name: 'Les achats du départ', dessin: 'achats', rep: '23', unite: 'pièces',
       texte: `Une carte coûte 3 pièces, une torche 5 pièces. Tu achètes une carte et 4 torches : calcule ${calcul('3 + 4 × 5')}.`,
       rappel: { t: '🥇 Les priorités', x: calcul('2 + 3 × 4 = 2 + 12 = 14'), h: [
         'Les × et les ÷ passent avant les + et les −.',
@@ -223,7 +223,7 @@
       indices: ['Quelle opération passe en premier : + ou × ?', 'Calcule d\'abord le prix des 4 torches.'],
       pieges: { '35': 'Tu as commencé par l\'addition. La <b>multiplication</b> passe avant !', '12': 'Entre 4 et 5, c\'est une <b>multiplication</b>.' },
       fact: 'La croix × pour multiplier apparaît en 1631 dans un livre du mathématicien anglais William Oughtred.' },
-    { id: 'nombres-5e-20', code: 'N20', type: 'nombre', notion: 'priorites', name: 'Le code du cadenas', rep: '10',
+    { id: 'nombres-5e-20', code: 'N20', type: 'nombre', notion: 'priorites', name: 'Le code du cadenas', coffre: true, rep: '10',
       texte: `Le code du cadenas est le résultat de ${calcul('(18 − 6) ÷ 2 + 4')}. Trouve-le.`,
       rappel: { t: '🥇 Avec des parenthèses', x: calcul('(9 − 3) × 2 + 1 = 6 × 2 + 1 = 13'), h: [
         'On calcule d\'abord entre parenthèses.',
@@ -231,7 +231,7 @@
       indices: ['Commence par les parenthèses.', 'Il reste une division et une addition : laquelle passe avant ?'],
       pieges: { '2': 'La <b>division</b> passe avant l\'addition.', '19': 'Commence par ce qui est entre <b>parenthèses</b>.' },
       fact: 'Le signe = date de 1557. Robert Recorde l\'a choisi car, pour lui, rien n\'est plus égal que deux traits parallèles.' },
-    { id: 'nombres-5e-21', code: 'N21', type: 'choix', notion: 'multiples-diviseurs', name: 'Le bon nombre de sacs',
+    { id: 'nombres-5e-21', code: 'N21', type: 'choix', notion: 'multiples-diviseurs', name: 'Le bon nombre de sacs', dessin: 'rubis-sacs',
       texte: 'Tu ranges 36 rubis dans des sacs, avec autant de rubis dans chaque sac et sans reste. Combien de sacs prends-tu ?',
       choix: ['5 sacs', '8 sacs', '9 sacs', '10 sacs'], ok: 2,
       pieges: { '5 sacs': '5 × 7 = 35 : il <b>reste</b> 1 rubis.', '8 sacs': '8 × 4 = 32 : il <b>reste</b> 4 rubis.', '10 sacs': '10 × 3 = 30 : il <b>reste</b> 6 rubis.' },
@@ -240,7 +240,7 @@
         'Pour le trouver, on cherche dans les tables de multiplication.'] },
       indices: ['Cherche 36 dans la table de chaque nombre.', '36 est dans une seule de ces quatre tables.'],
       fact: '60 a 12 diviseurs. C\'est pratique : une heure se partage en 2, 3, 4, 5 ou 6 parts égales, sans couper une minute.' },
-    { id: 'nombres-5e-22', code: 'N22', type: 'choix', notion: 'criteres-3-9', name: 'Le bon coffre',
+    { id: 'nombres-5e-22', code: 'N22', type: 'choix', notion: 'criteres-3-9', name: 'Le bon coffre', dessin: 'quatre-coffres',
       texte: 'Le numéro du bon coffre est divisible par <b>9</b>. Lequel est-ce ?',
       choix: ['412', '528', '734', '621'], ok: 3,
       pieges: { '528': '5 + 2 + 8 = 15. C\'est divisible par 3, mais il faut <b>9</b>.' },
@@ -252,7 +252,7 @@
       fact: 'Un nombre divisible par 9 l\'est toujours par 3. L\'inverse est faux : 12 est divisible par 3, mais pas par 9.' },
 
     // carrés et cubes
-    { id: 'nombres-5e-23', code: 'N23', type: 'choix', notion: 'carres-cubes', name: 'Le cube d\'or',
+    { id: 'nombres-5e-23', code: 'N23', type: 'choix', notion: 'carres-cubes', name: 'Le cube d\'or', dessin: 'cube-or',
       texte: 'Un grand cube est fait de <b>4³</b> petits cubes en or. Comment calcule-t-on 4³ ?',
       choix: ['4 × 3', '4 + 4 + 4', '4 × 4 × 4', '3 × 3 × 3 × 3'], ok: 2,
       rappel: { t: '🧊 Carrés et cubes', x: `${calcul('7² = 7 × 7')}<span>7² se lit « 7 au carré »</span>`, h: [
@@ -260,7 +260,7 @@
         'Avec un petit 3, on lit « au cube ».'] },
       indices: ['4³ se lit « 4 au cube ».', 'Le petit 3 dit combien de fois écrire 4. Avec quelle opération ?'],
       fact: 'Un Rubik\'s Cube semble fait de 3³ = 27 petits cubes. On n\'en voit que 26 : au centre se cache le mécanisme.' },
-    { id: 'nombres-5e-24', code: 'N24', type: 'nombre', notion: 'carres-cubes', name: 'Le dernier code', rep: '19',
+    { id: 'nombres-5e-24', code: 'N24', type: 'nombre', notion: 'carres-cubes', name: 'Le dernier code', coffre: true, rep: '19',
       texte: `Le dernier coffre de la crique s'ouvre avec le résultat de ${calcul('2 × 3² + 1')}. Trouve-le.`,
       rappel: { t: '🧊 Un carré dans un calcul', x: calcul('3 × 2² + 5 = 3 × 4 + 5 = 17'), h: [
         'On calcule d\'abord les carrés et les cubes.',
@@ -275,7 +275,7 @@
      Une île sans question reste sous les nuages. */
   const ISLANDS = [
     { id: 'nombres', name: 'La Crique des Nombres', short: 'Nombres', emoji: '💎', color: '#f0587a', land: '#a8dc7c', bossTime: 120,
-      about: 'Relatifs, fractions et puissances, au bord de l\'eau et des rubis.',
+      about: 'Relatifs, fractions et puissances, dans une crique de pirates.',
       stages: { '5e': [
         'nombres-5e-01', 'nombres-5e-02', 'nombres-5e-03',
         'nombres-5e-04', 'nombres-5e-05', 'nombres-5e-06', 'nombres-5e-07', 'nombres-5e-08', 'nombres-5e-09', 'nombres-5e-10', 'nombres-5e-11',
@@ -283,14 +283,14 @@
         'nombres-5e-19', 'nombres-5e-20', 'nombres-5e-21', 'nombres-5e-22',
         'nombres-5e-23', 'nombres-5e-24',
       ] } },
-    { id: 'lettres', name: 'La Jungle des Lettres', short: 'Lettres', emoji: '🌴', color: '#1f9d5a', land: '#7ccf6d', bossTime: 120, after: 'nombres-5e',
-      about: 'Des lettres se cachent dans les calculs, sous les feuilles d\'émeraude.', stages: {} },
-    { id: 'proportions', name: 'La Baie des Proportions', short: 'Proportions', emoji: '🌊', color: '#2f86e0', land: '#a5e0b8', bossTime: 120, after: 'nombres-5e',
-      about: 'Pourcentages, vitesses et graphiques, entre les vagues et les saphirs.', stages: {} },
-    { id: 'formes', name: 'Le Temple des Formes', short: 'Formes', emoji: '🏛️', color: '#8a7bd0', land: '#c9dba0', bossTime: 120, after: 'lettres-5e',
-      about: 'Angles, triangles et volumes, autour d\'un temple en diamant.', stages: {} },
-    { id: 'hasard', name: 'La Grotte du Hasard', short: 'Hasard', emoji: '🍀', color: '#a55fe0', land: '#8fd48a', bossTime: 120, after: 'proportions-5e',
-      about: 'Moyennes et probabilités, parmi les trèfles et les améthystes.', stages: {} },
+    { id: 'lettres', name: 'Les Ruines des Lettres', short: 'Lettres', emoji: '🗿', color: '#1f9d5a', land: '#7ccf6d', bossTime: 120, after: 'nombres-5e',
+      about: 'Des lettres gravées dans la pierre cachent des nombres.', stages: {} },
+    { id: 'proportions', name: 'Le Marché des Proportions', short: 'Proportions', emoji: '⚖️', color: '#2f86e0', land: '#a5e0b8', bossTime: 120, after: 'nombres-5e',
+      about: 'Prix, pourcentages et graphiques, entre les étals.', stages: {} },
+    { id: 'formes', name: 'Les Pyramides des Formes', short: 'Formes', emoji: '📐', color: '#8a7bd0', land: '#efd592', bossTime: 120, after: 'lettres-5e',
+      about: 'Angles, triangles et volumes, au pied des pyramides.', stages: {} },
+    { id: 'hasard', name: 'La Fête du Hasard', short: 'Hasard', emoji: '🎡', color: '#a55fe0', land: '#8fd48a', bossTime: 120, after: 'proportions-5e',
+      about: 'Moyennes et probabilités, entre la grande roue et les dés.', stages: {} },
     { id: 'algo', name: 'Le Phare des Algorithmes', short: 'Algorithmes', emoji: '🗼', color: '#e8892b', land: '#cfe09a', bossTime: 120, after: 'hasard-5e',
       about: 'Des blocs à remettre dans l\'ordre pour rallumer le phare.', stages: {} },
   ];
