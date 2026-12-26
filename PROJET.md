@@ -12,7 +12,7 @@ La clé de sauvegarde (`calculiles.v1`) et le nom du cache hors-ligne (`calculil
 - **Chasse au trésor**, exploration d'un archipel. Pas de forbans ni de sabres.
 - Style **kawaii** : or, bijoux, pierres précieuses, couleurs douces, animations rebondies.
 - La joueuse est une petite exploratrice. Chaque île cache un trésor ; chaque exercice réussi révèle un **morceau de la carte au trésor**.
-- **Boss** de chaque île = un **coffre à cadenas à code** : la bonne réponse est la combinaison ; le coffre s'ouvre et libère des pierres précieuses.
+- **Boss** de chaque île = un **coffre à digicode** : la bonne réponse est le code ; le coffre s'ouvre et libère des pierres précieuses.
 
 ### Mascotte
 **Pépite**, une petite pépite d'or, toute bosselée, avec des yeux et des joues roses.
@@ -92,7 +92,7 @@ L'accueil demande le prénom, pas la classe : tout le monde commence en 5e.
 - **Coordonnées** : placer le « X » du trésor sur la carte.
 - **Calcul mental** : le chrono du boss.
 - **Premières fractions** : guidage pas à pas (comme la 1re fabrication d'atome d'ArchiPerles).
-- **Boss** : entrer la combinaison du cadenas avant la fin du chrono.
+- **Boss** : taper le code du coffre avant la fin du chrono.
 
 ---
 
@@ -127,7 +127,8 @@ Dans `game.js`, sauf mention :
 - Chaque question a un `code` court, une lettre et deux chiffres, affiché en haut de l'écran pour la nommer dans un signalement. La lettre est celle de l'île (N, L, P, F, H, A). Les défis prennent D, un code par recette. Un code est permanent et jamais réutilisé.
 - Une île s'ouvre quand l'étape `after` est finie. Une île sans question reste sous les nuages, même avec `?all`.
 - Le boss est la dernière question de l'étape 3e. Une île sans étape 3e n'a pas de boss.
-- Un boss est une question `nombre` dont la réponse est un entier positif : `selfTest` signale les autres. `types/nombre.js` l'habille en coffre à cadenas, avec une molette par chiffre. Le pavé n'a alors ni virgule, ni moins, ni barre de fraction.
+- Un boss est une question `nombre` dont la réponse est un entier positif : `selfTest` signale les autres. `types/nombre.js` montre un coffre et un digicode, avec une case par chiffre à l'écran et un voyant : rouge si le code est faux, vert s'il est bon. Le digicode n'a que des chiffres.
+- `coffre: true` donne le même coffre à une question `nombre` ordinaire : ni chrono, ni diadème, ni 👑 sur le chemin.
 - Le total affiché ne compte que les questions qui existent.
 - Une notion : `{ id, ile, nom, coupe, teinte, fiche, exemple }`. Son id est permanent. La fiche tient en deux ou trois phrases, avec un exemple résolu. Chaque question porte `notion: '<id>'`.
 - Quand toutes les questions d'une notion sont réussies, sa pierre est notée dans `save.collection`. L'écrin écrit le nom de la notion sous la pierre. Elle ne se perd jamais, même si la notion reçoit d'autres questions.
@@ -169,11 +170,15 @@ Dans `game.js`, sauf mention :
    - Le moteur garde ce qui est commun : erreurs, sons, étoiles, boss, sauvegarde, tuto, victoire.
    - Le 1er appui sur 💡 ouvre `rappel` (gratuit). Les suivants appellent `hint` : ils coûtent une étoile en tout. `step` continue de monter : après le dernier indice, le type redonne le dernier.
    - `selfTest` appelle `verifie` sur chaque question.
-   - Exemple : `types/choix.js`. Une question : `{ id, type: 'choix', name, texte, choix: […], ok: <indice>, indices: […], rappel, pieges, fact }`. `pieges: { '<choix faux>': '<message>' }` explique une erreur. Les textes acceptent du HTML, sauf `fact`.
-   - Type `nombre` (`types/nombre.js`) : on tape la réponse sur un pavé, ou au clavier d'un ordinateur. Une question : `{ id, type: 'nombre', name, texte, rep, unite, irreductible, touches, indices, rappel, pieges, fact }`.
+   - Exemple : `types/choix.js`. Une question : `{ id, type: 'choix', name, texte, choix: […], ok: <indice>, indices: […], rappel, pieges, dessin, fact }`. `pieges: { '<choix faux>': '<message>' }` explique une erreur. Les textes acceptent du HTML, sauf `fact`.
+   - Type `nombre` (`types/nombre.js`) : on tape la réponse sur un pavé, ou au clavier d'un ordinateur. Une question : `{ id, type: 'nombre', name, texte, rep, unite, irreductible, touches, indices, rappel, pieges, dessin, coffre, fact }`.
      - `rep` : `'12'`, `'-3,5'` ou `'3/4'`. Toute écriture égale est acceptée ; avec `irreductible: true`, il faut la plus simple.
      - `touches: ',-/'` ajoute au pavé la virgule, le moins ou la barre de fraction. Chiffres seuls par défaut.
      - `pieges: { '<réponse fausse>': '<message>' }` : le message de la mascotte pour une erreur classique.
+   - `dessins.js` range les illustrations des types `choix` et `nombre`. `dessin: '<nom>'` montre la sienne entre l'énoncé et la réponse. `verifie` signale un nom inconnu.
+     - **Un dessin montre la situation et ne donne jamais la réponse** : ni résultat écrit, ni balance penchée, ni coffre différent des autres.
+     - La bonne réponse ajoute la classe `gagne` au dessin : elle lance l'animation de fin et montre ce qui porte `ds-apres`. La fenêtre de victoire reprend le dessin gagné.
+     - Les animations sont en CSS, dans `style.css` : elles s'arrêtent si l'appareil demande moins de mouvement.
    - `types/sentier.js` : `{ id, type: 'sentier', mode: 'placer' | 'calcul', name, texte, min, max, depart, pas, rep, indices, rappel, fact }`. Nombres entiers. `pas` est le déplacement signé : −2 − (−6) s'écrit `depart: -2, pas: 6`. Sans précision, le sentier va de −10 à 10 et le départ est 0.
    - `types/partage.js` : `{ id, type: 'partage', mode: 'montrer' | 'egale' | 'collection', name, texte, cible: '3/4', parts, indices, rappel, fact }`. `parts` est le nombre de parts à obtenir (`egale`, l'énoncé le fait deviner) ou de pièces (`collection`). Pour un coach : `.pt-moins`, `.pt-nombre`, `.pt-plus`, et `.pt-part`, qui a `aria-pressed="true"` quand elle est prise.
 2. **Une seule question bidon**, et vérifier toute la boucle : carte → île → exercice → victoire → pièces → boss → région suivante.
