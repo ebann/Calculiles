@@ -299,6 +299,8 @@
   const LEVELS = [];
   ISLANDS.forEach(isl => {
     isl.levels = [];
+    // d'où part la route de l'île, même quand l'étape « after » n'est pas encore écrite
+    if (isl.after) isl.from = isl.after.split('-')[0];
     Object.entries(STAGES).forEach(([classe, [icon, title]]) => {
       const questions = (isl.stages[classe] || []).map(id => QUESTIONS.find(q => q.id === id) || console.error('Question absente : ' + id)).filter(Boolean);
       if (!questions.length) return;
