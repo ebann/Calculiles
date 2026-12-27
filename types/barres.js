@@ -91,9 +91,9 @@ window.TYPES.barres = ({ $, $$, Sound, shake, etat }) => {
     if (!regle(q)) return (q.pieges || {})[q.categories[ici]] || 'Pas celle-là\u00a0! Suis la ligne jusqu\'à l\'axe.';
     const total = somme(hauteurs.map(n => n * q.pas)), voulu = somme(q.rep), k = hauteurs.findIndex((n, i) => n !== voulues[i]);
     if (total !== voulu) return q.unite
-      ? `Tes barres font ${barres.avecUnite(q, total)}, et il faut ${barres.avecUnite(q, voulu)} en tout.`
-      : `Tes barres font ${barres.avecUnite(q, total)} en tout, et il en faut ${barres.avecUnite(q, voulu)}.`;
-    return `Le total est bon\u00a0! Mais la barre «\u00a0${texteNom(q, k)}\u00a0» est trop ${hauteurs[k] > voulues[k] ? 'haute' : 'basse'}.`;
+      ? `Tes barres font ${barres.avecUnite(q, total)}. Il faut ${barres.avecUnite(q, voulu)} en tout.`
+      : `Tes barres font ${barres.avecUnite(q, total)} en tout. Il faut ${barres.avecUnite(q, voulu)}.`;
+    return `Bon total\u00a0! «\u00a0${texteNom(q, k)}\u00a0»\u00a0: barre trop ${hauteurs[k] > voulues[k] ? 'haute' : 'basse'}.`;
   }
 
   return {

@@ -20,6 +20,19 @@
 .dessin .ds-cote { transform-box: view-box; transform-origin: 0 0; animation: dsCote 1.6s linear infinite; }
 .dessin .ds-envers { opacity: 0; animation-delay: -.8s; }
 
+.dessin .ds-rejoint { transform: translate(var(--x), var(--y)) scale(var(--s)); }
+.dessin .ds-depasse, .dessin .ds-bond { opacity: 0; }
+.dessin .ds-tour-lent { transform-box: view-box; transform-origin: var(--o); animation: dsTourneRond 24s linear infinite; }
+/* un tube de verre remplace le contour de la barre, sauf si elle est fausse */
+.ba-barre:not(.fausse, .choisie):has(.ds-tubes-billes) .ba-bord { stroke: none; }
+/* le nombre se met au-dessus de la barre, pour ne pas cacher le dernier lot */
+.barres:has(.ds-bassin-peche, .ds-jetons-lances, .ds-tubes-billes) .ba-valeur { translate: 0 -11px; }
+
+.gagne .ds-rejoint { animation: dsRejoint .6s calc(.15s + var(--k) * 70ms) ease-in-out both; }
+.gagne .ds-depasse { animation: dsDepasse .45s .7s ease-in-out 4 alternate both; }
+.gagne .ds-boite-tombe { animation: dsBoiteTombe .6s calc(var(--k) * 40ms) ease-in both; }
+.gagne .ds-verse { animation: dsVerse .8s calc(.2s + var(--k) * .3s) ease-in-out both; }
+.gagne .ds-bond { animation: dsBond .7s calc(.2s + var(--k) * .3s) ease-in-out both; }
 .gagne .ds-range { animation: dsRange .8s .3s ease-in-out both; }
 .gagne .ds-creve { animation: dsClignote .5s 2s ease-in-out 3; }
 .gagne .ds-eventail { opacity: 1; animation: dsEventail 1.2s .3s cubic-bezier(.45, .1, .3, 1) both; }
@@ -45,6 +58,11 @@
 @keyframes dsHesiteRoue { from, to { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
 @keyframes dsLanceJeton { from, to { transform: translateY(6px); } 50% { transform: translateY(-7px); } }
 @keyframes dsCote { 0% { transform: none; opacity: 1; } 25% { transform: scaleY(.04); opacity: 1; } 25.1%, 74.9% { transform: scaleY(.04); opacity: 0; } 75% { transform: scaleY(.04); opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes dsRejoint { 45% { transform: translate(calc(var(--x) * .55), calc(var(--y) * .55 - 22px)) scale(var(--s)); } to { transform: none; } }
+@keyframes dsDepasse { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dsBoiteTombe { 30% { opacity: 1; } to { opacity: 0; transform: translate(var(--x), 26px) rotate(130deg); } }
+@keyframes dsVerse { 80% { opacity: 1; } to { opacity: 0; transform: translate(var(--x), var(--y)) scale(.35); } }
+@keyframes dsBond { from { opacity: 1; transform: translate(var(--x), var(--y)); } 50% { transform: translate(calc(var(--x) / 2), calc(var(--y) - 30px)); } to { opacity: 1; transform: none; } }
 @keyframes dsRange { to { transform: translate(var(--x), var(--y)) scale(var(--s)); } }
 @keyframes dsClignote { 50% { opacity: .1; } }
 @keyframes dsEventail { to { stroke-dasharray: 120 360; } }

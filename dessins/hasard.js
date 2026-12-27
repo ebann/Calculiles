@@ -60,6 +60,18 @@
   const SOLEIL = jeton('#e39a12', '#ffe88f', `<path d="${suite(8, k => `M${vers([0, 0], 9, k * 45).map(n1).join(' ')}L${vers([0, 0], 13, k * 45).map(n1).join(' ')}`)}" stroke="#ff8c2e" stroke-width="2.8" stroke-linecap="round"/><circle r="6.8" fill="#ff8c2e"/>`);
   const LUNE = jeton('#6d7fd6', '#dfe5ff', '<path d="M4 -11A11.5 11.5 0 1 0 11 5A9.5 9.5 0 0 1 4 -11Z" fill="#5a4aa8"/>');
 
+  // par : combien de billes par rangée, une fois rangées
+  const sacDeBilles = (r, billes, par) => {
+    const T = { R: '#e8344a', B: '#2f7de0', V: '#1f9d5a' }, S = 'RBV', vus = { R: 0, B: 0, V: 0 };
+    const place = k => k < 4 ? [130 + k * 20, 67] : k < 7 ? [140 + (k - 4) * 20, 50] : [140 + (k - 7) * 20, 32];
+    return ['', `<rect x="4" y="3" width="312" height="78" rx="14" fill="#efe3ff"/><path d="M4 70H316V67Q316 81 302 81H18Q4 81 4 67Z" fill="#a9dc8f"/>${enfant(28, 78, 1.1, '#17a398', '#8a4a2b')}
+      ${avant(`${ballon(276, 32, 12, ROSE, 0, 34)}${ballon(252, 44, 9, OR, 2, 26)}<path d="M138 12Q134 20 124 26Q104 44 110 66Q113 79 128 79H192Q207 79 210 66Q216 44 196 26Q186 20 182 12Z" fill="#fff" fill-opacity=".7" stroke="${VIOLET}" stroke-width="2.5" stroke-linejoin="round"/><path d="M134 18H186" stroke="${OR}" stroke-width="4" stroke-linecap="round"/><path d="M186 18q10 2 8 12" stroke="${OR}" stroke-width="3" fill="none" stroke-linecap="round"/>`)}
+      ${[...billes].map((c, k) => {
+        const n = vus[c]++, total = billes.split(c).length - 1, rang = n / par | 0, l = Math.min(par, total - rang * par), x = r.px(S.indexOf(c)) + (n % par - (l - 1) / 2) * 20, y = 67 - rang * 20, [a, b] = place(k);
+        return `<g class="ds-rejoint" style="--k:${k};--x:${n1(a - x)}px;--y:${b - y}px;--s:1"><circle cx="${n1(x)}" cy="${y}" r="9.3" fill="${T[c]}" stroke="${E}" stroke-width="1.4"/><path d="M${n1(x - 6)} ${y - 3}a6.5 6.5 0 0 1 4 -3.6" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".85"/>${txt(n1(x), y + 4.6, c, 12.5, '#fff')}</g>`;
+      }).join('')}`];
+  };
+
   Object.assign(table, {
     'page-tachee': [116, () => {
       const X = [10, 78, 128, 178, 254, 310], C = X.slice(1).map((v, k) => (X[k] + v) / 2), T = [['Manège', 'Roue', 'Train', 'Carrousel', 'Total'], ['Enfants', '9', '13', '', '30']];
@@ -184,5 +196,86 @@
         ${pose(2, `<g transform="translate(84 58)">${SOLEIL}</g>${frac(120, 58, 1, 2, 17, '#fff')}`)}${pose(8, `<g transform="translate(202 58)">${LUNE}</g>${frac(238, 58, 1, 2, 17, '#fff')}`)}
         <rect x="14" y="102" width="292" height="29" rx="14" fill="#fff" fill-opacity=".16"/>${[...L].map((c, k) => en(33 + k * 28.2, 116.5, .58, c === 'S' ? SOLEIL : LUNE)).join('')}`;
     }, 'Les dix derniers lancers : sept soleils et trois lunes.'],
+
+    /* ---------- les décors des diagrammes en barres : r est le repère du diagramme (window.barres.repere) ---------- */
+
+    // un cube par visiteur, donc deux par graduation ; à la fin, une guirlande va de la barre à l'axe et le stand s'allume
+    'tours-de-cubes': [48, (r, q) => {
+      const C = [VIOLET, '#ff9a4d', BLEU, '#ff8fbd'], l = r.large / 2, x = k => r.px(k), y = r.py(r.valeurs[q.rep]);
+      const EMBLEMES = [`${suite(6, k => { const [a, b] = vers([0, 0], 9, k * 60).map(n1); return `<path d="M0 0L${a} ${b}" stroke="${E}" stroke-width="1.2"/><circle cx="${a}" cy="${b}" r="2.8" fill="${COULEURS[k % 5]}" stroke="${E}" stroke-width=".7"/>`; })}<circle r="2" fill="${OR}"/>`, en(0, 0, .46, face(5)),
+        [[-7, 4, ROUGE], [7, 4, VERT], [0, -5, BLEU]].map(([a, b, c]) => `<circle cx="${a}" cy="${b}" r="6" fill="${c}" stroke="${E}" stroke-width="1"/><circle cx="${a - 2}" cy="${b - 2}" r="1.6" fill="#fff"/>`).join(''), [[11, ROUGE], [7.5, '#fff'], [4, ROUGE]].map(([a, c]) => `<circle r="${a}" fill="${c}" stroke="${E}" stroke-width=".8"/>`).join('')];
+      const stand = (k, fond) => `<rect x="${n1(x(k) - 27)}" y="12" width="54" height="34" fill="${fond}" stroke="${E}" stroke-width="1.5"/>`;
+      return { dessous: `${EMBLEMES.map((t, k) => `${stand(k, '#f4eaff')}${k === q.rep ? pose(18, stand(k, '#ffe873')) : ''}${en(x(k), 32, 1, k ? t : `<g class="ds-grande-roue">${t}</g>`)}${store(n1(x(k) - 30), 4, 60, 8, 8, C[k])}`).join('')}<path d="M${r.gauche} 46H${r.droite}" stroke="#8fc97a" stroke-width="3" stroke-linecap="round"/>`,
+        dessus: suite(7, k => { const a = n1(x(q.rep) - r.large / 2 - 5 - k * (x(q.rep) - r.large / 2 - 5 - r.gauche) / 6); return pose(2 + k * 2, `<circle cx="${a}" cy="${n1(y)}" r="6.5" fill="${COULEURS[k % 5]}" opacity=".35"/><circle cx="${a}" cy="${n1(y)}" r="4" fill="${COULEURS[k % 5]}" stroke="${E}" stroke-width="1"/>`); }),
+        barres: k => suite((r.graduations.length - 1) * 2, i => { const a = n1(x(k) - l + i % 2 * l), b = n1(r.haut + (i >> 1) * r.pas), h = n1(r.pas); return `<rect x="${a}" y="${b}" width="${n1(l)}" height="${h}" rx="2.5" fill="${C[k]}" stroke="${E}" stroke-width="1"/><path d="M${n1(a + 4)} ${n1(b + 4.5)}h${n1(l - 9)}" stroke="#fff" stroke-width="2.4" opacity=".65" stroke-linecap="round"/>`; }) };
+    }],
+
+    // cinq personnes par rangée : une rangée par graduation ; à la fin, ce qui dépasse clignote
+    'files-attente': [0, r => {
+      const H = [BLEU, ROSE, OR, VERT, VIOLET], T = ['#6b3d1c', '#f0b429', '#3a1d2a', '#b5562b'], [a, b] = r.valeurs, p = r.large / 5, g = r.px(0) - r.large / 2, ya = n1(r.py(a)), yb = n1(r.py(b));
+      return { barres: k => `<rect x="${n1(r.px(k) - r.large / 2)}" y="${r.haut}" width="${n1(r.large)}" height="${n1(r.bas - r.haut)}" fill="${k ? '#fff0dc' : '#f0e6ff'}"/>${suite((r.graduations.length - 1) * 5, i => {
+        const x = n1(r.px(k) - r.large / 2 + (i % 5 + .5) * p), y = n1(r.haut + ((i / 5 | 0) + 1) * r.pas - .8), n = i * 7 + k * 3 + (i / 5 | 0);
+        return `<path d="M${n1(x - 3.8)} ${y}v-3a3.8 3.8 0 0 1 7.6 0v3Z" fill="${H[n % 5]}"/><circle cx="${x}" cy="${n1(y - 9.3)}" r="3.4" fill="#ffdcb8"/><path d="M${n1(x - 3.6)} ${n1(y - 9.2)}a3.6 3.6 0 0 1 7.2 0q-3.6 -2.4 -7.2 0Z" fill="${T[n % 4]}"/>`;
+      })}`,
+      dessus: `${pose(2, `<path d="M${n1(r.px(1))} ${yb}H${n1(g)}" stroke="#c2255c" stroke-width="2.5" stroke-dasharray="6 4"/>`)}<g class="ds-depasse"><rect x="${n1(g)}" y="${ya}" width="${n1(r.large)}" height="${n1(yb - ya)}" fill="${OR}" fill-opacity=".55" stroke="#c2255c" stroke-width="2.5"/></g>${pose(12, `<path d="M${n1(g + r.large + 7)} ${n1(ya + 2)}h7V${n1(yb - 2)}h-7" stroke="#c2255c" stroke-width="2.5" fill="none" stroke-linejoin="round"/>${txt(n1(g + r.large + 34), n1((ya + yb) / 2 + 6), '15', 18, '#c2255c')}`)}` };
+    }],
+
+    // à la fin, chaque lot saute du bassin sur sa barre
+    'bassin-peche': [74, r => {
+      const L = [0, 1, 0, 2, 0, 1, 0, 1, 2, 1, 0, 0], S = ['🧸', '🎈', '🪀'], vus = [0, 0, 0];
+      return { dessous: `<rect x="4" y="3" width="312" height="68" rx="20" fill="#7d8fe0" stroke="${E}" stroke-width="2"/><rect x="10" y="9" width="300" height="56" rx="15" fill="#8fd9f5"/>${[[22, 34], [128, 36], [232, 34], [70, 61], [180, 62], [262, 61]].map(([x, y], k) => `<path class="ds-vague" style="animation-delay:${-k * .5}s" d="M${x} ${y}q6 -5 12 0t12 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>`).join('')}${suite(18, k => `<circle class="ds-ampoule" style="--k:${k}" cx="${20 + k * 16.5}" cy="68" r="1.8" fill="${k % 2 ? OR : '#fff'}"/>`)}`,
+        barres: k => `<rect x="${n1(r.px(k) - r.large / 2)}" y="${r.haut}" width="${n1(r.large)}" height="${n1(r.bas - r.haut)}" fill="${['#eadcff', '#ffe3c4', '#cdf1f4'][k]}"/>`,
+        dessus: L.map((l, k) => {
+          const n = vus[l]++, x = r.px(l), y = (r.ys[n] + r.ys[n + 1]) / 2;
+          return `<g class="ds-rejoint" style="--k:${k};--x:${n1(37 + k % 6 * 49 - x)}px;--y:${n1((k < 6 ? 23 : 50) - y)}px;--s:1.5"><g class="ds-flotte" style="--k:${k}">${txt(n1(x), n1(y + 5.3), S[l], 15)}</g></g>`;
+        }).join('') };
+    }, 'Les lots flottent dans un bassin : ours, ballon, ours, yoyo, ours, ballon, ours, ballon, yoyo, ballon, ours, ours'],
+
+    // cinq balles sur les boites, trois sur le mur, deux par terre ; à la fin, elles forment une jauge de 100 %
+    'chamboule-tout': [80, () => {
+      const B = [[139, 60], [167, 57], [148, 40], [162, 39], [155, 21], [246, 24], [282, 36], [258, 52], [84, 70], [206, 70]], F = [['#a78bfa', 5, '50'], ['#ffab5c', 3, '30'], ['#4cc9d6', 2, '20']], X = 20, p = 28;
+      const boite = (x, y, k) => `<g class="ds-boite-tombe" style="--k:${k};--x:${[-26, 8, 30, -18, 24, -6][k]}px"><rect x="${x - 8}" y="${y - 17}" width="16" height="17" rx="2" fill="${COULEURS[k % 5]}" stroke="${E}" stroke-width="1.3"/><path d="M${x - 8} ${y - 11}h16M${x - 8} ${y - 6}h16" stroke="#fff" stroke-width="2"/></g>`;
+      let d = 0;
+      return `<rect x="4" y="3" width="312" height="74" rx="14" fill="#efe3ff"/><path d="M4 66H316V63Q316 77 302 77H18Q4 77 4 63Z" fill="#a9dc8f"/>
+        ${avant(`<path d="M226 12H306V66H226Z" fill="#e8b58a" stroke="${E}" stroke-width="1.8"/><path d="M226 25H306M226 39H306M226 53H306M246 12V25M280 12V25M236 25V39M266 25V39M294 25V39M250 39V53M282 39V53M236 53V66M266 53V66M296 53V66" stroke="#b8763a" stroke-width="1.4"/><path d="M122 66H188V71H122Z" fill="${BOIS}" stroke="${E}" stroke-width="1.5"/>${enfant(34, 71, 1.05, ROSE, '#8a4a2b', true)}`)}
+        ${[[137, 66], [155, 66], [173, 66], [146, 49], [164, 49], [155, 32]].map(([x, y], k) => boite(x, y, k)).join('')}
+        ${F.map(([c, n, t], k) => { const g = X + d * p; d += n; return pose(12 + k * 4, `<rect x="${g}" y="22" width="${n * p}" height="28" fill="${c}" stroke="${E}" stroke-width="1.5"/>${txt(g + n * p / 2, 66, `${t}\u00a0%`, 14)}`); }).join('')}${pose(26, txt(160, 17, '10 balles : 100\u00a0%', 13))}
+        ${B.map(([x, y], k) => `<g class="ds-rejoint" style="--k:${k};--x:${x - X - p / 2 - k * p}px;--y:${y - 36}px;--s:.68"><circle cx="${X + p / 2 + k * p}" cy="36" r="10" fill="#ff5a7a" stroke="${E}" stroke-width="1.8"/><path d="M${X + p / 2 + k * p - 6} 33a7 7 0 0 1 6 -4" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>`).join('')}`;
+    }],
+
+    // un disque coupé par deux diamètres : une moitié et deux quarts ; à la fin, chaque part se vide dans sa barre
+    'roue-partagee': [100, r => {
+      const O = [160, 50], R = 41, P = [[0, 180, '#a78bfa', 'Roue', 181, 55], [180, 270, '#ffab5c', 'Dés', 142, 72], [270, 360, '#4cc9d6', 'Billes', 141, 39]];
+      return ['', `<path d="M160 50L122 98M160 50L198 98" stroke="${BOIS}" stroke-width="6" stroke-linecap="round"/>${ballon(286, 34, 13, ROSE, 0, 42)}${ballon(262, 52, 10, OR, 2, 30)}${[[24, BLEU, '#6b3d1c'], [44, ROSE, '#f0b429', true], [64, VERT, '#3a1d2a']].map(([x, c, t, n]) => enfant(x + 4, 92, .85, c, t, n)).join('')}${etiquette(48, 38, '40 visiteurs', 86)}
+        <g class="ds-tour-lent" style="--o:${O[0]}px ${O[1]}px"><circle cx="${O[0]}" cy="${O[1]}" r="${R + 3}" fill="none" stroke="${PRUNE}" stroke-width="3"/>${suite(12, k => { const [x, y] = vers(O, R + 3, k * 30).map(n1); return `<circle cx="${x}" cy="${y}" r="4.4" fill="${COULEURS[k % 5]}" stroke="${E}" stroke-width="1"/>`; })}</g>
+        <circle cx="${O[0]}" cy="${O[1]}" r="${R}" fill="#fff"/>${P.map(([a, b, c]) => `<g opacity=".4">${secteur(O, R, a, b, c)}</g>`).join('')}
+        ${P.map(([a, b, c], k) => { const m = vers(O, R / 2, (a + b) / 2); return `<g class="ds-verse" style="--k:${k};--x:${n1(r.px(k) - m[0])}px;--y:${n1(r.py(r.valeurs[k] / 2) - m[1])}px">${secteur(O, R, a, b, c)}</g>`; }).join('')}
+        <path d="M${O[0]} ${O[1] - R}V${O[1] + R}M${O[0] - R} ${O[1]}H${O[0] + R}" stroke="${E}" stroke-width="1.6" stroke-dasharray="4 3.5"/><circle cx="${O[0]}" cy="${O[1]}" r="${R}" fill="none" stroke="${E}" stroke-width="2"/><rect x="163" y="41.5" width="36" height="18" rx="6" fill="#efe9ff"/>${P.map(([, , , t, x, y]) => txt(x, y, t, t === 'Billes' ? 11.5 : 13)).join('')}`];
+    }, 'Un disque coupé en trois parts. Roue : une moitié. Dés : un quart. Billes : un quart'],
+
+    // une bille par graduation ; à la fin, deux billes de Léo sautent chez Zoé, et le trait de la moyenne se pose
+    'tubes-billes': [0, r => {
+      const C = ['#a55fe0', '#ff9a4d', '#17a398'], R = r.pas / 2 - .8, milieu = n => r.py(n - .5);
+      const bille = (x, y, c) => `<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(R)}" fill="${c}" stroke="${E}" stroke-width="1.3"/><circle cx="${n1(x - R * .35)}" cy="${n1(y - R * .35)}" r="${n1(R * .26)}" fill="#fff" opacity=".85"/><path d="M${n1(x - R * .1)} ${n1(y + R * .6)}q${n1(R * .5)} 0 ${n1(R * .6)} ${n1(-R * .6)}" stroke="#fff" stroke-width="2" opacity=".5" fill="none" stroke-linecap="round"/>`;
+      return { dessous: r.xs.map(x => `<path d="M${n1(x - R - 4)} ${r.haut - 5}V${r.bas}H${n1(x + R + 4)}V${r.haut - 5}" fill="#dff3fb" stroke="#8fb9cc" stroke-width="2.5"/>`).join(''),
+        barres: k => suite(r.graduations.length - 1, i => bille(r.px(k), r.haut + (i + .5) * r.pas, C[k])),
+        dessus: `${[4, 5].map((n, k) => `<g class="ds-bond" style="--k:${k};--x:${n1(r.px(1) - r.px(0))}px;--y:${n1(milieu(n + 2) - milieu(n))}px">${bille(r.px(0), milieu(n), C[1])}</g>`).join('')}${pose(16, `<path d="M${r.gauche} ${n1(r.py(5))}H${r.droite}" stroke="#fff" stroke-width="6"/><path d="M${r.gauche} ${n1(r.py(5))}H${r.droite}" stroke="#e08a00" stroke-width="3.5" stroke-linecap="round"/>${txt(n1((r.px(0) + r.px(1)) / 2), n1(r.py(5) - 6), 'moyenne', 12.5, '#a35b00')}`)}` };
+    }],
+
+    // dix billes dans un sac transparent, l'initiale de leur couleur dessus ; à la fin, elles se rangent au-dessus de leur barre
+    'sac-rouge': [84, r => sacDeBilles(r, 'RRRRRRRRRR', 5)],
+    'sac-melange': [84, r => sacDeBilles(r, 'RBBRVBRBRB', 3)],
+
+    // les dix lancers dans l'ordre ; à la fin, chaque jeton rejoint sa barre : un jeton sur dix, c'est 10 %
+    'jetons-lances': [80, r => {
+      const L = 'SLSSLSLSSS', vus = [0, 0];
+      return { dessous: `<rect x="4" y="3" width="312" height="74" rx="14" fill="${NUIT}"/>${[[30, 28], [74, 20], [112, 32], [214, 30], [252, 20], [292, 30]].map(([x, y], k) => `<circle class="ds-brille" style="--k:${k}" cx="${x}" cy="${y}" r="1.5" fill="#fff"/>`).join('')}${guirlande(10, 8, 310, 8, 3, 15)}<rect x="10" y="42" width="300" height="30" rx="15" fill="#fff" fill-opacity=".16"/>
+          ${avant(en(160, 27, .58, `<g class="ds-lance-jeton"><g class="ds-cote">${SOLEIL}</g><g class="ds-cote ds-envers">${LUNE}</g></g>`))}`,
+        barres: k => `<rect x="${n1(r.px(k) - r.large / 2)}" y="${r.haut}" width="${n1(r.large)}" height="${n1(r.bas - r.haut)}" fill="${k ? '#dfe5ff' : '#fff0b8'}"/>`,
+        dessus: [...L].map((c, k) => {
+          const l = c === 'S' ? 0 : 1, n = vus[l]++, x = r.px(l), y = (r.ys[n] + r.ys[n + 1]) / 2;
+          return `<g class="ds-rejoint" style="--k:${k};--x:${n1(29 + k * 29.1 - x)}px;--y:${n1(57 - y)}px;--s:1.85">${en(x, y, .33, l ? LUNE : SOLEIL)}</g>`;
+        }).join('') };
+    }, 'Les dix lancers, dans l\'ordre : soleil, lune, soleil, soleil, lune, soleil, lune, soleil, soleil, soleil'],
   });
 })();

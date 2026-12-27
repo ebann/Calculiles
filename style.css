@@ -782,6 +782,8 @@ body {
   .modal-card:has(.pl-mini) { display: grid; grid-template-columns: 216px minmax(0, 1fr); column-gap: 14px; }
   .modal-card:has(.pl-mini) > :not(#win-scene, .fact) { grid-column: 1 / -1; }
   .modal-card:has(.pl-mini) .fact { align-self: center; }
+  /* deux fractions égales prennent plus de place au-dessus du lingot */
+  .partage-scene:has(.pt-pile) { min-height: 0; padding: 8px 14px 12px; }
 }
 @media (max-width: 600px) {
   .pl-cadre { --autour: 250px; }
