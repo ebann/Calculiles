@@ -477,6 +477,11 @@ body {
 .choix-texte:not(:has(.pt-frac)) { text-wrap: balance; }
 .choix-liste { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
 .choix-liste .achoice { min-width: 96px; min-height: 52px; font-size: 20px; }
+/* quatre réponses (types/choix.js) : le temps de les mesurer, puis en 2 × 2 ou en colonne */
+.choix-liste.mesure { flex-wrap: nowrap; justify-content: flex-start; }
+.choix-liste.mesure .achoice { flex: none; width: max-content; white-space: nowrap; }
+.choix-liste.deux, .choix-liste.une { display: grid; grid-template-columns: 1fr 1fr; width: 100%; max-width: 640px; margin-inline: auto; }
+.choix-liste.une { grid-template-columns: 1fr; }
 .choix-scene { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 10px; background: linear-gradient(135deg, #fff3d6, #ffe1ec); }
 .choix-scene > b { font-size: 28px; color: var(--lagon); animation: dcIn .6s .3s cubic-bezier(.3, 1.6, .5, 1) both; }
 @media (max-width: 600px) {

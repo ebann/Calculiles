@@ -1,7 +1,7 @@
 /* Type « choix » : une question, plusieurs réponses. On en touche une, puis ✓.
    { id, type: 'choix', name, texte, choix: […], ok: <indice>, indices: […], rappel: { t, x, h },
      pieges: { '<choix faux>': '<message>' }, dessin: '<nom, dans dessins.js>' ou { tableau: […] } ou { graphe: {…} }, fact } */
-window.TYPES.choix = ({ $, $$, Sound, shake, etat }) => {
+window.TYPES.choix = ({ $, $$, Sound, shake, etat, phone, fitScreen }) => {
   const { dessin } = window;
   const boutons = () => $$('#exercice .achoice');
   const choisi = () => $('#exercice .achoice.picked');
@@ -15,6 +15,22 @@ window.TYPES.choix = ({ $, $$, Sound, shake, etat }) => {
     $('#check-btn').classList.add('ready');
   }
 
+  /* Quatre réponses : sur une ligne si elles y tiennent sur ordinateur, sinon en 2 × 2 avec des boutons de même largeur,
+     et en une seule colonne si l'une d'elles ne tient pas dans la moitié. Jamais un bouton seul sur sa ligne. */
+  function ranger() {
+    const liste = $('#exercice .choix-liste');
+    if (!liste || boutons().length !== 4) return false;
+    const avant = liste.className;
+    liste.className = 'choix-liste mesure';
+    const larges = boutons().map(b => b.offsetWidth), dispo = liste.clientWidth, ecart = parseFloat(getComputedStyle(liste).columnGap) || 0;
+    let rang = '';
+    if (dispo && (phone.matches || larges.reduce((a, b) => a + b, 3 * ecart) > dispo))
+      rang = Math.max(...larges) <= (Math.min(dispo, 640) - ecart) / 2 ? ' deux' : ' une';
+    liste.className = 'choix-liste' + rang;
+    return liste.className !== avant;
+  }
+  let recalage = false;
+
   return {
     icone: '💎',
     label: () => '💎 Choisis la réponse',
@@ -22,6 +38,12 @@ window.TYPES.choix = ({ $, $$, Sound, shake, etat }) => {
       zone.innerHTML = `<div class="choix-texte">${q.texte}</div>${dessin(q.dessin)}
         <div class="choix-liste">${q.choix.map(c => `<button class="btn achoice">${c}</button>`).join('')}</div>`;
       boutons().forEach(b => b.addEventListener('click', () => choisir(b)));
+      ranger();
+    },
+    // la police ou la fenêtre a pu changer : on range à nouveau, puis on réajuste une seule fois
+    refit() {
+      if (recalage || !ranger()) return;
+      recalage = true; fitScreen(); recalage = false;
     },
     check() {
       const btn = choisi(), { q } = etat();
