@@ -346,7 +346,7 @@
         },
         D438: () => {
           const { n, p } = tire(() => ({ n: parmi([10, 20]), p: 5 * ent(1, 19) }), x => x.n * x.p % 100 === 0), k = n * p / 100, x = i => 28 + 264 * i / n;
-          return nombre(k, `Cette échelle de probabilité est partagée en ${n} parties égales. À combien de graduations de 0 place-t-on une probabilité de ${p} % ?`,
+          return nombre(k, `Cette échelle de probabilité est partagée en ${n} parties égales. En partant de 0, de combien de graduations avances-tu pour placer ${p} % ?`,
             [`100 %, c'est tout au bout : à ${n} graduations de 0.`, 'Combien de % vaut une seule partie ?'],
             [[p, `L'échelle n'a que <b>${n}</b> parties.`], [n - k, 'Compte à partir de <b>0</b>, pas de 1.']],
             figure('D438', 74, `Une échelle de 0 à 1, partagée en ${n} parties égales.`, `<rect x="28" y="22" width="264" height="14" fill="#dff3ff"/><path d="M28 36H292${suite(0, n).map(i => `M${x(i).toFixed(1)} 36V${i % n ? 22 : 14}`).join('')}" fill="none" stroke="${ENCRE}" stroke-width="2.5" stroke-linecap="round"/>${mot(28, 53, '0', 18)}${mot(292, 53, '1', 18)}`));
