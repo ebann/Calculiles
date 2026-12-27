@@ -5,6 +5,7 @@
   'use strict';
   const { LEVELS, ISLANDS, QUESTIONS, NOTIONS, DEFIS } = window;
   const { blobPath, loop, sparkle, tree } = Archipel.svg;
+  const SOLVED = 'Bravo ! 🎉';
 
   /* =========================================================
      LA CARTE : un parchemin de chasse au trésor
@@ -251,7 +252,7 @@
         bossLeft: s => `👑 Diadème à gagner : ${s} s`,
         bossLate: '⏳ Temps écoulé… finis tranquillement !',
         crownTitle: 'Diadème gagné ! <span class="diademe">👑</span>',
-        solved: 'Bravo ! 🎉',
+        solved: SOLVED,
         tutoBasics: ['#hint-btn|#check-btn', 'Perdu·e ? <b>💡</b> te fait un rappel. Et <b>✓</b> valide ta réponse.'],
         nudge: ({ wrong, hintUsed }) => wrong >= 2 && !hintUsed ? ' Le bouton 💡 peut t\'aider.' : '',
         rappel: '📖 Un petit rappel, puis à toi ! Si tu bloques encore, rappuie sur 💡 pour un indice.',
@@ -271,6 +272,20 @@
     },
   });
   const { $, $$, sleep, say, save, persist, Sound, FX, etat, centerOf, vt, types } = A;
+
+  /* Les confettis attendent la fin des animations du dessin, 2,5 s au plus. Celles qui bouclent (flammes, nuages)
+     ne comptent pas, et avec les animations réduites il n'y a rien à attendre. */
+  const calme = matchMedia('(prefers-reduced-motion: reduce)');
+  function finDuDessin() {
+    const finies = calme.matches ? [] : $('#exercice').getAnimations({ subtree: true }).filter(a => Number.isFinite(a.effect.getComputedTiming().endTime));
+    return Promise.race([Promise.all(finies.map(a => a.finished.catch(() => {}))), sleep(2500)]);
+  }
+  Object.values(types).forEach(type => {
+    type.celebrate ||= async (q, state, msg) => {
+      say(msg || SOLVED, 'happy');
+      await Promise.all([sleep(700), finDuDessin()]);
+    };
+  });
 
   /* =========================================================
      DÉFIS : 3 bonnes réponses du premier coup pour tailler une pierre, puis la sertir
@@ -308,10 +323,14 @@
     if (compte) {
       $('.defi-compte').innerHTML = compteur(justes);
       Sound.star(justes - 1);
-      FX.burst(...centerOf($('#exercice')), { n: 30, speed: 9, size: [3, 7], colors: ['#ff6fb5', '#ffd23f', notion.teinte] });
     } else Sound.pop(4);
     say(fini ? 'Défi réussi ! 🎉' : compte ? msg : 'C\'est juste ! Mais elle ne compte que du premier coup, sans indice. En voici une autre.', 'happy');
-    await sleep(compte ? 1500 : 3200);
+    const debut = performance.now();
+    await finDuDessin();
+    if (etat() !== mine) return;
+    if (compte) FX.burst(...centerOf($('#exercice')), { n: 30, speed: 9, size: [3, 7], colors: ['#ff6fb5', '#ffd23f', notion.teinte] });
+    // le temps de lire le message compte à partir de la bonne réponse, et les confettis se voient avant la suite
+    await sleep(Math.max(900, (compte ? 1500 : 3200) - (performance.now() - debut)));
     if (etat() !== mine) return;
     if (!fini) { startDefi(notion, niveau, { justes, sac }); return; }
     Sound.win();
