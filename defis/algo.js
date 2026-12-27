@@ -16,7 +16,7 @@
 
   /* ---------- les programmes ---------- */
   const { prog, calculBlocs } = window.ECRITURE;
-  const av = n => ['avance', n], repete = (n, ...p) => ['repete', n, p];
+  const av = n => ['avance', n], repete = (n, ...p) => ['repete', n, p], entoure = b => [...b, 'entoure'];
   const suit = (p, question, vers = 'la droite') => `Pépite regarde vers ${vers} et suit ce programme :${prog(p)}${question}`;
   // la machine demande un nombre, puis dit le résultat d'un calcul
   const machine = (calcul, question) => `${prog([['demande', 'Ton nombre ?'], ['dire', calcul]])}${question}`;
@@ -27,7 +27,22 @@
   const tourne = (d, ...cotes) => cotes.reduce((k, c) => (k + (c === 'droite' ? 1 : 3)) % 4, d);
   const deux = (t, u) => `à ${t}, puis ${t === u ? 'encore ' : ''}à ${u}`;
   const autre = c => c === 'droite' ? 'gauche' : 'droite';
-  const vers = (juste, texte, indices) => choix(`vers ${VERS[juste]}`, VERS.filter((_, k) => k !== juste).map(v => `vers ${v}`), texte, indices);
+  const vers = (juste, texte, indices, reste) => choix(`vers ${VERS[juste]}`, VERS.filter((_, k) => k !== juste).map(v => `vers ${v}`), texte, indices, reste);
+
+  /* ---------- la figure des quarts de tour ----------
+     Pépite vue de dessus, sur un ilot. d : vers où elle regarde. quarts : ce qu'elle tourne quand on a juste, dans le sens des aiguilles d'une montre ;
+     sa lampe éclaire alors la réponse. La figure remplace la précédente du même défi dans la table des dessins. */
+  const FLECHE = '<path d="M-16 0H14M4 -10L16 0L4 10" stroke="#a81f5e" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+  const palmier = (x, y) => `<g transform="translate(${x} ${y})"><circle r="3" fill="#8a5a3c"/>${[0, 72, 144, 216, 288].map(a => `<path d="M0 0Q8 -7 17 -1Q9 1 0 0Z" fill="#3aa655" stroke="#1f7a43" stroke-width="1" transform="rotate(${a})"/>`).join('')}</g>`;
+  const figure = (code, d, quarts) => {
+    const vague = (y, x) => `<path class="ds-vague" d="M${x} ${y}q8 -6 16 0t16 0t16 0" stroke="#d4f5ff" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+    window.DESSINS.table[`defi-${code}`] = [92, () => `<rect width="320" height="92" rx="14" fill="#52b9de"/>${vague(20, 22)}${vague(52, 48)}${vague(80, 16)}${vague(24, 246)}${vague(56, 228)}${vague(80, 256)}
+      <ellipse cx="160" cy="46" rx="86" ry="42" fill="#a9e3f5"/><ellipse cx="160" cy="46" rx="78" ry="37" fill="#f8dfa2" stroke="#e3bd6a" stroke-width="2"/>${palmier(104, 38)}${palmier(214, 58)}<circle cx="120" cy="66" r="3" fill="#ff9d6b"/><circle cx="203" cy="28" r="2.5" fill="#fff"/>
+      <g class="ds-apres"${quarts > 4 || quarts < -4 ? ' style="animation-delay:1.7s"' : ''}><path d="M160 46L320 6V86Z" fill="#fff08a" opacity=".85" transform="rotate(${90 * (d - 1 + quarts)} 160 46)"/></g>
+      <g class="ds-tourne" style="--o:160px 46px;--a:${90 * quarts}deg;--d:${Math.abs(quarts) > 4 ? 1.5 : .8}s"><g transform="translate(160 46) rotate(${90 * (d - 1)}) scale(1.2)">${window.blocs.PEPITE || FLECHE}</g></g>`, `Carte. Pépite regarde vers ${VERS[d]}.`];
+    return { dessin: `defi-${code}` };
+  };
+  const quart = c => c === 'droite' ? 1 : -1;
 
   /* ---------- des blocs à ranger ----------
      modele() tire un programme. On pose Pépite au hasard, le X où il l'emmène, et des rochers à côté de son trajet.
@@ -99,32 +114,32 @@
     tourner: {
       moyen: {
         D506: () => {
-          const d = ent(0, 3), t = parmi(COTES), qui = parmi(['Pépite', 'Zoé']);
-          return vers(tourne(d, t), `Sur la carte, ${qui} regarde vers ${VERS[d]}, puis elle tourne à ${t}. Vers où regarde-t-elle ?`,
-            ['Mets-toi à sa place : tourne la tête pour regarder comme elle.', t === 'droite' ? 'À droite, on tourne comme les aiguilles d\'une montre.' : 'À gauche, on tourne dans l\'autre sens que les aiguilles d\'une montre.']);
+          const d = ent(0, 3), t = parmi(COTES);
+          return vers(tourne(d, t), `Sur la carte, Pépite regarde vers ${VERS[d]}, puis elle tourne à ${t}. Vers où regarde-t-elle ?`,
+            ['Mets-toi à sa place : tourne la tête pour regarder comme elle.', t === 'droite' ? 'À droite, on tourne comme les aiguilles d\'une montre.' : 'À gauche, on tourne dans l\'autre sens que les aiguilles d\'une montre.'], figure('D506', d, quart(t)));
         },
         D507: () => {
           const d = ent(0, 3), [t, u] = [parmi(COTES), parmi(COTES)];
           return vers(tourne(d, t, u), `Sur la carte, Pépite regarde vers ${VERS[d]}. Elle tourne ${deux(t, u)} : vers où regarde-t-elle ?`,
-            ['Fais un quart de tour à la fois.', `Après le premier, elle regarde vers ${VERS[tourne(d, t)]}.`]);
+            ['Fais un quart de tour à la fois.', `Après le premier, elle regarde vers ${VERS[tourne(d, t)]}.`], figure('D507', d, quart(t) + quart(u)));
         },
         D508: () => {
           const { d, e } = tire(() => ({ d: ent(0, 3), e: ent(0, 3) }), x => x.d !== x.e), t = parmi(COTES), n = t === 'droite' ? (e - d + 4) % 4 : (d - e + 4) % 4;
           return nombre(n, `Pépite regarde vers ${VERS[d]}. Elle veut regarder vers ${VERS[e]} en tournant toujours à ${t} : combien de quarts de tour lui faut-il, au minimum ?`,
             [`À ${t} : ${t === 'droite' ? 'haut, droite, bas, gauche' : 'haut, gauche, bas, droite'}, puis de nouveau haut.`, `Après un quart de tour, elle regarde vers ${VERS[tourne(d, t)]}. Continue si besoin.`],
-            [[4, 'Quatre quarts de tour ramènent au <b>départ</b>.'], [4 - n, `Elle tourne toujours à <b>${t}</b>.`], [0, 'Elle doit <b>changer</b> de direction.']]);
+            [[4, 'Quatre quarts de tour ramènent au <b>départ</b>.'], [4 - n, `Elle tourne toujours à <b>${t}</b>.`], [0, 'Elle doit <b>changer</b> de direction.']], figure('D508', d, n * quart(t)));
         },
       },
       difficile: {
         D509: () => {
           const d = ent(0, 3), [t, u] = [parmi(COTES), parmi(COTES)];
           return vers(tourne(d, autre(u), autre(t)), `Pépite tourne ${deux(t, u)}. Elle regarde maintenant vers ${VERS[d]} de la carte : vers où regardait-elle au départ ?`,
-            ['Reviens en arrière : défais d\'abord le dernier quart de tour.', `Avant de tourner à ${u}, elle regardait vers ${VERS[tourne(d, autre(u))]}.`]);
+            ['Reviens en arrière : défais d\'abord le dernier quart de tour.', `Avant de tourner à ${u}, elle regardait vers ${VERS[tourne(d, autre(u))]}.`], figure('D509', d, -quart(t) - quart(u)));
         },
         D510: () => {
           const d = ent(0, 3), t = parmi(COTES), n = ent(5, 15);
           return vers(tourne(d, ...Array(n).fill(t)), suit([repete(n, [t])], 'Vers où regarde-t-elle à la fin ?', VERS[d]),
-            ['Que se passe-t-il après quatre quarts de tour ?', 'Combien de quarts de tour reste-t-il après les tours complets ?']);
+            ['Que se passe-t-il après quatre quarts de tour ?', 'Combien de quarts de tour reste-t-il après les tours complets ?'], figure('D510', d, n * quart(t)));
         },
         D511: () => {
           const n = tire(() => ent(1, 11), x => x % 4), t = parmi(COTES);
@@ -172,7 +187,7 @@
         },
         D517: () => {
           const d = ent(2, 12), b = ent(2, 12), t = parmi(COTES), revenue = `Elle est <b>revenue</b> de ${b} cases : elle était allée plus loin.`;
-          return nombre(d + b, suit([av('💎'), [t], [t], av(b)], `Elle arrive ${d} cases à droite de son départ. ${PIERRE}`),
+          return nombre(d + b, suit([entoure(av('💎')), [t], [t], av(b)], `Elle arrive ${d} cases à droite de son départ. ${PIERRE}`),
             ['Le dernier bloc la fait-il avancer ou revenir ?', 'Reviens en arrière depuis la fin du programme.'],
             [[d, revenue], ...(d === b ? [] : [[Math.abs(d - b), revenue]])]);
         },
@@ -203,13 +218,13 @@
       difficile: {
         D521: () => {
           const a = ent(2, 9), n = ent(3, 12), t = n * a;
-          return nombre(n, suit([repete('💎', av(a))], `Elle parcourt ${t} cases en tout. ${PIERRE}`),
+          return nombre(n, suit([entoure(repete('💎', av(a)))], `Elle parcourt ${t} cases en tout. ${PIERRE}`),
             [PAR_TOUR, `Combien de fois ${a} dans ${t} ?`],
             [[t - a, `La boucle <b>multiplie</b> : cherche combien de fois ${a} dans ${t}.`], [t * a, `${t}, c'est déjà le <b>total</b>.`]]);
         },
         D522: () => {
           const { a, b, n } = tire(() => ({ a: ent(2, 9), b: ent(2, 9), n: ent(3, 10) }), x => x.a !== x.b), t = n * a + b;
-          return nombre(n, suit([repete('💎', av(a)), av(b)], `Elle parcourt ${t} cases en tout. ${PIERRE}`),
+          return nombre(n, suit([entoure(repete('💎', av(a))), av(b)], `Elle parcourt ${t} cases en tout. ${PIERRE}`),
             ['Enlève d\'abord ce qui se passe après la boucle.', `La boucle fait ${t - b} cases, et ${a} cases à chaque tour.`],
             [[t - b, 'Ça, ce sont les <b>cases</b> faites par la boucle.'], [t / a, 'Enlève d\'abord le bloc qui est <b>après</b> la boucle.'], [t / (a + b), `« Avancer de ${b} » est <b>après</b> la boucle : il se fait une fois.`]]);
         },
@@ -252,13 +267,13 @@
         },
         D528: () => {
           const { n, a, b, t } = tire(() => ({ n: ent(3, 9), a: ent(2, 9), b: ent(2, 9), t: parmi(COTES) }), x => x.a !== x.b), bas = t === 'droite';
-          return nombre(n * b, suit([repete('💎', av(a), [t], av(b), [autre(t)])], `Elle arrive ${n * a} cases plus à droite que son départ. De combien de cases est-elle ${bas ? 'descendue' : 'montée'} ?`),
+          return nombre(n * b, suit([entoure(repete('💎', av(a), [t], av(b), [autre(t)]))], `Elle arrive ${n * a} cases plus à droite que son départ. De combien de cases est-elle ${bas ? 'descendue' : 'montée'} ?`),
             ['Combien de tours de boucle fait-elle ?', `À chaque tour, elle va ${a} cases vers la droite et ${bas ? 'descend' : 'monte'} de ${b} cases.`],
             [[n, 'Ça, c\'est le nombre de <b>tours</b>.'], [b, 'Ça, c\'est pour <b>un seul</b> tour.'], [n * a, `Elle ne ${bas ? 'descend' : 'monte'} pas <b>autant</b> qu'elle va à droite.`]], CASES);
         },
         D529: () => {
           const { a, b } = tire(() => ({ a: ent(3, 15), b: ent(2, 15) }), x => x.a !== x.b), t = parmi(COTES), total = 2 * (a + b);
-          return nombre(b, suit([repete(2, av(a), [t], av('💎'), [t])], `Elle parcourt ${total} cases et revient à son départ. ${PIERRE}`),
+          return nombre(b, suit([repete(2, av(a), [t], entoure(av('💎')), [t])], `Elle parcourt ${total} cases et revient à son départ. ${PIERRE}`),
             [PAR_TOUR, `Un seul tour fait ${a + b} cases.`],
             [[total - a, 'La boucle se fait <b>2 fois</b>.'], [total - 2 * a, 'Il reste à partager entre les <b>deux</b> tours.'], [a + b, `Un tour de boucle contient aussi « avancer de <b>${a}</b> ».`]]);
         },
@@ -269,19 +284,19 @@
       moyen: {
         D530: () => {
           const { n, a, m } = tire(() => ({ n: ent(3, 12), a: ent(2, 9), m: ent(3, 12) }), x => x.n !== x.m && x.n + x.m !== x.a);
-          return nombre(m * a, suit([repete(n, av(a))], `On remplace le nombre de répétitions, ${n}, par ${m}. Combien de cases parcourt-elle maintenant ?`),
+          return nombre(m * a, suit([entoure(repete(n, av(a)))], `On remplace le nombre de répétitions, ${n}, par ${m}. Combien de cases parcourt-elle maintenant ?`),
             ['Que contient la boucle ?', `La boucle se fait maintenant ${m} fois.`],
             [[n * a, 'Ça, c\'était <b>avant</b> le changement.'], [m * n, `Le ${n} a <b>disparu</b> : il est remplacé.`], [(n + m) * a, `Le ${m} <b>remplace</b> le ${n}, il ne s'ajoute pas.`]], CASES);
         },
         D531: () => {
           const n = ent(3, 12), a = ent(2, 8), e = ent(1, 6), c = a + e;
-          return nombre(n * e, suit([repete(n, av(a))], `On remplace « avancer de ${a} » par « avancer de ${c} ». Combien de cases de plus parcourt-elle ?`),
+          return nombre(n * e, suit([repete(n, entoure(av(a)))], `On remplace « avancer de ${a} » par « avancer de ${c} ». Combien de cases de plus parcourt-elle ?`),
             ['Combien de cases de plus à chaque tour de boucle ?', `La boucle se fait toujours ${n} fois.`],
             [[e, 'Ça, c\'est pour <b>un seul</b> tour.'], [n * c, 'Ça, c\'est le <b>nouveau total</b>. On demande la différence.']], CASES);
         },
         D532: () => {
           const { a, b, c, r, t } = tire(() => ({ a: ent(2, 9), b: ent(2, 9), c: ent(2, 9), r: ent(2, 12), t: parmi(COTES) }), x => distincts(x.a, x.b, x.c) && x.r !== x.a), arrivee = r + c;
-          return nombre(r, suit([av(a), [t], av(b), [autre(t)], av(c)], `Pour arriver ${arrivee} cases plus à droite qu'au départ, par quel nombre faut-il remplacer le ${a} ?`),
+          return nombre(r, suit([entoure(av(a)), [t], av(b), [autre(t)], av(c)], `Pour arriver ${arrivee} cases plus à droite qu'au départ, par quel nombre faut-il remplacer le ${a} ?`),
             ['Quels blocs la font aller vers la droite ?', `Le dernier bloc fait déjà ${c} cases vers la droite.`],
             [[arrivee, 'Le <b>dernier</b> bloc aussi la fait aller vers la droite.'], [arrivee - a - c, `Le nouveau nombre <b>remplace</b> le ${a}.`], [arrivee - a, `Le nouveau nombre <b>remplace</b> le ${a}.`], [arrivee - b, `« Avancer de ${b} » la fait <b>${t === 'droite' ? 'descendre' : 'monter'}</b>.`]]);
         },
@@ -289,19 +304,19 @@
       difficile: {
         D533: () => {
           const { n, a, c } = tire(() => ({ n: ent(3, 10), a: ent(2, 9), c: ent(2, 12) }), x => x.a !== x.c && x.a !== x.n), t = n * c;
-          return nombre(c, suit([repete(n, av(a))], `Le trésor est à ${t} cases devant elle. On garde les ${n} répétitions : par quel nombre faut-il remplacer le ${a} ?`),
+          return nombre(c, suit([repete(n, entoure(av(a)))], `Le trésor est à ${t} cases devant elle. On garde les ${n} répétitions : par quel nombre faut-il remplacer le ${a} ?`),
             [`Les ${t} cases se partagent entre combien de tours ?`, `${n} fois le nouveau nombre doit faire ${t}.`],
             [[t, `« Avancer » se fait <b>${n} fois</b>.`], [t / a, `C'est le ${a} qu'on remplace, pas le <b>${n}</b>.`], [t - n * a, 'Ça, ce sont les cases qui <b>manquent</b> en tout.']]);
         },
         D534: () => {
           const { a, c } = tire(() => ({ a: ent(2, 9), c: ent(3, 25) }), x => x.a !== x.c && x.a !== 4), t = 4 * c;
-          return nombre(c, suit([repete(4, av(a), [parmi(COTES)])], `On veut qu'elle parcoure ${t} cases en tout. Par quel nombre faut-il remplacer le ${a} ?`),
+          return nombre(c, suit([repete(4, entoure(av(a)), [parmi(COTES)])], `On veut qu'elle parcoure ${t} cases en tout. Par quel nombre faut-il remplacer le ${a} ?`),
             ['Quelle figure dessine-t-elle ?', `Les ${t} cases se partagent entre les quatre côtés du carré.`],
             [[t, '« Avancer » se fait <b>4 fois</b>.'], [t / 2, 'Un carré a <b>quatre</b> côtés.'], [t - 4 * a, 'Ça, c\'est la <b>différence</b> avec l\'ancien trajet.']]);
         },
         D535: () => {
           const { n, a, b, e, t } = tire(() => ({ n: ent(3, 9), a: ent(2, 9), b: ent(2, 9), e: ent(2, 12), t: parmi(COTES) }), x => distincts(x.n, x.a, x.b) && x.b !== x.e), total = n * e, haut = t === 'gauche';
-          return nombre(e, suit([repete(n, av(a), [t], av(b), [autre(t)])], `Pour arriver ${total} cases plus ${haut ? 'haut' : 'bas'} qu'au départ, par quel nombre faut-il remplacer le ${b} ?`),
+          return nombre(e, suit([repete(n, av(a), [t], entoure(av(b)), [autre(t)])], `Pour arriver ${total} cases plus ${haut ? 'haut' : 'bas'} qu'au départ, par quel nombre faut-il remplacer le ${b} ?`),
             [`Quel bloc la fait ${haut ? 'monter' : 'descendre'} ?`, `De combien doit-elle ${haut ? 'monter' : 'descendre'} à chaque tour ? Il y a ${n} tours.`],
             [[total, `Elle ${haut ? 'monte' : 'descend'} à <b>chaque</b> tour de boucle.`], [total - n * b, 'Ça, ce sont les cases qui <b>manquent</b> en tout.'], [total / a, `« Avancer de ${a} » la fait aller vers la <b>droite</b>.`]]);
         },
@@ -375,7 +390,7 @@
       difficile: {
         D545: () => {
           const x = ent(2, 12), b = ent(2, 12), c = ent(2, 9), y = (x + b) * c;
-          return nombre(x, `Ce bloc vaut ${y}. ${PIERRE}${calculBlocs(`( ( 💎 + ${b} ) × ${c} )`)}`,
+          return nombre(x, `Ce bloc vaut ${y}. ${PIERRE}${calculBlocs(`( ( 💎 + ${b} ) × ${c} )`).replace('💎', '<span class="pg-reponse">💎</span>')}`,
             ['Combien vaut le bloc à l\'intérieur ?', `${c} fois le bloc à l'intérieur, ça fait ${y}.`],
             [[y / c, `Ça, c'est le bloc à l'<b>intérieur</b>, avec le + ${b}.`], [y - b - c, 'Le grand bloc est une <b>multiplication</b>.'], [y - b * c, `C'est <b>presque</b> ça : il reste ${c} fois la pierre.`]]);
         },
