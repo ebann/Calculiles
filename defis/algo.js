@@ -32,14 +32,13 @@
   /* ---------- la figure des quarts de tour ----------
      Pépite vue de dessus, sur un ilot. d : vers où elle regarde. quarts : ce qu'elle tourne quand on a juste, dans le sens des aiguilles d'une montre ;
      sa lampe éclaire alors la réponse. La figure remplace la précédente du même défi dans la table des dessins. */
-  const FLECHE = '<path d="M-16 0H14M4 -10L16 0L4 10" stroke="#a81f5e" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
   const palmier = (x, y) => `<g transform="translate(${x} ${y})"><circle r="3" fill="#8a5a3c"/>${[0, 72, 144, 216, 288].map(a => `<path d="M0 0Q8 -7 17 -1Q9 1 0 0Z" fill="#3aa655" stroke="#1f7a43" stroke-width="1" transform="rotate(${a})"/>`).join('')}</g>`;
   const figure = (code, d, quarts) => {
     const vague = (y, x) => `<path class="ds-vague" d="M${x} ${y}q8 -6 16 0t16 0t16 0" stroke="#d4f5ff" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
     window.DESSINS.table[`defi-${code}`] = [92, () => `<rect width="320" height="92" rx="14" fill="#52b9de"/>${vague(20, 22)}${vague(52, 48)}${vague(80, 16)}${vague(24, 246)}${vague(56, 228)}${vague(80, 256)}
       <ellipse cx="160" cy="46" rx="86" ry="42" fill="#a9e3f5"/><ellipse cx="160" cy="46" rx="78" ry="37" fill="#f8dfa2" stroke="#e3bd6a" stroke-width="2"/>${palmier(104, 38)}${palmier(214, 58)}<circle cx="120" cy="66" r="3" fill="#ff9d6b"/><circle cx="203" cy="28" r="2.5" fill="#fff"/>
-      <g class="ds-apres"${quarts > 4 || quarts < -4 ? ' style="animation-delay:1.7s"' : ''}><path d="M160 46L320 6V86Z" fill="#fff08a" opacity=".85" transform="rotate(${90 * (d - 1 + quarts)} 160 46)"/></g>
-      <g class="ds-tourne" style="--o:160px 46px;--a:${90 * quarts}deg;--d:${Math.abs(quarts) > 4 ? 1.5 : .8}s"><g transform="translate(160 46) rotate(${90 * (d - 1)}) scale(1.2)">${window.blocs.PEPITE || FLECHE}</g></g>`, `Carte. Pépite regarde vers ${VERS[d]}.`];
+      <g class="ds-apres"${quarts > 4 || quarts < -4 ? ' style="animation-delay:1.7s"' : ''}><svg width="320" height="92"><path d="M160 46L320 6V86Z" fill="#fff08a" opacity=".85" transform="rotate(${90 * (d - 1 + quarts)} 160 46)"/></svg></g>
+      <g class="ds-tourne" style="--o:160px 46px;--a:${90 * quarts}deg;--d:${Math.abs(quarts) > 4 ? 1.5 : .8}s"><g transform="translate(160 46) rotate(${90 * (d - 1)}) scale(1.2)">${window.blocs.PEPITE}</g></g>`, `Carte. Pépite regarde vers ${VERS[d]}.`];
     return { dessin: `defi-${code}` };
   };
   const quart = c => c === 'droite' ? 1 : -1;
@@ -143,10 +142,10 @@
         },
         D511: () => {
           const n = tire(() => ent(1, 11), x => x % 4), t = parmi(COTES);
-          const SENS = 'À droite et à gauche, on ne tourne pas dans le <b>même sens</b>.';
+          const SENS = 'Attention : il tourne dans l\'<b>autre sens</b>.';
           return nombre(4 - n % 4, `Un robot tourne toujours à ${t}, d'un quart de tour à la fois. Combien de fois doit-il tourner, au minimum, pour remplacer ${n} quart${n > 1 ? 's' : ''} de tour à ${autre(t)} ?`,
-            [`Combien de quarts de tour à ${t} remplacent un seul quart de tour à ${autre(t)} ?`, 'Quatre quarts de tour ramènent au départ : enlève les tours complets.'],
-            [[3 * n, 'C\'est juste, mais on peut faire <b>moins</b> : enlève les tours complets.'], [n, SENS], [n % 4, SENS]]);
+            [`Un quart de tour à ${autre(t)}, c'est combien de quarts de tour à ${t} ?`, 'Quatre quarts de tour ramènent au départ : enlève les tours complets.'],
+            [[3 * n, 'On peut faire <b>moins</b> : enlève les tours complets.'], [n, SENS], [n % 4, SENS]]);
         },
       },
     },
@@ -186,7 +185,7 @@
             [[a + c, 'Après les deux virages, elle regarde vers la <b>gauche</b>.'], [a, 'Le dernier bloc la fait <b>revenir</b>.'], [b, `Ça, ce sont les cases vers le <b>${t === 'droite' ? 'bas' : 'haut'}</b>.`]], CASES);
         },
         D517: () => {
-          const d = ent(2, 12), b = ent(2, 12), t = parmi(COTES), revenue = `Elle est <b>revenue</b> de ${b} cases : elle était allée plus loin.`;
+          const d = ent(2, 12), b = ent(2, 12), t = parmi(COTES), revenue = `Elle était allée <b>plus loin</b>, puis elle est revenue de ${b}.`;
           return nombre(d + b, suit([entoure(av('💎')), [t], [t], av(b)], `Elle arrive ${d} cases à droite de son départ. ${PIERRE}`),
             ['Le dernier bloc la fait-il avancer ou revenir ?', 'Reviens en arrière depuis la fin du programme.'],
             [[d, revenue], ...(d === b ? [] : [[Math.abs(d - b), revenue]])]);
@@ -220,7 +219,7 @@
           const a = ent(2, 9), n = ent(3, 12), t = n * a;
           return nombre(n, suit([entoure(repete('💎', av(a)))], `Elle parcourt ${t} cases en tout. ${PIERRE}`),
             [PAR_TOUR, `Combien de fois ${a} dans ${t} ?`],
-            [[t - a, `La boucle <b>multiplie</b> : cherche combien de fois ${a} dans ${t}.`], [t * a, `${t}, c'est déjà le <b>total</b>.`]]);
+            [[t - a, `La boucle <b>multiplie</b> : combien de fois ${a} dans ${t} ?`], [t * a, `${t}, c'est déjà le <b>total</b>.`]]);
         },
         D522: () => {
           const { a, b, n } = tire(() => ({ a: ent(2, 9), b: ent(2, 9), n: ent(3, 10) }), x => x.a !== x.b), t = n * a + b;
@@ -255,7 +254,7 @@
           const a = ent(3, 25);
           return nombre(4 * a, suit([repete(4, av(a), [parmi(COTES)])], EN_TOUT),
             ['Quelle figure dessine-t-elle ?', `C'est un carré. Chaque côté mesure ${a} cases.`],
-            [[a, 'Le bloc est dans une <b>boucle</b>.'], [0, 'Elle revient au départ, mais on demande les cases <b>parcourues</b>.'], [a * a, 'Ça, c\'est une <b>aire</b>. On demande la longueur du trajet.']], CASES);
+            [[a, 'Le bloc est dans une <b>boucle</b>.'], [0, 'Elle revient au départ, mais compte les cases <b>parcourues</b>.'], [a * a, 'Ça, c\'est une <b>aire</b>. Cherche la longueur du trajet.']], CASES);
         },
       },
       difficile: {
@@ -349,13 +348,13 @@
           const a = ent(2, 9), b = ent(2, 15), x = ent(2, 12), y = a * x + b;
           return nombre(x, machine(`( ( réponse × ${a} ) + ${b} )`, `La machine affiche ${y}. Quel nombre Zoé a-t-elle tapé ?`),
             [ARRIERE, `Avant d'ajouter ${b}, le calcul valait ${y - b}.`],
-            [[y - b, 'Il reste encore à <b>défaire</b> la multiplication.'], [y * a + b, CHERCHE_ENTREE(y)], [y / a - b, 'Défais d\'abord la <b>dernière</b> opération : l\'addition.']]);
+            [[y - b, 'Il reste encore à <b>défaire</b> la multiplication.'], [y * a + b, CHERCHE_ENTREE(y)], [y / a - b, 'Commence par défaire l\'<b>addition</b>.']]);
         },
         D540: () => {
           const a = ent(2, 12), b = ent(2, 9), x = ent(2, 12), y = (x + a) * b;
           return nombre(x, machine(`( ( réponse + ${a} ) × ${b} )`, `La machine affiche ${y}. Quel nombre Zoé a-t-elle tapé ?`),
             [ARRIERE, `Avant de multiplier par ${b}, le calcul valait ${y / b}.`],
-            [[y / b, 'Il reste encore à <b>défaire</b> l\'addition.'], [(y - a) / b, 'Défais d\'abord la <b>dernière</b> opération : la multiplication.'], [(y + a) * b, CHERCHE_ENTREE(y)]]);
+            [[y / b, 'Il reste encore à <b>défaire</b> l\'addition.'], [(y - a) / b, 'Commence par défaire la <b>multiplication</b>.'], [(y + a) * b, CHERCHE_ENTREE(y)]]);
         },
         D541: () => {
           const { a, b, x } = tire(() => ({ a: ent(2, 5), b: ent(1, 9), x: ent(1, 9) }), v => v.x * v.a + v.b <= 25), s = x * a + b;
