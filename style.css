@@ -984,31 +984,59 @@ body {
 .sentier { --autour: 390px; display: block; width: clamp(205px, (100dvh - var(--autour)) * 8 / 9, min(100%, 430px)); aspect-ratio: 8 / 9; margin: 0 auto; border-radius: 22px; box-shadow: var(--shadow); touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
 .sentier:active { cursor: grabbing; }
 .sentier-texte { margin-bottom: 14px; padding: 12px 20px; }
-.st-ciel { fill: #d9f1ff; }
-.st-grotte { fill: #6b5a94; }
-.st-herbe { stroke: #63c78a; stroke-width: 5; }
+.st-herbe { stroke: #58bd6c; stroke-width: 8; }
+.st-bord { stroke: #6b4a2a; stroke-width: 18; stroke-linecap: round; }
 .st-chemin { stroke: #f3d9a4; stroke-width: 14; stroke-linecap: round; }
 .st-cran { stroke: #a9793f; stroke-width: 1.5; }
 .st-cran.fort { stroke-width: 3.5; }
-.st-repere, .st-valeur { font-size: 15px; font-weight: 700; fill: var(--ink); text-anchor: end; dominant-baseline: central; }
+.st-repere, .st-valeur { font-size: 15px; font-weight: 700; fill: var(--ink); text-anchor: end; dominant-baseline: central; stroke: #e8f7fb; stroke-width: 4; stroke-linejoin: round; paint-order: stroke; }
 .st-entree, .st-depart { font-size: 12px; font-weight: 600; fill: var(--ink); }
-.st-depart { text-anchor: end; dominant-baseline: central; }
-.st-repere.nuit, .st-depart.nuit { fill: #fff; }
+.st-entree { text-anchor: middle; dominant-baseline: central; }
+.st-depart { text-anchor: end; dominant-baseline: central; stroke: #fff; stroke-width: 4; stroke-linejoin: round; paint-order: stroke; }
+.st-repere.nuit, .st-depart.nuit { fill: #fff; stroke: #3c2d63; }
 .st-bouge { transition: transform .15s ease-out; }
 .st-ici { stroke: var(--pink); stroke-width: 5; stroke-linecap: round; }
-.st-valeur { font-size: 26px; text-anchor: start; stroke: #fff; stroke-width: 4; paint-order: stroke; }
-.sentier-scene { display: flex; background: linear-gradient(135deg, #fff3d6, #ffe1ec); }
-.sentier-scene svg { flex: none; width: auto; }
-.sentier-scene div { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 8px; }
-.sentier-scene div > b { font-size: 22px; color: var(--lagon); }
-.st-trajet { fill: none; stroke: var(--pink); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; animation: stTrajet 1.6s .4s ease-in-out both; }
-.st-arrivee { fill: var(--pink); stroke: #fff; stroke-width: 2; animation: dcIn .4s 1.9s both; transform-box: fill-box; transform-origin: center; }
+.st-valeur { font-size: 26px; text-anchor: start; stroke: #fff; }
+/* le décor vit : nuages, soleil, palmes, torches et cristaux */
+.st-nuage { animation: stNuage 11s calc(var(--k) * -3.7s) ease-in-out infinite; }
+.st-rayons { transform-origin: 42px 44px; animation: stTourne 24s linear infinite; }
+.st-palme { transform-origin: 4px -55px; animation: stPalme 4.5s ease-in-out infinite; }
+.st-flamme { transform-origin: 0 0; animation: stFlamme .7s calc(var(--k) * -.33s) ease-in-out infinite; }
+.st-halo { animation: stHalo 1.9s calc(var(--k) * -.7s) ease-in-out infinite; }
+.st-eclat { opacity: 0; animation: stEclat 2.6s calc(var(--k) * -.47s) ease-in-out infinite; }
+@keyframes stNuage { 50% { transform: translateX(22px); } }
+@keyframes stTourne { to { transform: rotate(360deg); } }
+@keyframes stPalme { 50% { transform: rotate(4deg); } }
+@keyframes stFlamme { 50% { transform: scale(.88, 1.14); } }
+@keyframes stHalo { 50% { opacity: .55; } }
+@keyframes stEclat { 50% { opacity: 1; } }
+/* la victoire : un saut par cran, puis le coffre apparait et s'ouvre */
+.st-saut { animation: stSaut var(--dur) var(--d) linear both; }
+.st-trajet { fill: none; stroke: var(--pink); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 1; animation: stTrajet var(--dur) .25s linear both; }
+.st-coffre { animation: stCoffre .35s var(--d) cubic-bezier(.3, 1.6, .5, 1) both; }
+.st-couvercle { transform-origin: -16px -14px; animation: stOuvre .35s var(--d) cubic-bezier(.3, 1.6, .5, 1) both; }
+.st-lueur { animation: stLueur .3s var(--d) ease-out both; }
+@keyframes stSaut { 50% { transform: translate(8px, calc(var(--dy) / 2 - 9px)); } to { transform: translateY(var(--dy)); } }
 @keyframes stTrajet { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@media (prefers-reduced-motion: reduce) { .st-bouge { transition: none; } }
+@keyframes stCoffre { from { transform: scale(0); opacity: 0; } }
+@keyframes stOuvre { to { transform: translateY(-7px) rotate(-24deg); } }
+@keyframes stLueur { from { opacity: 0; } }
+.sentier-mini { border-radius: 14px; overflow: hidden; }
+/* écran large et bas : l'énoncé à côté, le sentier prend toute la hauteur */
+@media (min-width: 900px) and (max-height: 820px) {
+  .exercice:has(.sentier) { display: grid; grid-template-columns: minmax(0, 380px) auto; justify-content: center; align-items: center; column-gap: 48px; }
+  .sentier { --autour: 250px; }
+  .sentier-texte { margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .st-bouge { transition: none; }
+  .st-saut, .st-trajet, .st-coffre, .st-couvercle, .st-lueur { animation-delay: 0s; }
+  .st-nuage, .st-rayons, .st-palme, .st-flamme, .st-halo { animation: none; }
+  .st-eclat { animation: none; opacity: .8; }
+}
 @media (max-width: 600px) {
   .sentier { --autour: 270px; }
   .sentier-texte { margin-bottom: 8px; padding: 8px 14px; font-size: 17px; }
-  .sentier-scene div > b { font-size: 18px; }
 }
 
 /* partage */

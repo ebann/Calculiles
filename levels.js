@@ -367,7 +367,7 @@
         'Pour trouver l\'opposé, on change le signe.'] },
       indices: ['Repère 7 sur le sentier. Le trésor est de l\'autre côté de 0.', 'Compte autant de crans que de 0 à 7, dans l\'autre sens.'],
       fact: 'Un seul nombre est égal à son opposé : c\'est 0.' },
-    { id: 'nombres-5e-06', code: 'N06', type: 'sentier', notion: 'comparer-relatifs', name: 'Le plus petit niveau', mode: 'placer', rep: -8,
+    { id: 'nombres-5e-06', code: 'N06', type: 'sentier', notion: 'comparer-relatifs', name: 'Le plus petit niveau', mode: 'placer', rep: -8, coffres: [-3, 2, -8],
       texte: 'Trois coffres sont aux niveaux −3, 2 et −8. Va au niveau <b>le plus petit</b>.',
       rappel: { t: '🔎 Comparer des nombres relatifs', x: calcul('−6 &lt; −1 &lt; 4'), h: [
         'Plus on descend sur le sentier, plus le nombre est petit.',
