@@ -1,0 +1,57 @@
+/* Calculîles — le mouvement des dessins de la Fête du Hasard (dessins/hasard.js).
+   Les classes ds-pose et ds-part viennent de dessins/lettres.css, ds-deroule et ds-cheval de dessins/proportions.css, ds-tourne de dessins/formes.css, les autres classes communes de style.css. */
+.dessin .ds-ampoule { animation: dsAmpoule 1.8s calc(var(--k) * -.55s) ease-in-out infinite; }
+.dessin .ds-flotte { transform-origin: 50% 100%; animation: dsFlotte 4.2s calc(var(--k) * -1.3s) ease-in-out infinite; }
+.dessin .ds-grande-roue { animation: dsTourneRond 14s linear infinite; }
+.dessin .ds-marche-train { animation: dsTrain 3s ease-in-out infinite; }
+.dessin .ds-vise { animation: dsVise 1.6s ease-in-out infinite; }
+.dessin .ds-de-saute { transform-box: view-box; transform-origin: 0 0; animation: dsDeSaute 3.4s infinite; }
+.dessin .ds-ombre-de { animation: dsOmbreDe 3.4s infinite; }
+.dessin .ds-range { transform-box: view-box; transform-origin: 0 0; transform: translate(var(--dx), var(--dy)); }
+.dessin :is(.ds-roue-hesite, .ds-roue-lance, .ds-reste-droit) { transform-box: view-box; transform-origin: var(--o); }
+.dessin .ds-roue-hesite { animation: dsHesiteRoue 4.5s ease-in-out infinite; }
+.dessin .ds-allume, .dessin .ds-eventail, .dessin .ds-carte-face, .dessin .ds-rabat, .dessin .ds-ticket { opacity: 0; }
+.dessin .ds-eventail { stroke-dasharray: 0 360; }
+.dessin .ds-nivelle { transform-origin: 50% 100%; }
+.dessin .ds-sort { transform: translate(var(--x), var(--y)) rotate(var(--a)); }
+.dessin .ds-env-gagne { fill: #fff6dc; }
+/* un jeton en l'air montre une face, puis l'autre */
+.dessin .ds-lance-jeton { animation: dsLanceJeton 2.4s ease-in-out infinite; }
+.dessin .ds-cote { transform-box: view-box; transform-origin: 0 0; animation: dsCote 1.6s linear infinite; }
+.dessin .ds-envers { opacity: 0; animation-delay: -.8s; }
+
+.gagne .ds-range { animation: dsRange .8s .3s ease-in-out both; }
+.gagne .ds-creve { animation: dsClignote .5s 2s ease-in-out 3; }
+.gagne .ds-eventail { opacity: 1; animation: dsEventail 1.2s .3s cubic-bezier(.45, .1, .3, 1) both; }
+.gagne .ds-nivelle { animation: dsNivelle 1s .4s cubic-bezier(.45, .1, .3, 1) both; }
+.gagne .ds-carte-dos { animation: dsCarteDos .25s calc(.2s + var(--k) * .2s) ease-in both; }
+.gagne .ds-carte-face { animation: dsCarteFace .3s calc(.45s + var(--k) * .2s) ease-out both; }
+.gagne .ds-face-paire { animation: dsFacePaire .5s calc(1.3s + var(--k) * .1s) ease-in-out 2; }
+.gagne .ds-roue-hesite { animation: none; }
+.gagne :is(.ds-roue-lance, .ds-reste-droit) { animation: dsRoueLance 1.5s .1s cubic-bezier(.2, .6, .25, 1) both; }
+.gagne .ds-allume { animation: dsParait .25s calc(1.5s + var(--k) * .18s) both; }
+.gagne .ds-sort { animation: dsSort .6s calc(.1s + var(--k) * 40ms) cubic-bezier(.4, 1.2, .5, 1) both; }
+.gagne .ds-ferme { animation: dsParait .2s 1.5s reverse both; }
+.gagne .ds-rabat { animation: dsParait .2s 1.5s both; }
+.gagne .ds-env-gagne { fill: #ffc7dd; }
+.gagne .ds-ticket { animation: dsTicket .45s 1.6s cubic-bezier(.3, 1.6, .5, 1) both; }
+
+@keyframes dsAmpoule { from, to { opacity: 1; } 50% { opacity: .45; } }
+@keyframes dsFlotte { from, to { transform: rotate(-4deg); } 50% { transform: translateY(-3px) rotate(4deg); } }
+@keyframes dsTrain { from, to { transform: translateX(-2px); } 50% { transform: translateX(3px); } }
+@keyframes dsVise { 50% { transform: translateX(6px); } }
+@keyframes dsDeSaute { 0% { transform: none; animation-timing-function: ease-out; } 30% { transform: translateY(-16px) rotate(180deg); animation-timing-function: ease-in; } 60% { transform: rotate(360deg); } 66% { transform: rotate(360deg) scale(1.06, .92); } 72%, 100% { transform: rotate(360deg); } }
+@keyframes dsOmbreDe { 0%, 60%, 100% { transform: none; } 30% { transform: scale(.65); } }
+@keyframes dsHesiteRoue { from, to { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes dsLanceJeton { from, to { transform: translateY(6px); } 50% { transform: translateY(-7px); } }
+@keyframes dsCote { 0% { transform: none; opacity: 1; } 25% { transform: scaleY(.04); opacity: 1; } 25.1%, 74.9% { transform: scaleY(.04); opacity: 0; } 75% { transform: scaleY(.04); opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes dsRange { to { transform: translate(var(--x), var(--y)) scale(var(--s)); } }
+@keyframes dsClignote { 50% { opacity: .1; } }
+@keyframes dsEventail { to { stroke-dasharray: 120 360; } }
+@keyframes dsNivelle { to { transform: scaleY(var(--s)); } }
+@keyframes dsCarteDos { to { transform: scaleX(0); } }
+@keyframes dsCarteFace { from { opacity: 1; transform: scaleX(0); } to { opacity: 1; transform: none; } }
+@keyframes dsFacePaire { 50% { transform: translateY(-12px); } }
+@keyframes dsRoueLance { to { transform: rotate(var(--a)); } }
+@keyframes dsSort { to { transform: none; } }
+@keyframes dsTicket { from { opacity: 0; transform: none; } to { opacity: 1; transform: translateY(-8px); } }
