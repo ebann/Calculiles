@@ -1074,6 +1074,13 @@ body {
 .partage-scene .pt-lingot { height: 74px; }
 /* écran d'ordinateur bas : le lingot ne garde pas de vide autour, la fenêtre ne défile pas */
 @media (min-width: 601px) and (max-height: 700px) { .partage-scene { min-height: 0; } }
+/* écran d'ordinateur bas, une étape ou une île s'ouvre : les marges se resserrent pour le coffre à code et le programme de Pépite */
+@media (min-width: 601px) and (max-height: 700px) {
+  .coffre-scene { --haut: 140px; }
+  #win-modal .modal-card:has(#win-note b):has(.bc-mini) { padding-top: 10px; padding-bottom: 10px; }
+  #win-modal .modal-card:has(#win-note b):has(.bc-mini) .modal-actions { margin-top: 8px; }
+  #win-modal .modal-card:has(#win-note b):has(.win-eq .prog) .win-eq { margin: 4px 0; padding: 4px; }
+}
 .pt-pile { position: relative; width: 100%; }
 .pt-pile .pt-modele { position: absolute; inset: 20px 20px 0 2px; margin: 0; border: 3px solid var(--pink); animation: ptPile 1.2s .5s ease-in-out both; }
 .pt-pile .pt-modele > * { background: none; box-shadow: none; }
