@@ -760,11 +760,17 @@ function create(G) {
   /* =========================================================
      VÉRIFICATION
      ========================================================= */
-  // check() du type → { ok, msg, neutre } : neutre = pas accepté, mais pas une erreur (rien de choisi…)
+  /* check() du type → { ok, msg, neutre } : neutre = pas accepté, mais pas une erreur (rien de choisi…)
+     ou une promesse de ce résultat, quand le type montre d'abord une animation : le jeu attend, busy est vrai */
   function check() {
     if (!state || state.busy) return;
     Sound.init();
-    const { ok, neutre, msg } = typeOf(state.q).check(state.q, state);
+    const mine = state, res = typeOf(state.q).check(state.q, state);
+    if (!res || typeof res.then !== 'function') { verdict(res); return; }
+    state.busy = true;
+    res.finally(() => { mine.busy = false; }).then(r => { if (state === mine) verdict(r); });   // parti entre-temps : ignoré
+  }
+  function verdict({ ok, neutre, msg }) {
     if (ok) { if (state.onWin) state.onWin(msg); else win(msg); return; }
     if (neutre) { Sound.nope(); say(msg, 'oh'); return; }
     state.wrong++;

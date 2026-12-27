@@ -1,0 +1,78 @@
+/* Calculîles — le mouvement des dessins du Phare des Algorithmes (dessins/algo.js).
+   Les classes ds-pose, ds-feuillage et ds-tangue viennent de dessins/lettres.css et dessins/proportions.css, les autres classes communes de style.css. */
+.dessin :is(.ds-chiffre, .ds-reste, .ds-eclat) { opacity: 0; }
+.dessin .ds-scintille { animation: dsScintille 2.6s calc(var(--k) * -.7s) ease-in-out infinite; }
+.dessin .ds-derive { animation: dsDerive 9s calc(var(--k) * -3s) ease-in-out infinite; }
+.dessin .ds-mouette { animation: dsMouette 3.4s calc(var(--k) * -1.1s) ease-in-out infinite; }
+.dessin .ds-pince { transform-origin: 0 100%; animation: dsPince 1.7s calc(var(--k) * -.5s) ease-in-out infinite; }
+.dessin .ds-trotte { animation: dsNage 1.2s ease-in-out infinite; }
+.dessin .ds-bras { transform-origin: 0 50%; animation: dsTape 1.5s ease-in-out infinite; }
+.dessin .ds-engrenage { animation: dsEngrenage 7s linear infinite; }
+.dessin .ds-curseur { animation: dsCurseur 1.1s steps(1) infinite; }
+.dessin .ds-jet { animation: dsJet 2.2s ease-out infinite; }
+.dessin .ds-papillon { transform-box: view-box; transform-origin: 0 0; animation: dsPapillon 11s ease-in-out infinite; }
+.dessin .ds-crochet { transform-origin: 50% 0; animation: dsBalance 3s ease-in-out infinite; }
+.dessin .ds-faisceau { transform-box: view-box; transform-origin: var(--o); }
+.dessin .ds-trace { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+.dessin .ds-pousse { transform-origin: 50% 100%; transform: scale(0); }
+.dessin .ds-jeton-entre { opacity: 0; }
+.dessin :is(.ds-carre, .ds-tour-pepite) { transform-box: view-box; transform-origin: 0 0; }
+
+/* sur téléphone, un choix laisse plus de place au dessin qu'un pavé */
+@media (max-width: 600px) { .exercice:has(.choix-liste) svg.dessin.dessin:is(.ds-jardin-phare, .ds-machine-gardien) { max-height: 112px; } }
+/* une réponse en blocs reste sur sa ligne ; une réponse longue laisse sa place au dessin */
+:is(.win-eq, .choix-scene > b) .prog { display: inline-flex; margin: 0; vertical-align: middle; }
+@media (min-width: 601px) and (max-height: 700px) { .choix-scene:has(.ds-jardin-phare) > b { flex: none; width: 150px; font-size: 22px; } }
+
+.gagne .ds-chiffre { animation: dsChiffre var(--d) var(--t) linear; }
+.gagne .ds-reste { animation: dsParait .15s var(--t) both; }
+.gagne .ds-eteint { animation: dsParait .05s .3s reverse both; }
+.gagne .ds-faisceau { animation: dsFaisceau 1.6s .2s ease-in-out both; }
+.gagne .ds-parcours { animation: dsParcours 1.62s .32s linear both; }
+.gagne .ds-bonds { animation: dsBonds 1.8s .3s ease-in-out both; }
+.gagne .ds-bonds .ds-trotte { animation: dsNage .3s 7 ease-in-out; }
+.gagne .ds-trace { opacity: 1; animation: dsTrait 1.6s .2s linear both; }
+.gagne .ds-carre { animation: dsCarre 1.6s .2s linear both; }
+.gagne .ds-pousse { animation: dsPousse .5s calc(1.1s + var(--k) * 90ms) cubic-bezier(.3, 1.7, .5, 1) both; }
+.gagne .ds-ancien { animation: dsParait .3s .7s reverse both; }
+.gagne .ds-ecarte { animation: dsEcarte .6s .3s cubic-bezier(.4, 1.3, .5, 1) both; }
+.gagne .ds-jeton-entre { animation: dsJetonEntre .9s .1s ease-in both; }
+.gagne .ds-engrenage { animation-duration: 1.3s; }
+.gagne .ds-ronronne { animation: dsRonronne .16s .9s 9 linear; }
+.gagne .ds-eclat { animation: dsEclat .35s calc(2.1s + var(--k) * 45ms) cubic-bezier(.3, 1.7, .5, 1) both; }
+.gagne .ds-crochet { animation: dsParait .3s reverse both; }
+.gagne .ds-gonfle { animation: dsGonfle .5s 1.25s cubic-bezier(.3, 1.8, .5, 1) both; }
+.gagne .ds-tour-terrasse { animation-duration: 1.76s; animation-delay: .3s; }
+.gagne .ds-tour-pepite { animation: dsTourPepite 1.76s .3s linear both; }
+
+/* les décors des grilles : la grande lampe balaie la plage, du bas vers le haut */
+.dessin :is(.ds-balaye, .ds-grand-faisceau) { transform-box: view-box; transform-origin: var(--o); }
+.gagne .ds-balaye { animation: dsBalaye 2.4s ease-in-out infinite alternate; }
+.gagne .ds-grand-faisceau { animation: dsGrandFaisceau 2.2s .2s ease-in-out both; }
+
+/* sans animation, les décors des grilles montrent tout de suite leur état final */
+@media (prefers-reduced-motion: reduce) { .gagne .bc-dessin :is(.ds-reste, .ds-pose) { opacity: 1; } }
+
+@keyframes dsBalaye { from { transform: rotate(-5deg); } to { transform: rotate(8deg); } }
+@keyframes dsGrandFaisceau { from { transform: rotate(-85deg); } 70% { transform: rotate(14deg); } to { transform: none; } }
+@keyframes dsScintille { 50% { opacity: .25; transform: scale(.7); } }
+@keyframes dsDerive { from, to { transform: translateX(-5px); } 50% { transform: translateX(8px); } }
+@keyframes dsMouette { from, to { transform: none; } 25% { transform: translate(4px, -3px) scaleY(.6); } 50% { transform: translate(7px, 1px); } 75% { transform: translate(3px, 3px) scaleY(.7); } }
+@keyframes dsPince { 0%, 60%, 100% { transform: none; } 70%, 90% { transform: rotate(-22deg); } 80% { transform: rotate(6deg); } }
+@keyframes dsTape { 0%, 50%, 100% { transform: none; } 25%, 75% { transform: rotate(16deg); } }
+@keyframes dsEngrenage { to { transform: rotate(calc(var(--sens) * 360deg)); } }
+@keyframes dsCurseur { 50% { opacity: 0; } }
+@keyframes dsJet { from { transform: scale(.3); opacity: 1; } to { transform: scale(1.9); opacity: 0; } }
+@keyframes dsPapillon { from, to { transform: translate(226px, 88px); } 25% { transform: translate(214px, 60px) rotate(-14deg); } 50% { transform: translate(236px, 76px) rotate(10deg); } 75% { transform: translate(218px, 92px) rotate(-8deg); } }
+@keyframes dsChiffre { from, to { opacity: 1; } }
+@keyframes dsFaisceau { 38%, 55% { transform: rotate(90deg); } 95%, 100% { transform: rotate(180deg); } }
+@keyframes dsParcours { 44.4% { transform: translate(80px, 0); } 77.8% { transform: translate(80px, -60px); } to { transform: translate(120px, -60px); } }
+@keyframes dsBonds { 15% { transform: translateX(45px); } 31% { transform: translateX(90px); } 47% { transform: translateX(135px); } 63% { transform: translateX(180px); } 79% { transform: translateX(225px); } to { transform: translateX(248px); } }
+@keyframes dsCarre { 21% { transform: translate(var(--c), 0); } 25% { transform: translate(var(--c), 0) rotate(90deg); } 46% { transform: translate(var(--c), var(--c)) rotate(90deg); } 50% { transform: translate(var(--c), var(--c)) rotate(180deg); } 71% { transform: translate(0, var(--c)) rotate(180deg); } 75% { transform: translate(0, var(--c)) rotate(270deg); } 96% { transform: rotate(270deg); } to { transform: rotate(360deg); } }
+@keyframes dsPousse { to { transform: none; } }
+@keyframes dsEcarte { to { transform: translate(var(--x), var(--y)); } }
+@keyframes dsJetonEntre { from { opacity: 0; transform: translateY(-14px); } 25%, 45% { opacity: 1; transform: none; } 90% { opacity: 1; transform: translate(56px, 14px) scale(.8); } to { opacity: 0; transform: translate(70px, 14px) scale(.6); } }
+@keyframes dsRonronne { 25% { transform: translate(1px, -1px); } 75% { transform: translate(-1px, 1px); } }
+@keyframes dsEclat { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: none; } }
+@keyframes dsGonfle { from { transform: scale(.4); } to { transform: none; } }
+@keyframes dsTourPepite { 30% { transform: translate(140px, 0); } 31.8% { transform: translate(140px, 0) rotate(90deg); } 48.2% { transform: translate(140px, 80px) rotate(90deg); } 50% { transform: translate(140px, 80px) rotate(180deg); } 80% { transform: translate(0, 80px) rotate(180deg); } 81.8% { transform: translate(0, 80px) rotate(270deg); } 98.2% { transform: rotate(270deg); } to { transform: rotate(360deg); } }
