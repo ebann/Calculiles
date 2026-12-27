@@ -113,7 +113,7 @@ window.TYPES.tableau = ({ $, $$, Sound, shake, etat }) => {
     rappel: q => q.rappel,
     hint: step => { const { indices } = etat().q; return indices[Math.min(step, indices.length - 1)]; },
     winText: q => `Réponse : <span class="c">${trouves(q)}</span>`,
-    winScene: q => `<div class="scene choix-scene">${q.dessin ? `${dessin(q.dessin, true)}<b>💎 ${trouves(q)}</b>` : complet(q)}</div>`,
+    winScene: q => `<div class="scene choix-scene">${dessin(q.dessin, true) || complet(q)}</div>`,
     tuto: [
       ['#exercice .tb-gauche > .tableau', 'Les cases dorées sont <b>vides</b>. Touche celle que tu veux remplir.'],
       ['#exercice .nombre-pave', 'Tape le nombre ici, puis passe à la case suivante.'],

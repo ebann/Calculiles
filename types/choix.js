@@ -37,7 +37,8 @@ window.TYPES.choix = ({ $, $$, Sound, shake, etat }) => {
     rappel: q => q.rappel,
     hint: step => { const { indices } = etat().q; return indices[Math.min(step, indices.length - 1)]; },
     winText: q => `Réponse : <span class="c">${q.choix[q.ok]}</span>`,
-    winScene: q => `<div class="scene choix-scene">${dessin(q.dessin, true) || `<span>${q.texte}</span>`}<b>💎 ${q.choix[q.ok]}</b></div>`,
+    // la réponse est déjà en haut de la fenêtre : un dessin prend tout le cadre, l'énoncé seul la reprend
+    winScene: q => `<div class="scene choix-scene">${dessin(q.dessin, true) || `<span>${q.texte}</span><b>💎 ${q.choix[q.ok]}</b>`}</div>`,
     tuto: [['#exercice', 'Lis la question, puis touche la <b>bonne réponse</b>.']],
     verifie(q) {
       if (!Array.isArray(q.choix) || q.choix.length < 2) return 'il faut au moins deux choix';
