@@ -186,7 +186,7 @@ window.TYPES.choix = jeu => ({
 | Clé | Rôle |
 | --- | --- |
 | `build(zone, q, state)` | Dessine l'exercice dans `#exercice`. |
-| `check(q, state)` | Renvoie `{ ok, msg, neutre }`. `neutre` : ni juste ni faux (rien de rempli). Le moteur compte l'erreur, joue le son et ajoute `texts.nudge`. |
+| `check(q, state)` | Renvoie `{ ok, msg, neutre }`. `neutre` : ni juste ni faux (rien de rempli). Le moteur compte l'erreur, joue le son et ajoute `texts.nudge`. Peut renvoyer une promesse de ce résultat, pour montrer d'abord une animation : ✓, l'aide et « recommencer » attendent, et le résultat est ignoré si le joueur est parti. |
 | `label(q)` | Sous-titre de la pierre de chemin. |
 | `rappel(q)` | Le rappel de cours : `{ t: titre, h: [points], x: html en plus }`. |
 | `hint(step)` | Le texte de l'indice n° `step` (la question est dans `etat().q`). |
