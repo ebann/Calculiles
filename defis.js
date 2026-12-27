@@ -15,11 +15,15 @@
   const par = n => n < 0 ? `(${nb(n)})` : nb(n);
   const insecable = s => s.replace(/ ([?!:;])/g, '\u00a0$1');
   // les pièges [réponse fausse, message] : on garde les nombres qu'on peut taper et différents de la bonne réponse, le premier d'abord.
-  // Un nombre à virgule ne sert que si le pavé a la touche ',' ; il s'arrête au plus tard aux millièmes
+  // Un nombre à virgule ne sert que si le pavé a la touche ',' ; il s'arrête au plus tard aux millièmes.
+  // Une fraction, écrite par fraction(), ne sert que si le pavé a la touche '/'
   const question = (rep, texte, indices, pieges, reste = {}) => ({ rep: String(rep), texte: insecable(texte), indices, ...reste,
-    pieges: Object.fromEntries(pieges.filter(([p]) => p !== rep && (Number.isInteger(p) || (reste.touches || '').includes(',') && /^-?\d+\.\d{1,3}$/.test(p))).reverse()) });
+    pieges: Object.fromEntries(pieges.filter(([p]) => p !== rep && (typeof p === 'string' ? (reste.touches || '').includes('/') : Number.isInteger(p) || (reste.touches || '').includes(',') && /^-?\d+\.\d{1,3}$/.test(p))).reverse()) });
 
   /* ---------- pour les fichiers de defis/ ---------- */
+  // n/d simplifiée, '2/3', ou un nombre si elle est entière : deux fractions égales s'écrivent donc pareil
+  const pgcd = (a, b) => b ? pgcd(b, a % b) : a;
+  const fraction = (n, d) => { const k = pgcd(n, d); return d === k ? n / k : `${n / k}/${d / k}`; };
   // des textes où un nombre reste collé à son unité (unites : 'kg|cm|m'), et « a-t-il » ou « est-il » entiers
   const mesures = unites => {
     const suivi = new RegExp(`(\\d|</i>) (?=(?:${unites})(?![\\p{L}\\d]))`, 'gu');
@@ -43,7 +47,7 @@
   const relatif = (rep, texte, indices, pieges, unite) => question(rep, texte, indices, pieges, { touches: '-', unite });
   const OPPOSE = 'Soustraire un nombre, c\'est ajouter son <b>opposé</b>.';
 
-  window.OUTILS_DEFIS = { ent, parmi, tire, nb, mesures, formes };
+  window.OUTILS_DEFIS = { ent, parmi, tire, nb, fraction, mesures, formes };
 
   window.DEFIS = {
     'fraction-quantite': {
