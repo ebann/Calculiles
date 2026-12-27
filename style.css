@@ -276,7 +276,18 @@ body {
    L'ARCHIPEL : la carte
    ========================================================= */
 /* sur ordinateur, le titre prend un peu plus de place */
-@media (min-width: 601px) { :root { --map-around: 185px; } }
+@media (min-width: 601px) {
+  :root { --map-around: 185px; }
+}
+/* écran large : la carte tient sans défiler. Le titre monte dans la place libre de la barre du haut,
+   et --map-around est la hauteur de tout ce qui n'est pas la carte. */
+@media (min-width: 1200px) {
+  :root { --map-around: 162px; }
+  .map-head { margin-top: -70px; pointer-events: none; }
+  body:not(.in-game) main { padding-bottom: 6px; }
+  #map-view .foot { margin-top: 6px; }
+}
+@media (min-width: 601px) and (max-height: 800px) { .map-svg .il-name { font-size: 18px; } .map-svg .il-prog { font-size: 14px; } }
 .map-svg { overflow: visible; border-radius: 0; box-shadow: none; }
 .il-name { font-size: 17px; font-weight: 600; fill: var(--ink); }
 .il-prog { font-size: 13px; font-weight: 600; fill: var(--or); }
