@@ -451,7 +451,7 @@
   const REFLETS = [[30, 34, 1.3], [68, 76, 1], [72, 30, .8], [26, 70, .7], [52, 52, .9]].map(([x, y, t], k) => eclat(x, y, t, `class="reflet" style="--d:${k * .7}s"`));
 
   // le nom de la pierre de chaque île ; sa forme et sa couleur viennent de la notion
-  const PIERRES = { nombres: 'Rubis', lettres: 'Émeraude', proportions: 'Saphir', formes: 'Diamant', hasard: 'Améthyste', algo: 'Perle dorée' };
+  const PIERRES = { nombres: 'Rubis', lettres: 'Émeraude', proportions: 'Saphir', formes: 'Diamant', hasard: 'Améthyste', algo: 'Topaze' };
   // le rang d'une notion : celui de sa dernière question, qui donne la pierre. L'avancement va de 0, première pierre du niveau, à 1, dernière
   const RANGS = Object.fromEntries(LEVELS.flatMap(l => l.questions).map((q, i) => [q.notion, i]));
   const parRang = notions => notions.sort((a, b) => RANGS[a.id] - RANGS[b.id]);

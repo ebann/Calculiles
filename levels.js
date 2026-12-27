@@ -20,6 +20,9 @@
   // les coordonnées d'un point : elles ne se séparent pas en fin de ligne
   const pt = (x, y) => `(${x}\u00a0;\u00a0${y})`.replace(/-/g, '−');
 
+  // un programme en blocs, à mettre dans un énoncé, et un calcul en blocs emboités : voir programme.js
+  const { prog, calcul: calculBlocs } = window.blocs;
+
   // « a-t-elle », « passe-t-on » : rien ne se coupe en fin de ligne : a${T}elle
   const T = '\u2060-\u2060t\u2060-\u2060';
 
@@ -186,6 +189,30 @@
     { id: 'unites', ile: 'formes', nom: 'Changer d\'unité', coupe: 'brillant', teinte: '#e3dcfa',
       fiche: '1 m = 10 dm, donc 1 m² = 10 × 10 = 100 dm² et 1 m³ = 10 × 10 × 10 = 1 000 dm³. Un litre, c\'est exactement 1 dm³.',
       exemple: '3 dm³ = 3 L, et 5 m² = 500 dm².' },
+    { id: 'ordonner', ile: 'algo', nom: 'Ranger des instructions', coupe: 'emeraude', teinte: '#f59e0b',
+      fiche: 'Un programme est une suite d\'instructions. Pépite les exécute une par une, dans l\'ordre, de haut en bas. Si on change l\'ordre, elle n\'arrive pas toujours au même endroit.',
+      exemple: '« avancer de 2, tourner à droite, avancer de 1 » et « avancer de 1, tourner à droite, avancer de 2 » mènent à deux cases différentes.' },
+    { id: 'tourner', ile: 'algo', nom: 'Tourner à droite ou à gauche', coupe: 'triangle', teinte: '#fbbf24',
+      fiche: 'Tourner, c\'est faire un quart de tour sur place : on change de direction, pas de case. La droite et la gauche sont celles de Pépite, pas les tiennes.',
+      exemple: 'Pépite regarde vers le haut. Elle tourne à droite : elle regarde vers la droite.' },
+    { id: 'prevoir-programme', ile: 'algo', nom: 'Prévoir un trajet', coupe: 'navette', teinte: '#eab308',
+      fiche: 'Pour prévoir ce que fait un programme, on le suit instruction par instruction. À chaque étape, on note la case et la direction.',
+      exemple: 'Pépite regarde vers la droite : avancer de 2, tourner à droite, avancer de 1. Elle arrive 2 cases à droite et 1 case plus bas.' },
+    { id: 'repeter', ile: 'algo', nom: 'Répéter n fois', coupe: 'ronde', teinte: '#fb923c',
+      fiche: 'Le bloc « répéter 4 fois » exécute 4 fois ce qu\'il contient. Ce qui est écrit après la boucle ne se fait qu\'une seule fois.',
+      exemple: `répéter 4 fois ( avancer de 3 ) : ${calcul('4 × 3 = 12')} cases.` },
+    { id: 'repeter-sequence', ile: 'algo', nom: 'Répéter plusieurs instructions', coupe: 'etoile', teinte: '#ffd76a',
+      fiche: 'Une boucle peut contenir plusieurs instructions. Elle les refait toutes, dans l\'ordre, à chaque tour. On cherche donc le motif qui se répète.',
+      exemple: 'répéter 4 fois ( avancer de 2 ; tourner à droite ) : Pépite fait le tour d\'un carré.' },
+    { id: 'modifier-programme', ile: 'algo', nom: 'Modifier un programme', coupe: 'hexagone', teinte: '#ffcf5c',
+      fiche: 'Les nombres d\'un programme sont ses paramètres. En changer un seul change le résultat, sans réécrire tout le programme.',
+      exemple: 'répéter 5 fois ( avancer de 2 ) fait 10 cases. Avec 7 à la place de 5, on en fait 14.' },
+    { id: 'entree-sortie', ile: 'algo', nom: 'L\'entrée et la sortie', coupe: 'goutte', teinte: '#d97706',
+      fiche: 'L\'entrée, c\'est ce qu\'on donne au programme : le nombre que l\'on tape. La sortie, c\'est ce que le programme affiche. Dans les blocs, le mot « réponse » contient ce qu\'on a tapé.',
+      exemple: 'Programme : dire ( réponse + 5 ). On tape 3 : l\'entrée est 3, la sortie est 8.' },
+    { id: 'expression-blocs', ile: 'algo', nom: 'Calculer avec des blocs', coupe: 'carree', teinte: '#f6b73c',
+      fiche: 'Un bloc de calcul peut en contenir un autre. On calcule d\'abord le bloc le plus à l\'intérieur : il joue le rôle des parenthèses.',
+      exemple: `( ( 3 + 1 ) × 5 ) : d'abord ${calcul('3 + 1 = 4')}, puis ${calcul('4 × 5 = 20')}.` },
   ];
 
   // le rappel des notions dont toutes les questions prennent le même
@@ -978,6 +1005,93 @@
         'Un petit cube de 1 dm de côté contient 1 litre.'] },
       indices: ['Un litre remplit un cube de 1 dm de côté.', 'Combien de ces petits cubes entrent dans un cube de 1 m de côté ?'],
       fact: 'Une piscine olympique de 50 m sur 25 m, profonde de 2 m, contient 2 500 m³ d\'eau. Cela fait 2 millions et demi de litres !' },
+
+    /* ---------- Le Phare des Algorithmes ---------- */
+    { id: 'algo-5e-04', code: 'A04', type: 'choix', notion: 'tourner', name: 'La lampe qui pivote', dessin: 'phare-dessus',
+      texte: `La lampe du phare éclaire vers le haut de la carte. Elle tourne à droite, puis encore à droite : vers où éclaire${T}elle ?`,
+      choix: ['vers la droite', 'vers le bas', 'vers la gauche', 'vers le haut'], ok: 1,
+      pieges: { 'vers la droite': 'Ça, c\'est après <b>un seul</b> quart de tour.', 'vers la gauche': 'Deux quarts de tour à droite, c\'est un <b>demi-tour</b>.', 'vers le haut': 'Non, il faudrait <b>quatre</b> quarts de tour.' },
+      rappel: { t: '🔄 Un quart de tour à droite', x: '<span>haut → droite → bas → gauche → haut</span>', h: [
+        'À droite, on tourne comme les aiguilles d\'une montre.',
+        'Ici, tourner, c\'est toujours un quart de tour.'] },
+      indices: ['Fais le premier quart de tour. Où éclaire la lampe maintenant ?', 'Fais le second en partant de cette nouvelle direction.'],
+      fact: 'Deux phares voisins n\'ont pas le même rythme d\'éclats. La nuit, les marins les reconnaissent rien qu\'en comptant !' },
+    { id: 'algo-5e-06', code: 'A06', type: 'nombre', notion: 'prevoir-programme', name: 'Le compteur de pas', dessin: 'empreintes', rep: '9', unite: 'cases',
+      texte: `Voici le programme de Pépite.${prog([['avance', 4], ['gauche'], ['avance', 3], ['droite'], ['avance', 2]])}Combien de cases parcourt\u2060-\u2060elle en tout ?`,
+      pieges: { '11': '« Tourner » se fait <b>sur place</b>.', '5': 'Ça, c\'est le nombre de <b>blocs</b>.', '7': 'Il y a <b>trois</b> blocs « avancer ».' },
+      rappel: { t: '👣 Compter les cases', x: `${prog([['avance', 2], ['droite'], ['avance', 5]])}<span>${calcul('2 + 5 = 7')} cases</span>`, h: [
+        'Seul « avancer » fait changer de case.',
+        '« Tourner » se fait sur place.'] },
+      indices: ['Quels blocs font changer de case ?', 'Ajoute les cases de tous les blocs « avancer ».'],
+      fact: 'En 1947, une équipe a trouvé un papillon de nuit coincé dans un ordinateur en panne. Elle l\'a collé dans son journal avec le mot « bug », qui veut dire « insecte » !' },
+    { id: 'algo-5e-09', code: 'A09', type: 'nombre', notion: 'repeter', name: 'La grande traversée', dessin: 'traversee', rep: '17', unite: 'cases',
+      texte: `Voici le programme de Pépite.${prog([['repete', 5, [['avance', 3]]], ['avance', 2]])}Combien de cases parcourt\u2060-\u2060elle en tout ?`,
+      pieges: { '25': '« Avancer de 2 » est <b>après</b> la boucle.', '15': 'Il reste un bloc <b>après</b> la boucle.', '5': '« Avancer de 3 » se fait <b>5 fois</b>.', '10': 'Dans la boucle, on <b>multiplie</b> : 5 fois 3 cases.' },
+      rappel: { t: '🔁 Boucle, puis suite', x: `${prog([['repete', 4, [['avance', 2]]], ['avance', 1]])}<span>${calcul('8 + 1 = 9')} cases</span>`, h: [
+        'On calcule d\'abord ce que fait la boucle.',
+        'On ajoute ensuite ce qui vient après.'] },
+      indices: ['Combien de cases fait la boucle toute seule ?', `Que se passe${T}il une fois la boucle finie ?`],
+      fact: 'En 2022, l\'ordinateur Frontier a dépassé un milliard de milliards de calculs par seconde. Il est très rapide, mais il ne fait que ce que dit son programme.' },
+    { id: 'algo-5e-12', code: 'A12', type: 'choix', notion: 'repeter-sequence', name: 'Le tour du jardin', dessin: 'jardin-phare',
+      texte: `Voici le programme de Pépite.${prog([['repete', 4, [['avance', 3], ['droite']]]])}Où est\u2060-\u2060elle à la fin ?`,
+      choix: ['sur sa case de départ', 'à 3 cases de sa case de départ', 'à 12 cases de sa case de départ'], ok: 0,
+      pieges: { 'à 3 cases de sa case de départ': 'Suis les <b>quatre</b> tours, et tourne bien.', 'à 12 cases de sa case de départ': 'Elle <b>parcourt</b> 12 cases, mais en tournant.' },
+      rappel: { t: '🔂 Avancer et tourner', x: `${prog([['repete', 2, [['avance', 1], ['droite']]]])}<span>deux côtés d'un carré</span>`, h: [
+        'Un quart de tour entre deux côtés : c\'est un angle droit.',
+        'Dessiner le trajet aide à prévoir la fin.'] },
+      indices: ['Dessine le trajet sur une feuille quadrillée.', 'Quelle figure obtiens-tu après quatre côtés ?'],
+      fact: 'Répète 6 fois « avancer, puis tourner de 60° » : tu dessines un hexagone, comme les alvéoles des abeilles.' },
+    { id: 'algo-5e-14', code: 'A14', type: 'nombre', notion: 'modifier-programme', name: 'Un carré plus grand', dessin: 'carre-corde', rep: '5',
+      texte: `Pépite fait le tour d'un carré : 12 cases en tout.${prog([['repete', 4, [['avance', 3, 'entoure'], ['droite']]]])}Par quel nombre remplacer le 3 pour qu'elle en parcoure 20 ?`,
+      pieges: { '20': '« Avancer » se fait <b>4 fois</b>.', '11': 'Partage les 8 cases de plus sur <b>4 côtés</b>.', '8': '8, c\'est la différence <b>en tout</b>. Et sur un seul côté ?', '10': 'Le bloc « avancer » se fait <b>4</b> fois, pas 2.' },
+      rappel: { t: '🔧 Changer un paramètre', x: `${prog([['repete', 2, [['avance', 7]]]])}<span>${calcul('2 × 7 = 14')} cases</span>`, h: [
+        'Regarde combien de fois le bloc est exécuté.',
+        'Le total, c\'est ce nombre de fois multiplié par le paramètre.'] },
+      indices: [`Combien de fois « avancer » est\u2060-\u2060il exécuté ?`, 'Les 20 cases se partagent également entre les côtés du carré.'],
+      fact: 'Le mot « robot » vient d\'une pièce de théâtre tchèque de 1920, écrite par Karel Čapek. Il est tiré d\'un mot qui veut dire « corvée ».' },
+    { id: 'algo-5e-15', code: 'A15', type: 'choix', notion: 'entree-sortie', name: 'La machine du gardien', dessin: 'machine-gardien',
+      texte: `Voici le programme de la machine.${prog([['demande', 'Combien de lampes ?'], ['dire', '( réponse × 2 )']])}Zoé tape 6 et la machine affiche 12. Quelle est l'entrée du programme ?`,
+      choix: ['12', '6', '2'], ok: 1,
+      pieges: { '12': 'Ça, c\'est la <b>sortie</b> : ce que la machine affiche.', '2': 'Personne ne tape le 2, il est <b>dans</b> le programme.' },
+      rappel: { t: '🚪 Entrée et sortie', x: '<span>on tape 3 → le programme → il affiche 8</span>', h: [
+        'L\'entrée, c\'est ce qu\'on donne au programme.',
+        'La sortie, c\'est ce qu\'il affiche.',
+        'Le mot « réponse » contient ce qu\'on a tapé.'] },
+      indices: [`Qu'est\u2060-\u2060ce que Zoé donne à la machine ?`, 'L\'entrée entre dans le programme, la sortie en ressort.'],
+      fact: 'Dans les années 1960, Margaret Hamilton dirigeait l\'équipe qui a écrit le programme de bord des vaisseaux Apollo, ceux qui ont emmené des humains sur la Lune.' },
+    { id: 'algo-5e-16', code: 'A16', type: 'nombre', notion: 'entree-sortie', name: 'Le message du phare', dessin: 'machine-message', rep: '25',
+      texte: `Voici le programme de la machine.${prog([['demande', 'Combien de bateaux ?'], ['dire', '( ( réponse × 3 ) + 4 )']])}Zoé tape 7 : quel nombre la machine affiche${T}elle ?`,
+      pieges: { '49': 'C\'est 7 qui est multiplié par 3. Le 4 s\'ajoute <b>après</b>.', '21': 'Il reste à <b>ajouter 4</b>.', '14': '« × 3 », c\'est une <b>multiplication</b>.', '7': '7, c\'est l\'<b>entrée</b>. Que fait le programme ensuite ?' },
+      rappel: { t: '🚪 Suivre une donnée', x: `${prog([['dire', '( réponse + 5 )']])}<span>on tape 3 : la machine affiche 8</span>`, h: [
+        '« Réponse » vaut le nombre tapé.',
+        'On calcule d\'abord le bloc le plus à l\'intérieur.'] },
+      indices: ['Remplace le mot « réponse » par le nombre que Zoé tape.', 'Commence par le bloc de calcul qui est à l\'intérieur.'],
+      fact: 'En français, le mot « ordinateur » a été proposé en 1955 par Jacques Perret, un professeur, à la demande de la société IBM.' },
+    { id: 'algo-5e-17', code: 'A17', type: 'nombre', notion: 'expression-blocs', name: 'Un bloc dans un bloc', dessin: 'blocs-emboites', rep: '20',
+      texte: 'Le bloc bleu est posé dans le bloc vert. Combien vaut le bloc entier ?',
+      pieges: { '14': 'Le bloc <b>2 + 3</b> se calcule en premier : il est à l\'intérieur.', '9': 'Le bloc vert est une <b>multiplication</b>.', '24': 'Entre 2 et 3, c\'est un <b>plus</b>.' },
+      rappel: { t: '🧮 Des blocs emboités', x: `${calculBlocs('( ( 6 − 1 ) × 2 )')}<span>${calcul('5 × 2 = 10')}</span>`, h: [
+        'Un bloc emboité se calcule d\'abord.',
+        'Il joue le rôle des parenthèses.'] },
+      indices: ['Commence par le bloc le plus à l\'intérieur.', 'Remplace le bloc bleu par son résultat.'],
+      fact: 'Blaise Pascal n\'avait pas 20 ans quand il a inventé, en 1642, une machine qui additionne : la Pascaline.' },
+    { id: 'algo-5e-18', code: 'A18', type: 'choix', notion: 'expression-blocs', name: 'Le tour de la terrasse', dessin: 'terrasse',
+      texte: 'La terrasse du phare est un rectangle de 7 m sur 4 m. Quel bloc calcule la longueur de son tour ?',
+      choix: [calculBlocs('( ( 2 × 7 ) + 4 )'), calculBlocs('( 7 × 4 )'), calculBlocs('( 2 × ( 7 + 4 ) )'), calculBlocs('( 7 + 4 )')], ok: 2,
+      pieges: { [calculBlocs('( ( 2 × 7 ) + 4 )')]: 'Ce bloc ne double que le <b>7</b>. Il manque une largeur.', [calculBlocs('( 7 × 4 )')]: 'Ça, c\'est l\'<b>aire</b> de la terrasse.', [calculBlocs('( 7 + 4 )')]: 'Ça, c\'est seulement <b>la moitié</b> du tour.' },
+      rappel: { t: '🧮 Une formule en blocs', x: `<span>aire d'un carré de côté 5 :</span>${calculBlocs('( 5 × 5 )')}`, h: [
+        'Un bloc emboité se calcule en premier.',
+        'Périmètre d\'un rectangle : deux longueurs et deux largeurs.'] },
+      indices: ['Combien de côtés de 7 m, et combien de côtés de 4 m ?', 'Calcule la valeur de chaque bloc, puis compare avec le tour.'],
+      fact: 'Pour l\'ordinateur, le signe de la multiplication est souvent une étoile : on écrit 7 * 4.' },
+    { id: 'algo-5e-19', code: 'A19', type: 'nombre', notion: 'expression-blocs', name: 'Le code du gardien', coffre: true, rep: '30',
+      texte: `Ce programme calcule le code du coffre.${prog([['demande', 'Ton nombre ?'], ['dire', '( ( réponse − 2 ) × 5 )']])}Zoé tape 8 : quel code obtient\u2060-\u2060elle ?`,
+      pieges: { '38': 'Fais d\'abord la <b>soustraction</b>.', '40': 'Tu as oublié d\'<b>enlever 2</b>.', '50': 'C\'est un <b>moins</b> : on enlève 2.', '10': 'Le 8 est la <b>réponse</b> tapée : il compte aussi.' },
+      rappel: { t: '🧮 Un programme de calcul', x: `${prog([['dire', '( ( réponse + 1 ) × 3 )']])}<span>on tape 4 : ${calcul('5 × 3 = 15')}</span>`, h: [
+        'On remplace « réponse » par le nombre tapé.',
+        'On va du bloc intérieur vers le bloc extérieur.'] },
+      indices: ['Remplace « réponse » par 8.', 'Quel bloc est à l\'intérieur ? Commence par lui.'],
+      fact: 'Le phare de Cordouan, au large de Bordeaux, est allumé depuis 1611. C\'est le plus ancien phare de France encore en service.' },
   ];
 
   /* ---------- L'archipel : une île par domaine, une étape par classe ----------
@@ -1020,7 +1134,11 @@
     { id: 'hasard', name: 'La Fête du Hasard', short: 'Hasard', emoji: '🎡', color: '#a55fe0', land: '#8fd48a', bossTime: 120, after: 'proportions-5e',
       about: 'Moyennes et probabilités, entre la grande roue et les dés.', stages: {} },
     { id: 'algo', name: 'Le Phare des Algorithmes', short: 'Algorithmes', emoji: '🗼', color: '#e8892b', land: '#cfe09a', bossTime: 120, after: 'hasard-5e',
-      about: 'Des blocs à remettre dans l\'ordre pour rallumer le phare.', stages: {} },
+      about: 'Des blocs à remettre dans l\'ordre pour rallumer le phare.',
+      stages: { '5e': [
+        'algo-5e-04', 'algo-5e-06', 'algo-5e-09', 'algo-5e-12', 'algo-5e-14', 'algo-5e-15',
+        'algo-5e-16', 'algo-5e-17', 'algo-5e-18', 'algo-5e-19',
+      ] } },
   ];
   const STAGES = { '5e': ['🌱', 'Niveau 5e'], '4e': ['🌿', 'Niveau 4e'], '3e': ['🌳', 'Niveau 3e'] };
 
@@ -1038,5 +1156,5 @@
     });
   });
 
-  Object.assign(window, { NOTIONS, QUESTIONS, LEVELS, ISLANDS, ECRITURE: { fr, calcul } });
+  Object.assign(window, { NOTIONS, QUESTIONS, LEVELS, ISLANDS, ECRITURE: { fr, calcul, prog, calculBlocs } });
 })();

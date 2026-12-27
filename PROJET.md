@@ -41,7 +41,7 @@ Une île par grand domaine du programme. Dans chaque île, les **étapes montent
 | ⚖️ Le Marché des Proportions | proportions, fonctions | proportionnalité, pourcentages, échelles, vitesse moyenne, tableaux de valeurs, formules simples écrites avec des mots, graphiques faits de points | ratios, quatrième proportionnelle, hausses et baisses en %, formules avec une lettre et courbes d'une grandeur en fonction d'une autre | image et antécédent, fonctions linéaires et affines | saphirs |
 | 📐 Les Pyramides des Formes | géométrie | repérage, angles et parallèles, triangles, symétrie centrale, parallélogrammes, aires, volumes et unités | Pythagore, droite des milieux, translations, pyramides et cônes | Thalès, trigonométrie (cosinus, sinus, tangente), vecteurs, boule | diamants |
 | 🎡 La Fête du Hasard | données, hasard | diagrammes, fréquences, moyenne, premières probabilités | moyenne pondérée, médiane, étendue, probabilités (évènement contraire, deux épreuves) | quartiles, boites à moustaches, probabilités (réunion et intersection) | améthystes |
-| 🗼 Le Phare des Algorithmes (bonus) | algorithmique | blocs façon Scratch à remettre dans l'ordre, boucles « répéter n fois » | conditions, variables | conditions composées, boucles « répéter jusqu'à » | le collier final |
+| 🗼 Le Phare des Algorithmes (bonus) | algorithmique | blocs façon Scratch à remettre dans l'ordre, boucles « répéter n fois », lire une donnée saisie, calculs en blocs | conditions, variables | conditions composées, boucles « répéter jusqu'à » | le collier final |
 
 Le tableau suit le [programme de mathématiques du cycle 4](https://www.education.gouv.fr/bo/2026/Hebdo10/MENE2602912A) (annexe 2, Bulletin officiel n° 10 du 5 mars 2026) pour les trois classes. Une notion absente du programme n'y entre pas : ni PGCD, ni homothéties.
 
@@ -127,6 +127,20 @@ Pas en 5e : la quatrième proportionnelle, les ratios, les hausses et les baisse
 
 Pas en 5e : le théorème de Pythagore, la droite des milieux, les translations, les pyramides et les cônes (4e).
 
+### Notions du Phare, étape 5e
+
+- Ranger des instructions dans l'ordre.
+- Tourner à droite ou à gauche : la droite de Pépite, pas celle de la joueuse.
+- Prévoir où mène un programme.
+- Répéter une instruction, puis plusieurs, un nombre de fois connu.
+- Changer un nombre d'un programme pour changer son résultat.
+- Reconnaitre l'entrée et la sortie. Le mot « réponse » contient ce qu'on a tapé : on le lit, on ne le change jamais.
+- Calculer un bloc emboité, et choisir le bloc qui traduit une formule.
+
+Une lanterne du phare s'allume aux questions A01, A02, A03, A11 et A13. A20 allume la grande lampe.
+
+Pas en 5e : créer ou modifier une variable, les conditions (4e), « répéter jusqu'à » (3e).
+
 ### Classe à l'accueil
 
 L'accueil demande le prénom, pas la classe : tout le monde commence en 5e.
@@ -178,9 +192,9 @@ Règles du jeu à connaître :
 - La première question d'une notion se manipule ou part d'une scène dessinée. Un choix ou un calcul convient quand aucun geste ne s'y prête.
 - `RAPPELS` range le rappel des notions dont toutes les questions prennent le même.
 - Une lettre qui tient la place d'un nombre s'écrit en italique, pour ne pas confondre x et ×. `calcul('3n + 2')` le fait seul ; dans une phrase, on écrit `<i>n</i>`. Un nom de question ou de notion et un `fact` n'acceptent pas de HTML : la lettre y reste droite.
-- Les dessins de la Crique sont dans `dessins.js`. Ceux de chaque autre île ont leur fichier et leur style dans `dessins/` (`lettres`, `proportions` et `formes`, en `.js` et en `.css`) : ils complètent `DESSINS.table` avec les petites fonctions de `DESSINS.aides`.
+- Les dessins de la Crique sont dans `dessins.js`. Ceux de chaque autre île ont leur fichier et leur style dans `dessins/` (`lettres`, `proportions`, `formes` et `algo`, en `.js` et en `.css`) : ils complètent `DESSINS.table` avec les petites fonctions de `DESSINS.aides`.
 - Quand toutes les questions d'une notion sont réussies, sa pierre est notée dans `save.collection`. L'écrin écrit le nom de la notion sous la pierre. Elle ne se perd jamais, même si la notion reçoit d'autres questions.
-- Chaque notion a sa pierre : `coupe` donne la forme, `teinte` la couleur (`#rrggbb`). Une coupe ne sert qu'une fois par île, et les teintes d'une île restent dans la même famille. `PIERRES` donne le nom de la pierre de chaque île.
+- Chaque notion a sa pierre : `coupe` donne la forme, `teinte` la couleur (`#rrggbb`). Une coupe ne sert qu'une fois par île, et les teintes d'une île restent dans la même famille. `PIERRES` donne le nom de la pierre de chaque île (des topazes pour le Phare).
 - Une pierre a trois états, notés dans `save.collection[<notion>]` : 1 brute, 2 taillée, 3 sertie. L'état ne baisse jamais. Le jeu emploie partout ces trois mots (`ETATS`).
 - On ne ramasse que des pierres brutes. À chaque état, la pierre grossit et s'embellit (`pierre`, dans `game.js`) :
   - brute : petite et abîmée. `BRUTES` donne à chaque coupe sa propre forme : galet, éclat, cristal cassé, gangue fendue… ;
