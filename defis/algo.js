@@ -219,7 +219,7 @@
           const a = ent(2, 9), n = ent(3, 12), t = n * a;
           return nombre(n, suit([entoure(repete('💎', av(a)))], `Elle parcourt ${t} cases en tout. ${PIERRE}`),
             [PAR_TOUR, `Combien de fois ${a} dans ${t} ?`],
-            [[t - a, `La boucle <b>multiplie</b> : combien de fois ${a} dans ${t} ?`], [t * a, `${t}, c'est déjà le <b>total</b>.`]]);
+            [[t - a, `La boucle <b>multiplie</b> : ${a} × … = ${t}.`], [t * a, `${t}, c'est déjà le <b>total</b>.`]]);
         },
         D522: () => {
           const { a, b, n } = tire(() => ({ a: ent(2, 9), b: ent(2, 9), n: ent(3, 10) }), x => x.a !== x.b), t = n * a + b;
@@ -254,7 +254,7 @@
           const a = ent(3, 25);
           return nombre(4 * a, suit([repete(4, av(a), [parmi(COTES)])], EN_TOUT),
             ['Quelle figure dessine-t-elle ?', `C'est un carré. Chaque côté mesure ${a} cases.`],
-            [[a, 'Le bloc est dans une <b>boucle</b>.'], [0, 'Elle revient au départ, mais compte les cases <b>parcourues</b>.'], [a * a, 'Ça, c\'est une <b>aire</b>. Cherche la longueur du trajet.']], CASES);
+            [[a, 'Le bloc est dans une <b>boucle</b>.'], [0, 'Elle a quand même <b>parcouru</b> des cases.'], [a * a, 'Ça, c\'est une <b>aire</b>. Cherche la longueur du trajet.']], CASES);
         },
       },
       difficile: {

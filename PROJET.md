@@ -202,9 +202,11 @@ Règles du jeu à connaître :
 - L'énoncé ne donne jamais la méthode. Moyen : le même savoir, sans dessin, sauf une figure qui fait partie de l'énoncé, comme un tableau ou un graphique à lire. Difficile : à l'envers, ou en plusieurs étapes.
 - Le titre et le rappel viennent de la notion. Le type est `nombre`, sauf mention.
 - Dans `defis/formes.js`, `figure(code, haut, lu, contenu)` trace une figure avec les nombres tirés, à la bonne échelle et avec ses vrais angles. Elle prend dans `DESSINS.table` la place de la précédente du même défi, sous le nom `defi-<code>`. `lu` est ce que dit un lecteur d'écran.
+- Dans `defis/algo.js`, `range(texte, modele, indices, { regards, rochers, enTrop })` tire un défi `blocs` à ranger. `modele()` tire un programme ; Pépite part au hasard et le X est là où il l'emmène. On retire si elle sort de la grille ou repasse par le départ ou le X, si un programme plus court suffit, si la réserve est déjà dans un ordre juste, ou si les rochers ne barrent aucun autre chemin. `solutions` (`programme.js`) le vérifie à chaque tirage.
+- « Plus à droite » et « plus bas » se lisent sur la carte ; « tourner à droite » dans un bloc, c'est la droite de Pépite. Un nombre caché ou à changer est entouré dans le programme (`'entoure'`).
 - Les fichiers de `defis/` prennent `mesures` et `formes` dans `OUTILS_DEFIS` : un nombre reste collé à son unité, et `nombre` et `choix` écrivent les deux formes de question.
 - Un défi `choix` mélange ses choix à chaque tirage, et `ok` suit la bonne réponse. Un choix faux n'a pas de message particulier.
-- Un piège égal à la bonne réponse est ignoré. Un piège à virgule ne sert que si le pavé a la touche `,`. Dans `defis/formes.js`, un piège négatif ne sert que si le pavé a la touche `-`. Calculer les décimaux en dixièmes entiers, et diviser à la fin.
+- Un piège égal à la bonne réponse est ignoré. Un piège à virgule ne sert que si le pavé a la touche `,`. Dans `defis/formes.js` et `defis/algo.js`, un piège négatif ne sert que si le pavé a la touche `-`. Calculer les décimaux en dixièmes entiers, et diviser à la fin.
 - Une lettre qui remplace un nombre s'écrit en italique, dans l'énoncé comme dans les choix. Dans le Marché des Proportions, une formule s'écrit avec des mots : prix = 5 + 2 × tours.
 - Notions qui ont des défis : fraction d'une quantité, soustraire un relatif, priorités, et toutes les notions de l'étape 5e des Ruines des Lettres, du Marché des Proportions, des Pyramides des Formes et du Phare des Algorithmes.
 
