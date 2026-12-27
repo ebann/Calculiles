@@ -219,6 +219,10 @@
         { sel: '#check-btn|#exercice .bl-scene', txt: 'Compte ce qui reste à droite, règle la masse de x, puis touche <b>✓</b>.', wait: () => etat().busy },
       ],
       'coach-formes-5e-05': [{ sel: '#exercice .pl-cadre', txt: 'Ici, touche un des <b>ronds blancs</b>.' }],
+      'coach-hasard-5e-03': [
+        { sel: '#exercice .ba-colonne', txt: 'Fais <b>glisser</b> la barre, ou touche la hauteur que tu veux.' },
+        { sel: '#check-btn', txt: 'Quand toutes les barres sont réglées, touche <b>✓</b>.' },
+      ],
     },
     theme: {
       map: { ...MAP, extra: MAP_EXTRA, links: LINKS, linkSize: 1.15, landSize: 1.36, draw: DESSIN_CARTE },
