@@ -219,8 +219,14 @@
         },
         D126: () => {
           const { a, b } = deux(2, 9);
-          return choix('les facteurs du produit', ['les termes de la somme', 'les termes de la différence'], `Dans l'expression ${e(`${a} × (n + ${b})`)}, que sont ${e(`${a}`)} et ${e(`(n + ${b})`)} ?`,
-            [DERNIERE, 'On finit par une multiplication. Comment appelle-t-on ce qu\'on multiplie ?']);
+          // un produit, une somme ou une différence : [expression, ses deux morceaux, leur nom, la dernière opération]
+          const [tout, g, d, juste, fin] = parmi([
+            [`${a} × (n + ${b})`, `${a}`, `(n + ${b})`, 'les facteurs du produit', 'une multiplication'],
+            [`${a} × n + ${b}`, `${a} × n`, `${b}`, 'les termes de la somme', 'une addition'],
+            [`${a} × n − ${b}`, `${a} × n`, `${b}`, 'les termes de la différence', 'une soustraction']]);
+          const noms = ['les facteurs du produit', 'les termes de la somme', 'les termes de la différence'];
+          return choix(juste, noms.filter(x => x !== juste), `Dans l'expression ${e(tout)}, que sont ${e(g)} et ${e(d)} ?`,
+            [DERNIERE, `On finit par ${fin}. Nomme ses deux parties.`]);
         },
       },
       difficile: {
