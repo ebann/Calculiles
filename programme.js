@@ -101,7 +101,7 @@
     avance: `<svg class="pg-icone" viewBox="0 0 24 24" aria-hidden="true">${pied(16.5, 6)}${pied(7.5, 12.5)}</svg>`,
     droite: trait('M6 21V13Q6 8 11 8H20M15 3L20 8L15 13'),
     gauche: trait('M18 21V13Q18 8 13 8H4M9 3L4 8L9 13'),
-    repete: trait('M19.500 8A8.500 8.500 0 1 0 20.500 13M20 2.500V8H14.500'),
+    repete: trait('M19.500 8A8.5 8.5 0 1 0 20.500 13M20 2.500V8H14.500'),
     demande: trait('M4 5H20V16H12L7 21V16H4ZM9 10.500H15'),
     dire: trait('M4 5H20V16H12L7 21V16H4ZM9 10.500H15'),
   };
@@ -137,5 +137,12 @@
     return `<span class="prog">${liste(programme)}</span>`;
   }
 
-  window.blocs = { REGARDS, simule, regle, inconnues, solutions, repere, mots, ICONES, prog, calcul };
+  // Pépite vue de dessus, centrée sur (0, 0), environ 40 de large, tournée vers la droite : la pointe du chapeau montre où elle regarde
+  const PEPITE = `<ellipse class="bc-pied" cx="4" cy="-12" rx="6" ry="4" fill="#a8690a"/><ellipse class="bc-pied" cx="4" cy="12" rx="6" ry="4" fill="#a8690a"/>
+    <path d="M-15 -6L-10 -14L2 -16L12 -11L16 0L12 11L2 16L-10 14L-15 6L-17 0Z" fill="#ffd21f" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><path d="M-15 -6L-10 -14L2 -16L12 -11L16 0L12 11L2 16L-10 14L-15 6L-17 0Z" fill="#ffd21f" stroke="#a8690a" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M-15 6L-10 14L2 16L12 11L4 9L-8 8Z" fill="#f0a020"/><path d="M-10 -14L2 -16L6 -11L-7 -10Z" fill="#fff3a3"/>
+    <g fill="#3a1d4d"><circle cx="9" cy="-8" r="2.7"/><circle cx="9" cy="8" r="2.7"/></g><circle cx="10" cy="-9" r="1" fill="#fff"/><circle cx="10" cy="7" r="1" fill="#fff"/><circle cx="4" cy="-11.5" r="2" fill="#ff8fa8"/><circle cx="4" cy="11.5" r="2" fill="#ff8fa8"/>
+    <path d="M-11 -8.5Q-14 0 -11 8.5Q8 5 24 0Q8 -5 -11 -8.5Z" fill="#ff4f97" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/><path d="M-11 -8.5Q-14 0 -11 8.5Q8 5 24 0Q8 -5 -11 -8.5Z" fill="#ff4f97" stroke="#a81f5e" stroke-width="1.6" stroke-linejoin="round"/><path d="M-4 -7.500Q-6.500 0 -4 7.500L1 6.400Q-1 0 1 -6.400Z" fill="#ffd9e8"/><circle cx="24" cy="0" r="3" fill="#fff" stroke="#a81f5e" stroke-width="1.4"/>`;
+
+  window.blocs = { REGARDS, simule, regle, inconnues, solutions, repere, mots, ICONES, PEPITE, prog, calcul };
 })();
