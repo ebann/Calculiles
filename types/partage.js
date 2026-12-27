@@ -71,7 +71,7 @@ window.TYPES.partage = ({ $, $$, Sound, shake, etat }) => {
       if (!ecart && q.mode === 'egale' && n !== q.parts) {
         return { ok: false, neutre: true, msg: 'C\'est bien la même quantité ! Mais tes parts n\'ont pas la <b>taille demandée</b>.' };
       }
-      if (!ecart) return { ok: true, msg: 'Oui, le partage est juste ! 🎉' };
+      if (!ecart) return { ok: true, msg: 'Oui, le partage est juste\u00a0!\u00a0🎉' };
       shake($('#exercice .pt-parts'));
       return { ok: false, msg: ecart > 0 ? 'Pas tout à fait ! Tu en as pris <b>trop</b>.' : 'Pas tout à fait ! Tu n\'en as <b>pas assez</b>.' };
     },

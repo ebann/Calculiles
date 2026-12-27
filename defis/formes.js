@@ -18,6 +18,9 @@
   const point = (x, y) => `(${nb(x)}\u00a0;\u00a0${nb(y)})`;
   const angle = (min = 25, max = 155) => tire(() => ent(min, max), a => a !== 90);
   const pi = x => 314 * x / 100;
+  // des rayons qui laissent le calcul faisable de tête, et des objets ronds
+  const RAYONS = [1, 2, 3, 5, 10, 20, 30];
+  const RONDS = [['Un bassin rond', 'du bassin'], ['Un tapis rond', 'du tapis'], ['Une table ronde', 'de la table'], ['Une scène ronde', 'de la scène']];
   const differents = f => tire(() => ({ a: f(), b: f() }), x => x.a !== x.b);
 
   /* ---------- les figures ----------
@@ -171,7 +174,7 @@
         D314: () => {
           const a = ent(35, 85), e = parmi([0, ent(5, 15)]), reponses = ['ils sont parallèles', 'prolongés, ils se coupent'];
           const [juste, faux] = e ? reponses.reverse() : reponses;
-          return choix(juste, [faux], `Une corde coupe deux murs droits. Deux angles ${parmi(['alternes-internes', 'correspondants'])} mesurent ${a}° et ${a + e}° : que peut-on dire des murs ?`,
+          return choix(juste, [faux, 'ils sont perpendiculaires'], `Une corde coupe deux murs droits. Deux angles ${parmi(['alternes-internes', 'correspondants'])} mesurent ${a}° et ${a + e}° : que peut-on dire des murs ?`,
             ['Compare les deux mesures.', 'Avec des droites parallèles, ces angles seraient égaux.']);
         },
       },
@@ -487,16 +490,16 @@
     'aire-disque': {
       moyen: {
         D354: () => {
-          const r = ent(3, 10);
-          return nombre(pi(r * r), `Un bassin rond a un rayon de ${r} m. Calcule son aire ${EN_PRENANT}`,
+          const r = parmi(RAYONS), [objet, de] = parmi(RONDS);
+          return nombre(pi(r * r), `${objet} a un rayon de ${r} m. Calcule son aire ${EN_PRENANT}`,
             ['Calcule d\'abord rayon × rayon.', `${r} × ${r} = ${r * r}. Multiplie maintenant par 3,14.`],
-            [[pi(2 * r), 'Ça, c\'est le <b>tour</b> du bassin.'], [pi(r), DEUX_FOIS], [pi(4 * r * r), 'Tu as pris le <b>diamètre</b>.']], { unite: 'm²', ...VIRGULE });
+            [[pi(2 * r), `Ça, c'est le <b>tour</b> ${de}.`], [pi(r), DEUX_FOIS], [pi(4 * r * r), 'Tu as pris le <b>diamètre</b>.']], { unite: 'm²', ...VIRGULE });
         },
         D355: () => {
-          const r = ent(3, 10), d = 2 * r;
-          return nombre(pi(r * r), `Un tapis rond a un diamètre de ${d} m. Calcule son aire ${EN_PRENANT}`,
+          const r = parmi(RAYONS), d = 2 * r, [objet, de] = parmi(RONDS);
+          return nombre(pi(r * r), `${objet} a un diamètre de ${d} m. Calcule son aire ${EN_PRENANT}`,
             ['Cherche d\'abord le rayon.', `Le rayon mesure ${r} m. Calcule rayon × rayon.`],
-            [[pi(d * d), `${d} m, c'est le <b>diamètre</b> : prends d'abord le rayon.`], [pi(d), 'Ça, c\'est le <b>tour</b> du tapis.'], [pi(d * r), 'C\'est le diamètre qu\'il faut diviser par 2, <b>avant</b> de multiplier.']], { unite: 'm²', ...VIRGULE });
+            [[pi(d * d), `${d} m, c'est le <b>diamètre</b> : prends d'abord le rayon.`], [pi(d), `Ça, c'est le <b>tour</b> ${de}.`], [pi(d * r), 'C\'est le diamètre qu\'il faut diviser par 2, <b>avant</b> de multiplier.']], { unite: 'm²', ...VIRGULE });
         },
         D356: () => {
           const r = ent(3, 12);

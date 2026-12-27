@@ -255,7 +255,7 @@
           const { p, q } = tire(() => ({ p: 10 * ent(1, 8), q: 10 * ent(1, 8) }), x => x.p !== x.q), z = ent(2, 9);
           return nombre(z * p * q / 100, `Un marché accueille ${100 * z} visiteurs. ${p} % achètent des fruits, et ${q} % de ces acheteurs prennent des mangues. Combien de visiteurs prennent des mangues ?`,
             [FACILE, `${z * p} visiteurs achètent des fruits.`],
-            [[z * p, 'Ça, c\'est tous les acheteurs de <b>fruits</b>.'], [z * q, 'Le deuxième pourcentage porte sur les <b>acheteurs de fruits</b>, pas sur tous les visiteurs.'], [z * (p + q), 'On n\'ajoute pas les pourcentages.']], { unite: 'visiteurs' });
+            [[z * p, 'Ça, c\'est tous les acheteurs de <b>fruits</b>.'], [z * q, 'Les mangues se comptent sur les <b>acheteurs de fruits</b> seulement.'], [z * (p + q), 'On n\'ajoute pas les pourcentages.']], { unite: 'visiteurs' });
         },
         D229: () => {
           const p = parmi([10, 20, 25, 50]), g = ent(3, 25);
@@ -514,13 +514,13 @@
         },
         D264: () => {
           const { a, b } = deuxQuantites(() => ent(2, 6), () => ent(3, 12)), w = ent(2, 6), r = ent(1, 4), u = w + r;
-          return nombre(b * r, `Un graphique montre les prix de Zoé et de Léo en fonction de la masse. Pour chacun, les points sont alignés avec 0. Le point de ${a} kg est à ${a * u} pièces pour Zoé et à ${a * w} pièces pour Léo. Quel est l'écart entre leurs prix pour ${b} kg ?`,
+          return nombre(b * r, `Sur un graphique, les prix de Zoé et de Léo sont alignés avec 0. Pour ${a} kg\u00a0: ${a * u} pièces chez Zoé, ${a * w} chez Léo. Quel est l'écart pour ${b} kg ?`,
             [ZERO, `Pour 1 kg, l'écart est de ${pieces(r)}.`],
             [[a * r, `Ça, c'est l'écart pour ${a} kg.`], [r, 'Ça, c\'est l\'écart pour 1 kg.']], PIECES);
         },
         D265: () => {
-          const a = ent(2, 3), b = ent(4, 5), c = ent(6, 10), u = ent(3, 9), e = ent(2, 6);
-          return nombre(e, `Le prix est proportionnel à la masse. Sur le graphique, les points de ${a} kg (${a * u} pièces) et de ${b} kg (${b * u} pièces) sont bien placés. Celui de ${c} kg est trop bas : il est à ${c * u - e} pièces. De combien de pièces faut-il le monter ?`,
+          const a = ent(2, 3), c = ent(6, 10), u = ent(3, 9), e = ent(2, 6);
+          return nombre(e, `Sur un graphique, le prix est proportionnel à la masse. Pour ${a} kg, on lit ${a * u} pièces. Le point de ${c} kg est placé à ${c * u - e} pièces\u00a0: de combien de pièces faut-il le monter ?`,
             [ZERO, `Le point de ${c} kg devrait être à ${c * u} pièces.`],
             [[c * u, 'Ça, c\'est le bon <b>prix</b>. De combien faut-il monter le point ?']], PIECES);
         },

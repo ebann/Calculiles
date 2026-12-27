@@ -105,9 +105,9 @@ window.TYPES.nombre = ({ $, $$, Sound, shake, etat }) => {
       if (juste) {
         $('#check-btn').classList.remove('ready');
         $('#exercice .nombre-saisie').classList.add('right');
-        if (code()) { ouvrir(); return { ok: true, msg: 'Clic ! C\'est le bon code, le coffre s\'ouvre ! 🎉' }; }
+        if (code()) { ouvrir(); return { ok: true, msg: 'Clic\u00a0! C\'est le bon code, le coffre s\'ouvre\u00a0!\u00a0🎉' }; }
         if (q.dessin) $('#exercice .dessin').classList.add('gagne');
-        return { ok: true, msg: 'Oui, c\'est le bon nombre ! 🎉' };
+        return { ok: true, msg: 'Oui, c\'est le bon nombre\u00a0!\u00a0🎉' };
       }
       jugee = 'fausse';
       afficher();
@@ -118,7 +118,7 @@ window.TYPES.nombre = ({ $, $$, Sound, shake, etat }) => {
     rappel: q => q.rappel,
     hint: step => { const { indices } = etat().q; return indices[Math.min(step, indices.length - 1)]; },
     winText: q => `Réponse : <span class="c">${reponse(q)}</span>`,
-    winScene: q => code() ? `<div class="scene coffre-scene">${coffre().replace('"coffre"', '"coffre ouvert"')}<b>${reponse(q)}</b></div>` : `<div class="scene choix-scene">${dessin(q.dessin, true) || `<span>${q.texte}</span>`}<b>💎 ${reponse(q)}</b></div>`,
+    winScene: q => code() ? `<div class="scene coffre-scene">${coffre().replace('"coffre"', '"coffre ouvert"')}<b>${reponse(q)}</b></div>` : `<div class="scene choix-scene">${dessin(q.dessin, true) || `<span>${q.texte}</span><b>💎 ${reponse(q)}</b>`}</div>`,
     tuto: [['.nombre-pave', 'Tape ta réponse avec ces <b>touches</b>. ⌫ efface.']],
     // le code d'un coffre, boss ou non : son digicode n'a que des chiffres
     verifieBoss: q => /^[1-9]\d*$/.test(q.rep) ? null : `le code « ${q.rep} » n'est pas un entier positif`,

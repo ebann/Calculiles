@@ -334,7 +334,15 @@
     'echelle-probabilite': {
       moyen: {
         D436: () => {
-          const C = ['rouge', 'bleue', 'verte'], n = ent(4, 20), c = parmi(C), sure = ent(0, 1), x = sure ? c : parmi(C.filter(y => y !== c));
+          const C = ['rouge', 'bleue', 'verte'];
+          if (Math.random() < .5) {
+            const [c, d, x] = melange(C), a = ent(2, 9), b = ent(2, 9), sure = ent(0, 1);
+            return nombre(sure, `Un sac contient ${a} billes ${c}s et ${b} billes ${d}s. Tu tires une bille au hasard : quelle est la probabilité de tirer une bille ${sure ? `${c} <b>ou</b> ${d}` : x} ?`,
+              ['Est-ce impossible, certain, ou entre les deux ?', 'Regarde chaque bille du sac : est-ce que sa couleur convient ?'],
+              [[1 - sure, 'Impossible : <b>0</b>. Certain : <b>1</b>.'], [a + b, 'Une probabilité est toujours entre <b>0 et 1</b>.'], [100, 'Une probabilité est toujours entre <b>0 et 1</b>.'],
+                [fraction(a, a + b), sure ? `Les billes ${d}s conviennent aussi : c'est l'une <b>ou</b> l'autre.` : `Y a-t-il une bille ${x} dans le sac ?`]], { touches: '/,' });
+          }
+          const n = ent(4, 20), c = parmi(C), sure = ent(0, 1), x = sure ? c : parmi(C.filter(y => y !== c));
           return nombre(sure, `Un sac contient ${n} billes, toutes ${c}s. Tu tires une bille au hasard : quelle est la probabilité de tirer une bille ${x} ?`,
             ['Est-ce impossible, certain, ou entre les deux ?', 'Sur l\'échelle, où est « impossible » ? Et « certain » ?'],
             [[1 - sure, 'Impossible : <b>0</b>. Certain : <b>1</b>.'], [n, 'Une probabilité est toujours entre <b>0 et 1</b>.'], [100, 'Une probabilité est toujours entre <b>0 et 1</b>.'], [fraction(1, n), 'Regarde bien la couleur de <b>toutes</b> les billes.']], { touches: '/,' });
@@ -443,6 +451,13 @@
             [[k, 'Ça, c\'est le <b>nombre</b> de 6.'], [100 - f, 'Ça, c\'est la fréquence des <b>autres</b> faces.']], POURCENT);
         },
         D449: () => {
+          if (Math.random() < .6) {
+            // une roue : la réponse dépend du nombre de secteurs, pas des tours déjà faits
+            const { s, n, k } = tire(() => { const s = ent(3, 6), n = parmi([20, 30, 40, 50]); return { s, n, k: ent(2, Math.floor(n / s) + 4) }; }, x => x.k * x.s !== x.n);
+            return quotient(1, s, `Une roue équilibrée a ${s} secteurs égaux, et un seul porte une étoile. Sur ${n} tours, l'étoile est sortie ${k} fois. Quelle est la probabilité de l'étoile au prochain tour ?`,
+              ['Combien de secteurs a la roue ? Ont-ils la même chance ?', 'La roue sait-elle ce qu\'elle a fait avant ?'],
+              [[fraction(k, n), 'Ça, c\'est la <b>fréquence</b> des tours déjà faits.'], [fraction(1, s - 1), 'Compte <b>tous</b> les secteurs, avec l\'étoile.']]);
+          }
           const { n, k } = tire(() => { const n = parmi([10, 20, 30, 40, 50]); return { n, k: ent(3 * n / 10, 7 * n / 10) }; }, x => 2 * x.k !== x.n);
           return quotient(1, 2, `Un jeton équilibré a une face soleil et une face lune. Sur ${n} lancers, le soleil est sorti ${k} fois. Quelle est la probabilité du soleil au prochain lancer ?`,
             ['Combien de faces a le jeton ? Ont-elles la même chance ?', 'Le jeton sait-il ce qu\'il a fait avant ?'],
