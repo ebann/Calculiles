@@ -107,7 +107,7 @@ window.TYPES.graphique = ({ $, $$, Sound, shake, etat, save }) => {
       if (memes(choix, q.rep)) {
         cadre.classList.add('gagne');
         $('.gr-choix', cadre).innerHTML = graphe.suivi(q, choix, taille(q), true);
-        return { ok: true, msg: 'Oui, c\'est le bon point ! 🎉' };
+        return { ok: true, msg: 'Oui, c\'est le bon point\u00a0!\u00a0🎉' };
       }
       essais.push(choix);
       cadre.classList.add('faux');

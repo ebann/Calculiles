@@ -179,7 +179,7 @@ window.TYPES.balance = ({ $, $$, say, Sound, shake, etat, fitScreen }) => {
       if (valeur === masse) {
         dessiner({ masse: `${masse} ${q.unite}` });
         egalite(` = <span class="c">${masse}</span>`);
-        return { ok: true, msg: 'Oui, les deux plateaux sont à égalité ! 🎉' };
+        return { ok: true, msg: 'Oui, les deux plateaux sont à égalité\u00a0!\u00a0🎉' };
       }
       essai = valeur;
       pencher(valeur > masse ? 'penche-gauche' : 'penche-droite');

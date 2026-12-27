@@ -337,7 +337,7 @@ window.TYPES.blocs = ({ $, $$, Sound, shake, sleep, etat }) => {
       $('.bc-gemmes', cadre).setAttribute('transform', `translate(${px(sim.x)} ${py(sim.y)})`);
       cadre.classList.add('gagne');
       $$('.dessin', cadre).forEach(d => d.classList.add('gagne'));
-      return { ok: true, msg: prevoir ? 'Oui, bien prévu\u00a0! 🎉' : 'Oui, ton programme marche\u00a0! 🎉' };
+      return { ok: true, msg: prevoir ? 'Oui, bien prévu\u00a0!\u00a0🎉' : 'Oui, ton programme marche\u00a0!\u00a0🎉' };
     }
     if (sim.choc) bloc(sim.choc).classList.add('bc-rouge');
     revenir();

@@ -128,7 +128,7 @@ window.TYPES.barres = ({ $, $$, Sound, shake, etat }) => {
       if (juste) {
         cadre.classList.add('gagne');
         if (q.dessin) $('#exercice .dessin').classList.add('gagne');
-        return { ok: true, msg: 'Oui, c\'est ça\u00a0! 🎉' };
+        return { ok: true, msg: 'Oui, c\'est ça\u00a0!\u00a0🎉' };
       }
       essais.push(essai());
       cadre.classList.add('faux');

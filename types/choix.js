@@ -54,7 +54,7 @@ window.TYPES.choix = ({ $, $$, Sound, shake, etat, phone, fitScreen }) => {
       $('#check-btn').classList.remove('ready');
       if (!ok) { btn.disabled = true; shake(btn); }
       else if (q.dessin) $('#exercice .dessin').classList.add('gagne');
-      return { ok, msg: ok ? 'Oui, c\'est la bonne réponse ! 🎉' : (q.pieges || {})[q.choix[boutons().indexOf(btn)]] || 'Pas tout à fait ! Essaie une autre réponse.' };
+      return { ok, msg: ok ? 'Oui, c\'est la bonne réponse\u00a0!\u00a0🎉' : (q.pieges || {})[q.choix[boutons().indexOf(btn)]] || 'Pas tout à fait\u00a0! Essaie une autre réponse.' };
     },
     rappel: q => q.rappel,
     hint: step => { const { indices } = etat().q; return indices[Math.min(step, indices.length - 1)]; },

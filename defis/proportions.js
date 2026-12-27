@@ -255,7 +255,7 @@
           const { p, q } = tire(() => ({ p: 10 * ent(1, 8), q: 10 * ent(1, 8) }), x => x.p !== x.q), z = ent(2, 9);
           return nombre(z * p * q / 100, `Un marché accueille ${100 * z} visiteurs. ${p} % achètent des fruits, et ${q} % de ces acheteurs prennent des mangues. Combien de visiteurs prennent des mangues ?`,
             [FACILE, `${z * p} visiteurs achètent des fruits.`],
-            [[z * p, 'Ça, c\'est tous les acheteurs de <b>fruits</b>.'], [z * q, 'Le deuxième pourcentage porte sur les <b>acheteurs de fruits</b>, pas sur tous les visiteurs.'], [z * (p + q), 'On n\'ajoute pas les pourcentages.']], { unite: 'visiteurs' });
+            [[z * p, 'Ça, c\'est tous les acheteurs de <b>fruits</b>.'], [z * q, 'Les mangues se comptent sur les <b>acheteurs de fruits</b> seulement.'], [z * (p + q), 'On n\'ajoute pas les pourcentages.']], { unite: 'visiteurs' });
         },
         D229: () => {
           const p = parmi([10, 20, 25, 50]), g = ent(3, 25);

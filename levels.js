@@ -325,6 +325,7 @@
     { id: 'nombres-5e-01', code: 'N01', type: 'choix', notion: 'comparer-decimaux', name: 'Le coffre le plus lourd', dessin: 'deux-coffres',
       texte: 'Un coffre pèse 4,7 kg, un autre 4,65 kg. Lequel est le plus lourd ?',
       choix: ['celui de 4,7 kg', 'celui de 4,65 kg', 'ils pèsent pareil'], ok: 0,
+      pieges: { 'celui de 4,65 kg': '65 est plus grand que 7, mais compare d\'abord les <b>dixièmes</b>.', 'ils pèsent pareil': 'Regarde le chiffre juste après la virgule.' },
       rappel: { t: '🔎 Comparer deux nombres décimaux', x: '<b>2,3 = 2,30</b>', h: [
         'On compare d\'abord les parties entières, à gauche de la virgule.',
         'Si elles sont égales, on compare les dixièmes, puis les centièmes.',
@@ -334,6 +335,7 @@
     { id: 'nombres-5e-02', code: 'N02', type: 'choix', notion: 'double', name: 'Le double de rubis', dessin: 'deux-sacs',
       texte: 'Tu as 35 rubis dans ton sac. Tu en trouves encore autant dans la crique. Combien en as-tu maintenant ?',
       choix: ['37', '60', '70', '75'], ok: 2,
+      pieges: { '37': 'Autant, c\'est encore <b>35</b> rubis, pas 2.', '60': 'Tu as doublé 30. Et le <b>5</b>\u00a0?', '75': 'Double de 5\u00a0: ça fait <b>10</b>, pas 15.' },
       rappel: { t: '✌️ Le double d\'un nombre', x: '<b>double de 14 = 14 + 14 = 28</b>', h: [
         'Le double, c\'est deux fois le nombre : on multiplie par 2.',
         'Astuce : on double les dizaines, puis les unités, et on ajoute.'] },
@@ -342,6 +344,7 @@
     { id: 'nombres-5e-03', code: 'N03', type: 'choix', notion: 'completer-100', name: 'Les morceaux manquants', dessin: 'carte-dechiree',
       texte: 'La carte au trésor compte 100 morceaux. Tu en as déjà 64. Combien en manque-t-il ?',
       choix: ['34', '36', '44', '46'], ok: 1,
+      pieges: { '46': '64 + 46, ça fait <b>110</b>.', '44': '64 + 44, ça fait <b>108</b>.', '34': '64 + 34, ça fait <b>98</b>.' },
       rappel: { t: '💯 Compléter jusqu\'à 100', x: '<b>82 → 90 → 100 : 8 + 10 = 18</b>', h: [
         'On avance jusqu\'à la dizaine suivante.',
         'Puis on avance de dizaine en dizaine jusqu\'à 100.',
@@ -435,6 +438,7 @@
     { id: 'nombres-5e-15', code: 'N15', type: 'choix', notion: 'comparer-fractions', name: 'La pesée de l\'or', dessin: 'pesee',
       texte: `Zoé a ${fr(3, 4)}\u00a0kg d'or et Léo ${fr(5, 8)}\u00a0kg. Qui en a le plus ?`,
       choix: ['Léo', 'Zoé', 'ils en ont autant'], ok: 1,
+      pieges: { 'Léo': 'Des huitièmes, c\'est plus <b>petit</b> que des quarts.', 'ils en ont autant': 'Transforme les quarts en <b>huitièmes</b>.' },
       rappel: { t: '⚖️ Comparer deux fractions', x: `<span>${calcul(`${fr(1, 3)} = ${fr(3, 9)}`)}, donc ${calcul(`${fr(1, 3)} &lt; ${fr(4, 9)}`)}</span>`, h: [
         'On écrit les deux fractions avec le même nombre en bas.',
         'Puis on compare les nombres du haut.'] },
@@ -453,7 +457,7 @@
         'On écrit d\'abord les fractions avec le même nombre en bas.',
         'On ajoute les nombres du haut. Le nombre du bas ne change pas.'] },
       indices: ['Des tiers et des sixièmes : change les tiers en sixièmes.', `Trouve combien de sixièmes valent ${fr(2, 3)}, puis ajoute ${fr(1, 6)}.`],
-      pieges: { '3/9': 'On n\'ajoute pas les nombres du bas : il faut d\'abord des parts de la même taille.', '3/6': `${fr(2, 3)}, ce n'est pas ${fr(2, 6)} : change aussi le nombre du haut.` },
+      pieges: { '3/9': 'Les nombres du bas ne s\'ajoutent pas\u00a0: fais des parts <b>pareilles</b>.', '3/6': `${fr(2, 6)} ne vaut pas ${fr(2, 3)}\u00a0: change le haut.` },
       fact: 'Ajoute une moitié, puis un quart, puis un huitième, et ainsi de suite : tu t\'approches de 1 sans jamais l\'atteindre !' },
     { id: 'nombres-5e-18', code: 'N18', type: 'nombre', notion: 'additionner-fractions', name: 'La corde coupée', dessin: 'corde', rep: '3/8', unite: 'm', touches: '/',
       texte: `Ta corde mesure ${fr(7, 8)}\u00a0m. Tu coupes ${fr(1, 2)}\u00a0m : quelle longueur reste-t-il ?`,
@@ -461,7 +465,7 @@
         'Comme pour l\'addition, il faut le même nombre en bas.',
         'On soustrait les nombres du haut. Le nombre du bas ne change pas.'] },
       indices: ['Quel nombre faut-il avoir en bas des deux fractions ?', `Écris ${fr(1, 2)} avec 8 en bas, puis soustrais.`],
-      pieges: { '6/6': 'On ne soustrait pas les nombres du bas : il faut d\'abord des parts de la même taille.', '6/8': `${fr(1, 2)}, ce n'est pas ${fr(1, 8)} : change aussi le nombre du haut.` },
+      pieges: { '6/6': 'Les nombres du bas ne se soustraient pas\u00a0: fais des parts <b>pareilles</b>.', '6/8': `${fr(1, 8)} ne vaut pas ${fr(1, 2)}\u00a0: change le haut.` },
       fact: 'En 1791, on a choisi la longueur du mètre ainsi : un dix-millionième du chemin entre le pôle Nord et l\'équateur.' },
 
     // opérations
@@ -493,7 +497,7 @@
     { id: 'nombres-5e-22', code: 'N22', type: 'choix', notion: 'criteres-3-9', name: 'Le bon coffre', dessin: 'quatre-coffres',
       texte: 'Le numéro du bon coffre est divisible par <b>9</b>. Lequel est-ce ?',
       choix: ['412', '528', '734', '621'], ok: 3,
-      pieges: { '528': '5 + 2 + 8 = 15. C\'est divisible par 3, mais il faut <b>9</b>.' },
+      pieges: { '528': '5 + 2 + 8 = 15. C\'est divisible par 3, mais il faut <b>9</b>.', '412': '4 + 1 + 2 = 7. Ce n\'est pas dans la table de <b>9</b>.', '734': '7 + 3 + 4 = 14. Ce n\'est pas dans la table de <b>9</b>.' },
       rappel: { t: '🔍 Divisible par 3 ou par 9 ?', x: `<span>471 : ${calcul('4 + 7 + 1 = 12')}</span><span>12 est divisible par 3, donc 471 aussi</span>`, h: [
         'On ajoute les chiffres du nombre.',
         'Si la somme est divisible par 3, le nombre est divisible par 3.',
@@ -505,6 +509,7 @@
     { id: 'nombres-5e-23', code: 'N23', type: 'choix', notion: 'carres-cubes', name: 'Le cube d\'or', dessin: 'cube-or',
       texte: 'Un grand cube est fait de <b>4³</b> petits cubes en or. Comment calcule-t-on 4³ ?',
       choix: ['4 × 3', '4 + 4 + 4', '4 × 4 × 4', '3 × 3 × 3 × 3'], ok: 2,
+      pieges: { '4 × 3': 'Ça, c\'est <b>3 fois</b> 4.', '4 + 4 + 4': 'Le petit 3 dit de <b>multiplier</b>, pas d\'ajouter.', '3 × 3 × 3 × 3': 'C\'est 4 qu\'on multiplie, pas 3.' },
       rappel: { t: '🧊 Carrés et cubes', x: `${calcul('7² = 7 × 7')}<span>7² se lit « 7 au carré »</span>`, h: [
         'Le petit chiffre dit combien de fois on écrit le nombre dans la multiplication.',
         'Avec un petit 3, on lit « au cube ».'] },
@@ -602,7 +607,7 @@
     { id: 'lettres-5e-13', code: 'L13', type: 'choix', notion: 'distribuer', name: 'Quatre coffres pareils', dessin: 'coffres-ouverts',
       texte: '4 coffres contiennent chacun <i>n</i> émeraudes et 3 pièces. Quelle expression donne le nombre total d\'objets ?',
       choix: [calcul('4n + 12'), calcul('4n + 3'), calcul('n + 12'), calcul('4n + 7')], ok: 0,
-      pieges: { [calcul('4n + 3')]: 'Chaque coffre a 3 pièces, pas seulement un.', [calcul('n + 12')]: 'Chaque coffre a aussi <i>n</i> <b>émeraudes</b>.', [calcul('4n + 7')]: '4 coffres de 3 pièces : est-ce que ça fait 7 pièces ?' },
+      pieges: { [calcul('4n + 3')]: 'Il y a 3 pièces dans <b>chaque</b> coffre, pas dans un seul.', [calcul('n + 12')]: 'Chaque coffre a aussi <i>n</i> <b>émeraudes</b>.', [calcul('4n + 7')]: '4 coffres de 3 pièces : est-ce que ça fait 7 pièces ?' },
       rappel: RAPPELS.distribuer,
       indices: ['Compte d\'abord toutes les émeraudes.', 'Compte ensuite toutes les pièces, dans les 4 coffres.'],
       fact: '7 × 99, c\'est facile : 7 × 100 − 7 × 1 = 693. Tu viens de distribuer !' },
@@ -655,7 +660,7 @@
       pieges: { '49': '7<i>x</i> veut dire 7 <b>×</b> <i>x</i> : ce n\'est pas une addition.', '63': `Remplace <i>x</i> par 63 : ${calcul('7 × 63')}, est-ce que ça fait 56 ?`, '6': 'On ne colle pas les chiffres : 7<i>x</i> veut dire 7 <b>×</b> <i>x</i>.' },
       rappel: RAPPELS['equation-produit'],
       indices: ['7<i>x</i> veut dire 7 × <i>x</i>. Quelle opération défait un × 7 ?', 'Cherche 56 dans la table de 7.'],
-      fact: 'Au 9e siècle, al-Khwarizmi appelait « la chose » le nombre caché que nous appelons x.' },
+      fact: 'Le signe ÷ apparait pour la division en 1659, dans un livre du mathématicien suisse Johann Rahn.' },
     { id: 'lettres-5e-22', code: 'L22', type: 'choix', notion: 'mettre-en-equation', name: 'L\'histoire en maths', dessin: 'emeraudes-sacs',
       texte: 'Tu ranges 42 émeraudes dans 6 sacs, avec <i>x</i> émeraudes dans chaque sac. Quelle égalité raconte cette histoire ?',
       choix: [calcul('x + 6 = 42'), calcul('42x = 6'), calcul('6x = 42'), calcul('x + 42 = 6')], ok: 2,
@@ -1084,7 +1089,7 @@
         'Fréquence = effectif ÷ effectif total.',
         'Avec 100 en bas, le nombre du haut donne le pourcentage.'] },
       indices: ['Écris la fraction : ballons crevés sur nombre total de ballons.', 'Transforme cette fraction pour avoir 100 en bas.'],
-      fact: 'En français, la lettre la plus fréquente est le e. Compte les lettres d\'une page de livre : tu verras !' },
+      fact: 'Une fréquence s\'écrit de trois façons : 1/4, 0,25 ou 25 %. C\'est toujours le même nombre !' },
     { id: 'hasard-5e-07', code: 'H07', type: 'choix', notion: 'frequences', name: 'La meilleure tireuse', dessin: 'deux-cibles',
       texte: 'Zoé réussit 6 tirs sur 10, et Lina 9 tirs sur 20. Qui a la plus grande fréquence de tirs réussis ?',
       choix: ['Lina', 'Zoé', 'Elles ont la même'], ok: 1,
@@ -1092,7 +1097,7 @@
       rappel: { t: '🎯 Comparer deux fréquences', x: `<span>${calcul(`${fr(3, 5)} = ${fr(6, 10)}`)}, et ${calcul(`${fr(6, 10)} &lt; ${fr(7, 10)}`)}</span>`, h: [
         'Comparer les effectifs ne suffit pas si les totaux sont différents.',
         'On écrit les deux fréquences avec le même nombre en bas, ou en %.'] },
-      indices: ['Lina a tiré deux fois plus souvent que Zoé.', `Si Zoé tirait 20 fois et continuait pareil, combien de tirs réussirait${T}elle ?`],
+      indices: ['Lina a tiré deux fois plus souvent que Zoé.', `Si Zoé tirait 20 fois et continuait pareil, combien de tirs réussirait\u2060-\u2060elle ?`],
       fact: 'Dès le 9e siècle, le savant Al-Kindi décodait des messages secrets grâce à la fréquence des lettres.' },
     { id: 'hasard-5e-08', code: 'H08', type: 'barres', notion: 'diagramme-circulaire', name: 'Le grand disque', mode: 'regler', decor: 'roue-partagee',
       categories: ['Roue', 'Dés', 'Billes'], max: 40, pas: 5, depart: [0, 0, 0], rep: [20, 10, 10],

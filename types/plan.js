@@ -113,7 +113,7 @@ window.TYPES.plan = ({ $, $$, Sound, shake, etat }) => {
       $('#check-btn').classList.remove('ready');
       if (memes(choix, q.rep)) {
         cadre.classList.add('gagne');
-        return { ok: true, msg: ronds ? 'Oui, c\'est le bon angle\u00a0! 🎉' : 'Oui, c\'est le bon endroit\u00a0! 🎉' };
+        return { ok: true, msg: ronds ? 'Oui, c\'est le bon angle\u00a0!\u00a0🎉' : 'Oui, c\'est le bon endroit\u00a0!\u00a0🎉' };
       }
       essais.push(choix);
       cadre.classList.add('faux');

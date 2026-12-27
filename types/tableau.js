@@ -104,7 +104,7 @@ window.TYPES.tableau = ({ $, $$, Sound, shake, etat }) => {
       if (rouge < 0) {
         $('#check-btn').classList.remove('ready');
         if (q.dessin) $('#exercice .dessin').classList.add('gagne');
-        return { ok: true, msg: 'Oui, ton tableau est complet ! 🎉' };
+        return { ok: true, msg: 'Oui, ton tableau est complet\u00a0!\u00a0🎉' };
       }
       if (!fausses.length) return neutre('Tu as déjà essayé ce nombre : change ta réponse.');
       fausses.forEach(c => shake(bouton(c)));

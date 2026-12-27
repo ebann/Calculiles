@@ -105,9 +105,9 @@ window.TYPES.nombre = ({ $, $$, Sound, shake, etat }) => {
       if (juste) {
         $('#check-btn').classList.remove('ready');
         $('#exercice .nombre-saisie').classList.add('right');
-        if (code()) { ouvrir(); return { ok: true, msg: 'Clic ! C\'est le bon code, le coffre s\'ouvre ! 🎉' }; }
+        if (code()) { ouvrir(); return { ok: true, msg: 'Clic\u00a0! C\'est le bon code, le coffre s\'ouvre\u00a0!\u00a0🎉' }; }
         if (q.dessin) $('#exercice .dessin').classList.add('gagne');
-        return { ok: true, msg: 'Oui, c\'est le bon nombre ! 🎉' };
+        return { ok: true, msg: 'Oui, c\'est le bon nombre\u00a0!\u00a0🎉' };
       }
       jugee = 'fausse';
       afficher();

@@ -5,7 +5,7 @@
   'use strict';
   const { LEVELS, ISLANDS, QUESTIONS, NOTIONS, DEFIS } = window;
   const { blobPath, loop, sparkle, tree } = Archipel.svg;
-  const SOLVED = 'Bravo ! 🎉';
+  const SOLVED = 'Bravo\u00a0!\u00a0🎉';
 
   /* =========================================================
      LA CARTE : un parchemin de chasse au trésor
@@ -254,7 +254,8 @@
         crownTitle: 'Diadème gagné ! <span class="diademe">👑</span>',
         solved: SOLVED,
         tutoBasics: ['#hint-btn|#check-btn', 'Perdu·e ? <b>💡</b> te fait un rappel. Et <b>✓</b> valide ta réponse.'],
-        nudge: ({ wrong, hintUsed }) => wrong >= 2 && !hintUsed ? ' Le bouton 💡 peut t\'aider.' : '',
+        // au 2e essai raté, le moteur fait briller 💡 : pas de phrase en plus, qui couperait le message
+        nudge: () => '',
         rappel: '📖 Un petit rappel, puis à toi ! Si tu bloques encore, rappuie sur 💡 pour un indice.',
         hintCost: ({ defi }) => '−' + (defi ? '💎' : PIECE),
         hintTitle: ({ defi }) => defi ? 'Indice (la réponse ne comptera pas)' : 'Indice (−1 pièce)',
@@ -324,7 +325,7 @@
       $('.defi-compte').innerHTML = compteur(justes);
       Sound.star(justes - 1);
     } else Sound.pop(4);
-    say(fini ? 'Défi réussi ! 🎉' : compte ? msg : 'C\'est juste ! Mais elle ne compte que du premier coup, sans indice. En voici une autre.', 'happy');
+    say(fini ? 'Défi réussi\u00a0!\u00a0🎉' : compte ? msg : 'C\'est juste\u00a0! Mais elle ne compte que du premier coup, sans indice. En voici une autre.', 'happy');
     const debut = performance.now();
     await finDuDessin();
     if (etat() !== mine) return;
