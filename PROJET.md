@@ -274,6 +274,24 @@ Règles du jeu à connaître :
      - `window.plan` (`dessins.js`) trace le plan : `plan(q)` rend un morceau de SVG de 320 sur 320, sans la balise `<svg>`, et `plan.repere(q)` son repère. Un dessin nommé peut s'en servir.
      - Les flèches déplacent le X, ou passent d'un rond à l'autre. Le tuto montre le X ; `coach-formes-5e-05` montre les ronds.
      - Pour un coach : `.pl-cadre`, `.pl-pose`, et `.pl-rond`, qui a `aria-pressed="true"` quand il est choisi.
+   - `dessin: { barres: { categories: ['Roue', 'Dés'], valeurs: [35, 20], max: 40, pas: 5, etiquettes: 10 } }` affiche un diagramme en barres, même dans un défi. Il fait partie de l'énoncé : son `aria-label` lit toutes ses valeurs. Elles s'écrivent sur les barres à la victoire.
+     - De 2 à 5 catégories. Une ligne tous les `pas`, 12 au plus ; un nombre écrit tous les `etiquettes` (`pas` sans précision). `unite: '%'` demande `max: 100`.
+     - `noms: ['ours', 'ballon']` : ce que dit un lecteur d'écran, obligatoire si une catégorie est un emoji.
+     - `couleurs: ['rouge', 'bleu']` : `violet`, `orange`, `lagon`, `rose`, `vert`, `rouge`, `bleu` ou `jaune`, une par barre, toutes différentes. À donner quand les catégories sont des couleurs. Chaque rang a aussi son motif.
+     - `verifie` refuse un nom trop long pour sa colonne sur un téléphone.
+   - Type `barres` (`types/barres.js`) : on touche une barre, ou on règle leurs hauteurs. Une question : `{ id, type: 'barres', mode: 'toucher' | 'regler', name, texte, categories, noms, couleurs, max, pas, etiquettes, unite, valeurs, depart, rep, pieges, dessin, decor, indices, rappel, fact }`.
+     - `toucher` : `valeurs` donne les hauteurs, `rep` le rang de la bonne barre, compté à partir de 0. `pieges: { 'Roue': '<message>' }` : la clé est la catégorie.
+     - `regler` : `rep` est la liste des hauteurs, `depart` celle du début, des zéros sans précision. Les messages viennent du type : le total d'abord, puis la première barre fausse. Pas de `pieges`.
+     - Le premier indice payant écrit le nombre de chaque barre, à partir de la hauteur où elle est.
+     - `dessin` : un dessin au-dessus des barres, de 100 px de haut au plus sur téléphone.
+     - `decor: '<nom>'` : un dessin de `DESSINS.table` tracé dans le diagramme, par exemple `'bassin': [60, (r, q) => …, 'lu à voix haute']`. Sa hauteur est la place gardée **au-dessus** du diagramme : 0 pour rien, 100 au plus. Dans une figure `{ barres }`, toujours 0. Ses parties `ds-apres` apparaissent à la victoire. Pas de `dessin` avec un décor qui prend de la place.
+       - Il rend un morceau de SVG posé derrière les barres, `[derrière, devant]`, ou `{ dessous, dessus, barres: k => … }`. `barres(k)` remplace la couleur et le motif de la barre `k` : des billes, des cubes… On la dessine à la hauteur `max`, de `r.haut` à `r.bas` ; le type la descend et cache ce qui passe sous l'axe.
+     - `window.barres` (`dessins.js`) trace le diagramme : `barres(q)` rend un morceau de SVG, sans la balise `<svg>`. `barres.repere(q)`, donné au décor sous le nom `r`, dit où tombent les choses, dans un `viewBox` de 320 sur `r.h` :
+       - `px(k)` : le milieu de la barre `k` ; `py(v)` : la hauteur d'une valeur ; `xs`, `ys` et `graduations` : les listes de ces places et des nombres de l'axe ;
+       - `sommet` : le haut du diagramme, sous la place du décor ; `gauche`, `droite`, `haut` et `bas` : les bords du quadrillage ; `col` et `large` : la largeur d'une colonne et celle d'une barre ; `pas` : l'écart entre deux graduations ;
+       - `valeurs` : les bonnes hauteurs. En mode `regler`, à n'employer que dans une partie `ds-apres`.
+     - ← et → changent de barre, ↑ et ↓ la règlent. Chaque mode a sa bulle : `barres-toucher`, dans le type, et `coach-hasard-5e-03`.
+     - Pour un coach : `.ba-cadre`, `.ba-toucher`, `.ba-regler`, et `.ba-colonne`, qui a `aria-pressed="true"` quand elle est choisie, ou sa hauteur dans `aria-valuenow`.
    - `types/croisement.js` n'est pas un type : `croisement(svg, evenement, xs, ys)` donne le croisement d'un quadrillage le plus proche du doigt, sous la forme `[rang dans xs, rang dans ys]`. `xs` et `ys` sont la place des traits dans le `viewBox`. Le zoom et le défilement sont pris en compte.
    - `dessins.js` range les illustrations des types `choix`, `nombre` et `tableau`. `dessin: '<nom>'` montre la sienne entre l'énoncé et la réponse. `verifie` signale un nom inconnu.
      - `dessin: { tableau: [['Tours', '1', '2'], ['Prix (pièces)', '4', '7']] }` affiche un tableau de valeurs, même dans un défi. Il fait partie de l'énoncé : son `aria-label` lit toutes ses valeurs (`'?'` se lit « inconnu »).
