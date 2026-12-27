@@ -782,10 +782,90 @@ body {
   .modal-card:has(.pl-mini) { display: grid; grid-template-columns: 216px minmax(0, 1fr); column-gap: 14px; }
   .modal-card:has(.pl-mini) > :not(#win-scene, .fact) { grid-column: 1 / -1; }
   .modal-card:has(.pl-mini) .fact { align-self: center; }
+  /* deux fractions égales prennent plus de place au-dessus du lingot */
+  .partage-scene:has(.pt-pile) { min-height: 0; padding: 8px 14px 12px; }
 }
 @media (max-width: 600px) {
   .pl-cadre { --autour: 250px; }
   .exercice:has(.pl-cadre) .choix-texte { margin-bottom: 10px; padding: 9px 12px; font-size: 17px; }
+}
+
+/* un diagramme en barres (window.barres) : exercice « barres », ou figure d'une question */
+.barres { font-weight: 600; }
+.ba-fond { fill: #fffdf5; }
+.ba-piste { fill: transparent; }
+.ba-grille { fill: none; stroke: #d9c79f; stroke-width: 1.2; }
+.ba-axe { fill: none; stroke: #6b3d1c; stroke-width: 2.5; stroke-linecap: round; }
+.ba-nombre, .ba-nom { fill: var(--ink); }
+.ba-nom { font-weight: 700; }
+.ba-rail { fill: none; stroke: #cdb585; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1 8; }
+.ba-fosse { overflow: hidden; }
+.ba-motif { fill: none; stroke: #fff; stroke-opacity: .6; stroke-width: 2.5; stroke-linecap: round; }
+.ba-motif[stroke-width] { stroke-width: 5; }
+.ba-bord { fill: none; stroke: #6b3d1c; stroke-width: 2; }
+.ba-or { display: none; fill: none; stroke: #ffc21a; stroke-width: 4; }
+.choisie .ba-bord { stroke-width: 8; }
+.choisie .ba-or { display: inline; }
+.ba-poignee rect { fill: #fff; stroke: var(--lagon); stroke-width: 2.5; }
+.ba-poignee path { fill: none; stroke: var(--lagon); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.ba-valeur { display: none; }
+.ba-valeur rect { fill: var(--rose); stroke: #fff; stroke-width: 1.5; }
+.ba-valeur text { fill: #fff; font-weight: 700; }
+.montre .ba-valeur, .gagne .ba-valeur { display: inline; }
+.gagne .ba-valeur { animation: dsParait .3s both; }
+.montre .ba-poignee, .gagne .ba-poignee, .gagne .ba-rail { display: none; }
+.dessin:has(.barres) { padding: 4px; border-radius: 16px; background: #fff; box-shadow: var(--shadow); box-sizing: border-box; }
+.exercice .dessin:has(.barres) { max-height: 40dvh; }
+
+.ba-cadre { --autour: 365px; position: relative; width: clamp(280px, (100dvh - var(--autour)) * var(--forme), min(100%, 480px)); margin: 0 auto; border-radius: 18px; background: #fff; box-shadow: var(--shadow); user-select: none; -webkit-user-select: none; }
+.ba-cadre > svg { display: block; width: 100%; height: auto; }
+.ba-cadre .ba-suit { transition: transform .12s ease-out; }
+.ba-colonne { position: absolute; bottom: 0; padding: 0; border: 0; border-radius: 12px; background: none; cursor: pointer; touch-action: manipulation; }
+.ba-regler .ba-colonne { cursor: ns-resize; touch-action: none; }
+.ba-cadre:not(.gagne) .ba-colonne:focus-visible { outline: 3px solid var(--lagon); outline-offset: -3px; }
+.ba-cadre.gagne .ba-colonne { outline: none; }
+.ba-cadre .ba-piste.ici { fill: #d9f5f1; }
+/* tant que rien n'est réglé, les poignées font signe */
+.neuf .ba-poignee { animation: baSigne 1.6s ease-in-out infinite; }
+@keyframes baSigne { 50% { transform: translateY(-5px); } }
+.fausse .ba-bord { stroke: #c2152f; stroke-width: 6; }
+.fausse .ba-or { display: none; }
+.ba-cadre.gagne .ba-piste { fill: transparent; }
+.ba-cadre.gagne .ba-colonne { cursor: default; }
+.ba-mini { --haut-mini: 190px; display: block; width: min(100%, var(--haut-mini) * var(--forme)); height: auto; border-radius: 14px; background: #fff; }
+@media (prefers-reduced-motion: reduce) { .ba-cadre .ba-suit { transition: none; } }
+@media (min-width: 601px) {
+  .exercice:has(.ba-cadre) .choix-texte { margin-bottom: 14px; padding: 12px 20px; font-size: 20px; }
+}
+/* écran bas : l'énoncé et son dessin se mettent à côté, le diagramme prend toute la hauteur */
+@media (min-width: 900px) and (max-height: 820px) {
+  .exercice:has(.ba-cadre) { display: grid; grid-template-columns: minmax(0, 420px) auto; justify-content: center; align-content: center; column-gap: 48px; }
+  .exercice:has(.ba-cadre) .choix-texte { width: 100%; align-self: center; }
+  .exercice:has(.ba-cadre) > .choix-texte:has(+ .ba-cadre) { margin: 0; }
+  .exercice:has(.ba-cadre) > .choix-texte:has(+ .dessin) { align-self: end; }
+  .exercice:has(.ba-cadre) > .dessin { grid-column: 1; align-self: start; margin: 0; }
+  .dessin + .ba-cadre { grid-row: 1 / span 2; }
+  .ba-cadre { --autour: 275px; grid-column: 2; width: clamp(280px, (100dvh - var(--autour)) * var(--forme), 480px); }
+}
+@media (min-width: 601px) and (max-height: 700px) {
+  .choix-scene .dessin:has(.barres) { max-width: 270px; max-height: 145px; }
+  /* dans la fenêtre de victoire, le diagramme se met à côté du « Le savais-tu ? » */
+  .modal-card:has(.ba-mini) { display: grid; grid-template-columns: 280px minmax(0, 1fr); column-gap: 14px; }
+  .modal-card:has(.ba-mini) > :not(#win-scene, .fact) { grid-column: 1 / -1; }
+  .modal-card:has(.ba-mini) .fact { align-self: center; }
+}
+@media (max-width: 600px) {
+  .ba-cadre { --autour: 250px; }
+  .ba-mini { --haut-mini: 180px; }
+  .exercice:has(.ba-cadre) .choix-texte { margin-bottom: 10px; padding: 9px 12px; font-size: 17px; }
+  .exercice:has(.ba-cadre) > .dessin { max-height: 100px; margin-bottom: 8px; }
+  /* la figure se lit : c'est le pavé qui lui laisse la place */
+  .dessin:has(.barres) { max-width: 344px; margin-bottom: 8px; padding: 2px; }
+  .exercice .dessin:has(.barres) { max-height: none; }
+  .exercice:has(.dessin .barres) .choix-texte { margin-bottom: 8px; padding: 7px 10px; }
+  .exercice:has(.dessin .barres) .nombre-saisie { min-height: 46px; margin-bottom: 8px; padding: 2px 20px; }
+  .exercice:has(.dessin .barres) :is(.nombre-pave, .nombre-chiffres, .nombre-signes) { gap: 6px; }
+  .exercice:has(.dessin .barres) .nombre-chiffres { grid-auto-rows: 45px; }
 }
 
 /* tableau : les cases vides sont des boutons dorés, qui remplissent leur case */

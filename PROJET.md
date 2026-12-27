@@ -40,7 +40,7 @@ Une île par grand domaine du programme. Dans chaque île, les **étapes montent
 | 🗿 Les Ruines des Lettres | calcul littéral | motifs, formules, écrire et remplacer une lettre, réduire, développer et factoriser avec des nombres simples, tester une égalité, équations ax = c et x + b = c | développer, factoriser, équations ax + b = c et ax + b = cx + d | double distributivité, identités remarquables, équations produit nul, inéquations | émeraudes |
 | ⚖️ Le Marché des Proportions | proportions, fonctions | proportionnalité, pourcentages, échelles, vitesse moyenne, tableaux de valeurs, formules simples écrites avec des mots, graphiques faits de points | ratios, quatrième proportionnelle, hausses et baisses en %, formules avec une lettre et courbes d'une grandeur en fonction d'une autre | image et antécédent, fonctions linéaires et affines | saphirs |
 | 📐 Les Pyramides des Formes | géométrie | repérage, angles et parallèles, triangles, symétrie centrale, parallélogrammes, aires, volumes et unités | Pythagore, droite des milieux, translations, pyramides et cônes | Thalès, trigonométrie (cosinus, sinus, tangente), vecteurs, boule | diamants |
-| 🎡 La Fête du Hasard | données, hasard | diagrammes, fréquences, moyenne, premières probabilités | moyenne pondérée, médiane, étendue, probabilités (évènement contraire, deux épreuves) | quartiles, boites à moustaches, probabilités (réunion et intersection) | améthystes |
+| 🎡 La Fête du Hasard | données, hasard | diagrammes en barres et circulaires, effectifs, fréquences, moyenne, issues et évènements, premières probabilités, expériences répétées | moyenne pondérée, médiane, étendue, probabilités (évènement contraire, deux épreuves) | quartiles, boites à moustaches, probabilités (réunion et intersection) | améthystes |
 | 🗼 Le Phare des Algorithmes (bonus) | algorithmique | blocs façon Scratch à remettre dans l'ordre, boucles « répéter n fois » | conditions, variables | conditions composées, boucles « répéter jusqu'à » | le collier final |
 
 Le tableau suit le [programme de mathématiques du cycle 4](https://www.education.gouv.fr/bo/2026/Hebdo10/MENE2602912A) (annexe 2, Bulletin officiel n° 10 du 5 mars 2026) pour les trois classes. Une notion absente du programme n'y entre pas : ni PGCD, ni homothéties.
@@ -127,6 +127,22 @@ Pas en 5e : la quatrième proportionnelle, les ratios, les hausses et les baisse
 
 Pas en 5e : le théorème de Pythagore, la droite des milieux, les translations, les pyramides et les cônes (4e).
 
+### Notions de la Fête, étape 5e
+
+- Lire un diagramme en barres : d'abord ce que vaut une graduation, puis la hauteur de la barre.
+- Compter des effectifs, et retrouver un effectif qui manque.
+- Calculer une fréquence en fraction, en nombre décimal ou en %, et comparer deux fréquences dont les totaux sont différents.
+- Lire un diagramme circulaire, et trouver l'angle d'une part.
+- Calculer une moyenne comme un partage égal, et retrouver un total à partir d'une moyenne.
+- Nommer les issues d'une expérience, et compter celles qui réalisent un évènement.
+- Placer une probabilité entre impossible (0) et certain (1), et comparer des chances.
+- Calculer une probabilité quand toutes les issues ont la même chance.
+- Répéter une expérience : la fréquence dit ce qui est arrivé, la probabilité ne change pas.
+
+Une probabilité suppose des chances égales, et l'énoncé le dit : « équilibré », « secteurs égaux », « au hasard ». Jamais d'argent, de mise ni de gain : on gagne des billes, des tickets de manège ou des ours en peluche.
+
+Pas en 5e : la moyenne pondérée, la médiane, l'étendue et les expériences à deux épreuves (4e). On ne demande donc jamais la moyenne d'un diagramme ou d'un tableau d'effectifs.
+
 ### Classe à l'accueil
 
 L'accueil demande le prénom, pas la classe : tout le monde commence en 5e.
@@ -168,7 +184,7 @@ Règles du jeu à connaître :
 
 - `levels.js` contient les notions (`NOTIONS`), les questions (`QUESTIONS`), les îles (`ISLANDS`) et les étapes (`STAGES` : `5e`, `4e`, `3e`).
 - L'id d'une étape est `<île>-<classe>` (`nombres-5e`), celui d'une question `<île>-<classe>-<numéro>` (`nombres-5e-01`).
-- Chaque question a un `code` court, une lettre et deux chiffres, affiché en haut de l'écran pour la nommer dans un signalement. La lettre est celle de l'île (N, L, P, F, H, A). Les défis prennent D, un code par recette : D01 à D99 pour la Crique des Nombres, puis trois chiffres et une centaine par île (D100 à D199 pour les Ruines des Lettres, D200 à D299 pour le Marché des Proportions, D300 à D399 pour les Pyramides des Formes, et ainsi de suite). Un code est permanent et jamais réutilisé.
+- Chaque question a un `code` court, une lettre et deux chiffres, affiché en haut de l'écran pour la nommer dans un signalement. La lettre est celle de l'île (N, L, P, F, H, A). Les défis prennent D, un code par recette : D01 à D99 pour la Crique des Nombres, puis trois chiffres et une centaine par île (D100 à D199 pour les Ruines des Lettres, D200 à D299 pour le Marché des Proportions, D300 à D399 pour les Pyramides des Formes, D400 à D499 pour la Fête du Hasard, et ainsi de suite). Un code est permanent et jamais réutilisé.
 - Une île s'ouvre quand l'étape `after` est finie. Une île sans question reste sous les nuages, même avec `?all`.
 - Le boss est la dernière question de l'étape 3e. Une île sans étape 3e n'a pas de boss.
 - Un boss est une question `nombre` dont la réponse est un entier positif : `selfTest` signale les autres. `types/nombre.js` montre un coffre et un digicode, avec une case par chiffre à l'écran et un voyant : rouge si le code est faux, vert s'il est bon. Le digicode n'a que des chiffres.
@@ -178,7 +194,7 @@ Règles du jeu à connaître :
 - La première question d'une notion se manipule ou part d'une scène dessinée. Un choix ou un calcul convient quand aucun geste ne s'y prête.
 - `RAPPELS` range le rappel des notions dont toutes les questions prennent le même.
 - Une lettre qui tient la place d'un nombre s'écrit en italique, pour ne pas confondre x et ×. `calcul('3n + 2')` le fait seul ; dans une phrase, on écrit `<i>n</i>`. Un nom de question ou de notion et un `fact` n'acceptent pas de HTML : la lettre y reste droite.
-- Les dessins de la Crique sont dans `dessins.js`. Ceux de chaque autre île ont leur fichier et leur style dans `dessins/` (`lettres`, `proportions` et `formes`, en `.js` et en `.css`) : ils complètent `DESSINS.table` avec les petites fonctions de `DESSINS.aides`.
+- Les dessins de la Crique sont dans `dessins.js`. Ceux de chaque autre île ont leur fichier et leur style dans `dessins/` (`lettres`, `proportions`, `formes` et `hasard`, en `.js` et en `.css`) : ils complètent `DESSINS.table` avec les petites fonctions de `DESSINS.aides`.
 - Quand toutes les questions d'une notion sont réussies, sa pierre est notée dans `save.collection`. L'écrin écrit le nom de la notion sous la pierre. Elle ne se perd jamais, même si la notion reçoit d'autres questions.
 - Chaque notion a sa pierre : `coupe` donne la forme, `teinte` la couleur (`#rrggbb`). Une coupe ne sert qu'une fois par île, et les teintes d'une île restent dans la même famille. `PIERRES` donne le nom de la pierre de chaque île.
 - Une pierre a trois états, notés dans `save.collection[<notion>]` : 1 brute, 2 taillée, 3 sertie. L'état ne baisse jamais. Le jeu emploie partout ces trois mots (`ETATS`).
@@ -201,12 +217,13 @@ Règles du jeu à connaître :
 - `window.DEFIS` range les recettes par notion puis par niveau (`moyen`, `difficile`). `defis.js` contient celles de la Crique des Nombres et les outils communs (`window.OUTILS_DEFIS`). Chaque autre île a son fichier dans `defis/`, chargé après `defis.js` et avant `game.js`, et ajouté à `FILES` dans `sw.js`. Une recette tire ses nombres au hasard et renvoie une question. Il en faut au moins 3 par niveau, toutes différentes : une série les utilise toutes avant d'en reprendre une.
 - L'énoncé ne donne jamais la méthode. Moyen : le même savoir, sans dessin, sauf une figure qui fait partie de l'énoncé, comme un tableau ou un graphique à lire. Difficile : à l'envers, ou en plusieurs étapes.
 - Le titre et le rappel viennent de la notion. Le type est `nombre`, sauf mention.
-- Dans `defis/formes.js`, `figure(code, haut, lu, contenu)` trace une figure avec les nombres tirés, à la bonne échelle et avec ses vrais angles. Elle prend dans `DESSINS.table` la place de la précédente du même défi, sous le nom `defi-<code>`. `lu` est ce que dit un lecteur d'écran.
+- Dans `defis/formes.js`, `figure(code, haut, lu, contenu)` trace une figure avec les nombres tirés, à la bonne échelle et avec ses vrais angles. Elle prend dans `DESSINS.table` la place de la précédente du même défi, sous le nom `defi-<code>`. `lu` est ce que dit un lecteur d'écran. `defis/hasard.js` fait de même pour ses dés, ses disques, ses roues et ses sacs de billes.
 - Les fichiers de `defis/` prennent `mesures` et `formes` dans `OUTILS_DEFIS` : un nombre reste collé à son unité, et `nombre` et `choix` écrivent les deux formes de question.
 - Un défi `choix` mélange ses choix à chaque tirage, et `ok` suit la bonne réponse. Un choix faux n'a pas de message particulier.
-- Un piège égal à la bonne réponse est ignoré. Un piège à virgule ne sert que si le pavé a la touche `,`. Dans `defis/formes.js`, un piège négatif ne sert que si le pavé a la touche `-`. Calculer les décimaux en dixièmes entiers, et diviser à la fin.
+- Un piège égal à la bonne réponse est ignoré. Un piège à virgule ne sert que si le pavé a la touche `,`. Dans `defis/formes.js`, un piège négatif ne sert que si le pavé a la touche `-`. Calculer les décimaux en dixièmes entiers, et diviser à la fin. Un piège en fraction s'écrit avec `fraction(n, d)` (`OUTILS_DEFIS`), qui simplifie : il ne sert que si le pavé a la touche `/`.
 - Une lettre qui remplace un nombre s'écrit en italique, dans l'énoncé comme dans les choix. Dans le Marché des Proportions, une formule s'écrit avec des mots : prix = 5 + 2 × tours.
-- Notions qui ont des défis : fraction d'une quantité, soustraire un relatif, priorités, et toutes les notions de l'étape 5e des Ruines des Lettres, du Marché des Proportions et des Pyramides des Formes.
+- Notions qui ont des défis : fraction d'une quantité, soustraire un relatif, priorités, et toutes les notions de l'étape 5e des Ruines des Lettres, du Marché des Proportions, des Pyramides des Formes et de la Fête du Hasard.
+- Fête du Hasard : ni argent, ni mise. Une probabilité suppose des chances égales, et l'énoncé le dit (« équilibré », « secteurs égaux », « au hasard »). Dans `defis/hasard.js`, `quotient` pose une question dont la réponse est une fraction : le pavé a `/` et `,`, et une valeur arrondie ou un pourcentage ont leur message.
 
 ## 5. Plan de travail conseillé
 
@@ -274,6 +291,24 @@ Règles du jeu à connaître :
      - `window.plan` (`dessins.js`) trace le plan : `plan(q)` rend un morceau de SVG de 320 sur 320, sans la balise `<svg>`, et `plan.repere(q)` son repère. Un dessin nommé peut s'en servir.
      - Les flèches déplacent le X, ou passent d'un rond à l'autre. Le tuto montre le X ; `coach-formes-5e-05` montre les ronds.
      - Pour un coach : `.pl-cadre`, `.pl-pose`, et `.pl-rond`, qui a `aria-pressed="true"` quand il est choisi.
+   - `dessin: { barres: { categories: ['Roue', 'Dés'], valeurs: [35, 20], max: 40, pas: 5, etiquettes: 10 } }` affiche un diagramme en barres, même dans un défi. Il fait partie de l'énoncé : son `aria-label` lit toutes ses valeurs. Elles s'écrivent sur les barres à la victoire.
+     - De 2 à 5 catégories. Une ligne tous les `pas`, 12 au plus ; un nombre écrit tous les `etiquettes` (`pas` sans précision). `unite: '%'` demande `max: 100`.
+     - `noms: ['ours', 'ballon']` : ce que dit un lecteur d'écran, obligatoire si une catégorie est un emoji.
+     - `couleurs: ['rouge', 'bleu']` : `violet`, `orange`, `lagon`, `rose`, `vert`, `rouge`, `bleu` ou `jaune`, une par barre, toutes différentes. À donner quand les catégories sont des couleurs. Chaque rang a aussi son motif.
+     - `verifie` refuse un nom trop long pour sa colonne sur un téléphone.
+   - Type `barres` (`types/barres.js`) : on touche une barre, ou on règle leurs hauteurs. Une question : `{ id, type: 'barres', mode: 'toucher' | 'regler', name, texte, categories, noms, couleurs, max, pas, etiquettes, unite, valeurs, depart, rep, pieges, dessin, decor, indices, rappel, fact }`.
+     - `toucher` : `valeurs` donne les hauteurs, `rep` le rang de la bonne barre, compté à partir de 0. `pieges: { 'Roue': '<message>' }` : la clé est la catégorie.
+     - `regler` : `rep` est la liste des hauteurs, `depart` celle du début, des zéros sans précision. Les messages viennent du type : le total d'abord, puis la première barre fausse. Pas de `pieges`.
+     - Le premier indice payant écrit le nombre de chaque barre, à partir de la hauteur où elle est.
+     - `dessin` : un dessin au-dessus des barres, de 100 px de haut au plus sur téléphone.
+     - `decor: '<nom>'` : un dessin de `DESSINS.table` tracé dans le diagramme, par exemple `'bassin': [60, (r, q) => …, 'lu à voix haute']`. Sa hauteur est la place gardée **au-dessus** du diagramme : 0 pour rien, 100 au plus. Dans une figure `{ barres }`, toujours 0. Ses parties `ds-apres` apparaissent à la victoire. Pas de `dessin` avec un décor qui prend de la place.
+       - Il rend un morceau de SVG posé derrière les barres, `[derrière, devant]`, ou `{ dessous, dessus, barres: k => … }`. `barres(k)` remplace la couleur et le motif de la barre `k` : des billes, des cubes… On la dessine à la hauteur `max`, de `r.haut` à `r.bas` ; le type la descend et cache ce qui passe sous l'axe.
+     - `window.barres` (`dessins.js`) trace le diagramme : `barres(q)` rend un morceau de SVG, sans la balise `<svg>`. `barres.repere(q)`, donné au décor sous le nom `r`, dit où tombent les choses, dans un `viewBox` de 320 sur `r.h` :
+       - `px(k)` : le milieu de la barre `k` ; `py(v)` : la hauteur d'une valeur ; `xs`, `ys` et `graduations` : les listes de ces places et des nombres de l'axe ;
+       - `sommet` : le haut du diagramme, sous la place du décor ; `gauche`, `droite`, `haut` et `bas` : les bords du quadrillage ; `col` et `large` : la largeur d'une colonne et celle d'une barre ; `pas` : l'écart entre deux graduations ;
+       - `valeurs` : les bonnes hauteurs. En mode `regler`, à n'employer que dans une partie `ds-apres`.
+     - ← et → changent de barre, ↑ et ↓ la règlent. Chaque mode a sa bulle : `barres-toucher`, dans le type, et `coach-hasard-5e-03`.
+     - Pour un coach : `.ba-cadre`, `.ba-toucher`, `.ba-regler`, et `.ba-colonne`, qui a `aria-pressed="true"` quand elle est choisie, ou sa hauteur dans `aria-valuenow`.
    - `types/croisement.js` n'est pas un type : `croisement(svg, evenement, xs, ys)` donne le croisement d'un quadrillage le plus proche du doigt, sous la forme `[rang dans xs, rang dans ys]`. `xs` et `ys` sont la place des traits dans le `viewBox`. Le zoom et le défilement sont pris en compte.
    - `dessins.js` range les illustrations des types `choix`, `nombre` et `tableau`. `dessin: '<nom>'` montre la sienne entre l'énoncé et la réponse. `verifie` signale un nom inconnu.
      - `dessin: { tableau: [['Tours', '1', '2'], ['Prix (pièces)', '4', '7']] }` affiche un tableau de valeurs, même dans un défi. Il fait partie de l'énoncé : son `aria-label` lit toutes ses valeurs (`'?'` se lit « inconnu »).
