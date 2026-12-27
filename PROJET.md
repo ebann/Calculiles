@@ -274,6 +274,13 @@ Règles du jeu à connaître :
      - `window.plan` (`dessins.js`) trace le plan : `plan(q)` rend un morceau de SVG de 320 sur 320, sans la balise `<svg>`, et `plan.repere(q)` son repère. Un dessin nommé peut s'en servir.
      - Les flèches déplacent le X, ou passent d'un rond à l'autre. Le tuto montre le X ; `coach-formes-5e-05` montre les ronds.
      - Pour un coach : `.pl-cadre`, `.pl-pose`, et `.pl-rond`, qui a `aria-pressed="true"` quand il est choisi.
+   - `programme.js` (`window.blocs`) n'est pas un type : il exécute, cherche et écrit les programmes de Pépite. Il se charge avant `levels.js` et n'a pas besoin de la page, sauf pour écrire.
+     - Un programme : `[['avance', 3], ['droite'], ['gauche'], ['repete', 4, [['avance', 1]]]]`. Pour être lus seulement : `['demande', 'Combien de lampes ?']` et `['dire', '( réponse × 2 )']`.
+     - `ECRITURE.prog(programme)` : le programme en blocs colorés, à mettre dans un énoncé ou un choix. `'entoure'` à la fin d'une instruction entoure son nombre : `['avance', 3, 'entoure']`. Un nombre peut être un signe : `['avance', '💎']`.
+     - `ECRITURE.calculBlocs('( 2 × ( 7 + 4 ) )')` : un calcul seul, en blocs emboités. Vert dehors, bleu dedans, sans parenthèses à l'écran. Chaque mot, nombre ou signe est séparé par une espace.
+     - `blocs.simule({ l, h, depart: [x, y, 'droite'], rochers, tresor }, programme)` → `{ x, y, regard, cases, choc, passe, reussi, pas }`. Sans `l` ni `h`, la grille n'a pas de bord.
+     - `blocs.solutions(q)` : tous les programmes justes (`ranger`), tous les réglages justes (`regler`, `[[4, 3]]`) ou la case d'arrivée (`prevoir`, `[[4, 3]]`).
+     - `blocs.repere({ l, h })` → `{ pas, marge, haut, largeur, hauteur, px, py }` : la place des cases dans le dessin du type `blocs`. `px(x)` et `py(y)` donnent le centre d'une case. Le bandeau du haut, de `haut` unités, est libre pour un décor.
    - `types/croisement.js` n'est pas un type : `croisement(svg, evenement, xs, ys)` donne le croisement d'un quadrillage le plus proche du doigt, sous la forme `[rang dans xs, rang dans ys]`. `xs` et `ys` sont la place des traits dans le `viewBox`. Le zoom et le défilement sont pris en compte.
    - `dessins.js` range les illustrations des types `choix`, `nombre` et `tableau`. `dessin: '<nom>'` montre la sienne entre l'énoncé et la réponse. `verifie` signale un nom inconnu.
      - `dessin: { tableau: [['Tours', '1', '2'], ['Prix (pièces)', '4', '7']] }` affiche un tableau de valeurs, même dans un défi. Il fait partie de l'énoncé : son `aria-label` lit toutes ses valeurs (`'?'` se lit « inconnu »).

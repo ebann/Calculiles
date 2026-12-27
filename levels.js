@@ -20,6 +20,9 @@
   // les coordonnées d'un point : elles ne se séparent pas en fin de ligne
   const pt = (x, y) => `(${x}\u00a0;\u00a0${y})`.replace(/-/g, '−');
 
+  // un programme en blocs, à mettre dans un énoncé, et un calcul en blocs emboités : voir programme.js
+  const { prog, calcul: calculBlocs } = window.blocs;
+
   // « a-t-elle », « passe-t-on » : rien ne se coupe en fin de ligne : a${T}elle
   const T = '\u2060-\u2060t\u2060-\u2060';
 
@@ -1038,5 +1041,5 @@
     });
   });
 
-  Object.assign(window, { NOTIONS, QUESTIONS, LEVELS, ISLANDS, ECRITURE: { fr, calcul } });
+  Object.assign(window, { NOTIONS, QUESTIONS, LEVELS, ISLANDS, ECRITURE: { fr, calcul, prog, calculBlocs } });
 })();

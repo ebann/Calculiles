@@ -9,6 +9,7 @@ self.FILES = [
   "dessins/lettres.css",
   "dessins/proportions.css",
   "dessins/formes.css",
+  "programme.js",
   "levels.js",
   "defis.js",
   "defis/lettres.js",
