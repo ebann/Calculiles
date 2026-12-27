@@ -274,6 +274,15 @@ Règles du jeu à connaître :
      - `window.plan` (`dessins.js`) trace le plan : `plan(q)` rend un morceau de SVG de 320 sur 320, sans la balise `<svg>`, et `plan.repere(q)` son repère. Un dessin nommé peut s'en servir.
      - Les flèches déplacent le X, ou passent d'un rond à l'autre. Le tuto montre le X ; `coach-formes-5e-05` montre les ronds.
      - Pour un coach : `.pl-cadre`, `.pl-pose`, et `.pl-rond`, qui a `aria-pressed="true"` quand il est choisi.
+   - Type `blocs` (`types/blocs.js`) : une grille, Pépite vue de dessus et un programme en blocs, exécuté case par case. Une question : `{ id, type: 'blocs', mode, name, texte, l: 6, h: 6, depart: [x, y, 'droite'], rochers: [[2, 4]], tresor: [2, 4], decor, indices, rappel, fact }`. Les cases se comptent depuis 0, `y` vers le bas. Au plus 9 colonnes et 6 lignes.
+     - `mode: 'ranger'` : `reserve: [['avance', 3], ['droite'], ['repete', 4]]`. On touche les blocs dans l'ordre. Au plus 6 blocs simples et une boucle. **La réserve ne doit pas déjà être dans un ordre juste** : `verifie` le refuse.
+     - `mode: 'regler'` : `programme` avec un ou deux `'?'`, et `debut`, les nombres affichés au départ. Un seul réglage doit être juste.
+     - `mode: 'prevoir'` : `programme` complet, sans `tresor`. On touche la case d'arrivée. `pieges: { '6;1': '<message>' }`.
+     - **La réponse n'est écrite nulle part** : Pépite doit s'arrêter sur le X, sans choc. Tout programme qui y arrive est juste.
+     - `check` rend une promesse : le verdict vient à la fin du trajet. Toucher la grille, ou Espace, passe à la fin. Un trajet abandonné s'arrête sans bruit (`course`).
+     - Un message de piège ou un indice tient en 3 lignes sur un téléphone, avec « Le bouton 💡 peut t'aider. » pour un piège : environ 60 et 80 signes.
+     - Le décor habituel est une plage, avec un phare qui s'allume à la victoire. `decor: '<nom>'` prend un dessin de `DESSINS.table`, appelé avec `(blocs.repere(q), q)` ; sa hauteur ne sert pas. Un seul morceau se pose sur la plage, sous les rochers. Avec `[dessous, dessus]`, le premier remplace la plage.
+     - Pour un coach : `.bc-cadre` (la grille), `.bc-case[data-c="4;3"]`, `.bc-reserve [data-k="0"]`, `.bc-programme [data-place="0,1"]` (deuxième bloc de la boucle placée en premier), `.bc-fermer`, `.bc-molette`, `.bc-pas`. Les bulles de chaque geste sont dans le type.
    - `programme.js` (`window.blocs`) n'est pas un type : il exécute, cherche et écrit les programmes de Pépite. Il se charge avant `levels.js` et n'a pas besoin de la page, sauf pour écrire.
      - Un programme : `[['avance', 3], ['droite'], ['gauche'], ['repete', 4, [['avance', 1]]]]`. Pour être lus seulement : `['demande', 'Combien de lampes ?']` et `['dire', '( réponse × 2 )']`.
      - `ECRITURE.prog(programme)` : le programme en blocs colorés, à mettre dans un énoncé ou un choix. `'entoure'` à la fin d'une instruction entoure son nombre : `['avance', 3, 'entoure']`. Un nombre peut être un signe : `['avance', '💎']`.
@@ -281,7 +290,7 @@ Règles du jeu à connaître :
      - `blocs.simule({ l, h, depart: [x, y, 'droite'], rochers, tresor }, programme)` → `{ x, y, regard, cases, choc, passe, reussi, pas }`. Sans `l` ni `h`, la grille n'a pas de bord.
      - `blocs.solutions(q)` : tous les programmes justes (`ranger`), tous les réglages justes (`regler`, `[[4, 3]]`) ou la case d'arrivée (`prevoir`, `[[4, 3]]`).
      - `blocs.repere({ l, h })` → `{ pas, marge, haut, largeur, hauteur, px, py }` : la place des cases dans le dessin du type `blocs`. `px(x)` et `py(y)` donnent le centre d'une case. Le bandeau du haut, de `haut` unités, est libre pour un décor.
-    - `blocs.PEPITE` : Pépite vue de dessus, en SVG, centrée sur (0, 0) et tournée vers la droite. Elle mesure environ 40 unités. Pour la poser : `<g transform="translate(x y) rotate(90)">${blocs.PEPITE}</g>` (90 : vers le bas, 180 : vers la gauche, -90 : vers le haut).
+     - `blocs.PEPITE` : Pépite vue de dessus, en SVG, centrée sur (0, 0) et tournée vers la droite. Elle mesure environ 40 unités. Pour la poser : `<g transform="translate(x y) rotate(90)">${blocs.PEPITE}</g>` (90 : vers le bas, 180 : vers la gauche, -90 : vers le haut).
    - `types/croisement.js` n'est pas un type : `croisement(svg, evenement, xs, ys)` donne le croisement d'un quadrillage le plus proche du doigt, sous la forme `[rang dans xs, rang dans ys]`. `xs` et `ys` sont la place des traits dans le `viewBox`. Le zoom et le défilement sont pris en compte.
    - `dessins.js` range les illustrations des types `choix`, `nombre` et `tableau`. `dessin: '<nom>'` montre la sienne entre l'énoncé et la réponse. `verifie` signale un nom inconnu.
      - `dessin: { tableau: [['Tours', '1', '2'], ['Prix (pièces)', '4', '7']] }` affiche un tableau de valeurs, même dans un défi. Il fait partie de l'énoncé : son `aria-label` lit toutes ses valeurs (`'?'` se lit « inconnu »).

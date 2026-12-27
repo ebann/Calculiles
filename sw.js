@@ -30,6 +30,7 @@ self.FILES = [
   "types/croisement.js",
   "types/graphique.js",
   "types/plan.js",
+  "types/blocs.js",
   "game.js",
   "moteur/sw.js",
   "manifest.webmanifest",
