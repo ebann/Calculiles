@@ -71,6 +71,7 @@ window.TYPES.blocs = ({ $, $$, Sound, shake, sleep, etat }) => {
   /* ---------- les blocs ---------- */
   const contenu = b => `${ICONES[b[0]]}<span class="bc-mots"><span>${mots(b)[0]}</span> <span>${mots(b)[1]}</span></span>`;
   // un bloc du programme. place : [2], ou [0, 1] dans une boucle ; no : son numéro, dans l'ordre de lecture
+  const CORBEILLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8.5L7 19.5H17L18 8.5M4.5 7H19.5M9.5 7V4.5H14.5V7M10 11V16.5M14 11V16.5"/></svg>';
   const numero = no => `<i class="bc-no">${no}</i>`;
   // le programme en cours : avec les nombres réglés, ou avec les blocs rangés
   function actuel() {
@@ -87,7 +88,7 @@ window.TYPES.blocs = ({ $, $$, Sound, shake, sleep, etat }) => {
     const bouton = (k, ou) => `<button class="bc-bloc bc-${q.reserve[k][0]}" data-place="${ou}" title="Enlever ce bloc" aria-label="Bloc ${ordre.indexOf(String(ou)) + 1} : ${enMots(q.reserve[k])}. Enlever.">${numero(ordre.indexOf(String(ou)) + 1)}${contenu(q.reserve[k])}</button>`;
     $('#exercice .bc-reserve').innerHTML = q.reserve.map((r, k) => `<button class="bc-bloc bc-${r[0]}${pris.includes(k) ? ' pris' : ''}" data-k="${k}" ${pris.includes(k) ? 'disabled' : ''} title="Ajouter (touche ${k + 1})" aria-label="${enMots(r)}. Ajouter.">${contenu(r)}</button>`).join('');
     $('#exercice .bc-programme').innerHTML = suite.map(({ k, dans, ferme }, i) => dans ? `<div class="bc-boucle${ferme ? '' : ' ouverte'}" role="group" aria-label="Boucle : ${enMots(q.reserve[k])}">
-        <span class="bc-tete"><button class="bc-bloc bc-repete" data-place="${i}" title="${ferme ? 'Rouvrir la boucle' : 'La boucle est ouverte'}" aria-label="Bloc ${ordre.indexOf(String(i)) + 1} : ${enMots(q.reserve[k])}. Boucle ${ferme ? 'fermée. Rouvrir.' : 'ouverte.'}">${numero(ordre.indexOf(String(i)) + 1)}${contenu(q.reserve[k])}</button><button class="bc-oter" title="Enlever la boucle et ses blocs" aria-label="Enlever la boucle et ses blocs">✕</button></span>
+        <span class="bc-tete"><button class="bc-bloc bc-repete" data-place="${i}" title="${ferme ? 'Rouvrir la boucle' : 'La boucle est ouverte'}" aria-label="Bloc ${ordre.indexOf(String(i)) + 1} : ${enMots(q.reserve[k])}. Boucle ${ferme ? 'fermée. Rouvrir.' : 'ouverte.'}">${numero(ordre.indexOf(String(i)) + 1)}${contenu(q.reserve[k])}</button><button class="bc-oter" title="Enlever la boucle et ses blocs" aria-label="Enlever la boucle et ses blocs">${CORBEILLE}</button></span>
         ${dans.map((n, j) => bouton(n, [i, j])).join('')}${ferme ? '' : dans.length ? '<button class="bc-fermer" title="Fermer la boucle (touche F)">Fermer la boucle</button>' : '<span class="bc-vide">Les blocs suivants vont ici.</span>'}</div>` : bouton(k, [i])).join('')
       || '<span class="bc-vide">Ton programme s\'écrit ici.</span>';
     $('#exercice .bc-programme').classList.toggle('dans-boucle', !!b && !b.ferme);

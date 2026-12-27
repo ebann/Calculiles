@@ -50,6 +50,9 @@
 .gagne .ds-balaye { animation: dsBalaye 2.4s ease-in-out infinite alternate; }
 .gagne .ds-grand-faisceau { animation: dsGrandFaisceau 2.2s .2s ease-in-out both; }
 
+/* sans animation, les décors des grilles montrent tout de suite leur état final */
+@media (prefers-reduced-motion: reduce) { .gagne .bc-dessin :is(.ds-reste, .ds-pose) { opacity: 1; } }
+
 @keyframes dsBalaye { from { transform: rotate(-5deg); } to { transform: rotate(8deg); } }
 @keyframes dsGrandFaisceau { from { transform: rotate(-85deg); } 70% { transform: rotate(14deg); } to { transform: none; } }
 @keyframes dsScintille { 50% { opacity: .25; transform: scale(.7); } }

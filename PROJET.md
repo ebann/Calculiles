@@ -153,7 +153,7 @@ Pas en 5e : la moyenne pondérée, la médiane, l'étendue et les expériences �
 - Reconnaitre l'entrée et la sortie. Le mot « réponse » contient ce qu'on a tapé : on le lit, on ne le change jamais.
 - Calculer un bloc emboité, et choisir le bloc qui traduit une formule.
 
-Une lanterne du phare s'allume aux questions A01, A02, A03, A11 et A13. A20 allume la grande lampe.
+Une lanterne du phare s'allume aux questions A01, A02, A03, A11 et A13. A20 allume la grande lampe. Un décor de `blocs` ne montre rien qui ressemble à un obstacle : seuls les rochers arrêtent Pépite.
 
 Pas en 5e : créer ou modifier une variable, les conditions (4e), « répéter jusqu'à » (3e).
 
@@ -333,7 +333,7 @@ Règles du jeu à connaître :
      - `check` rend une promesse : le verdict vient à la fin du trajet. Toucher la grille, ou Espace, passe à la fin. Un trajet abandonné s'arrête sans bruit (`course`).
      - Un message de piège ou un indice tient en 3 lignes sur un téléphone, avec « Le bouton 💡 peut t'aider. » pour un piège : environ 60 et 80 signes.
      - Le décor habituel est une plage, avec un phare qui s'allume à la victoire. `decor: '<nom>'` prend un dessin de `DESSINS.table`, appelé avec `(blocs.repere(q), q)` ; sa hauteur ne sert pas. Un seul morceau se pose sur la plage, sous les rochers. Avec `[dessous, dessus]`, le premier remplace la plage.
-     - Pour un coach : `.bc-cadre` (la grille), `.bc-case[data-c="4;3"]`, `.bc-reserve [data-k="0"]`, `.bc-programme [data-place="0,1"]` (deuxième bloc de la boucle placée en premier), `.bc-fermer`, `.bc-molette`, `.bc-pas`. Les bulles de chaque geste sont dans le type.
+     - Pour un coach : `.bc-cadre` (la grille), `.bc-case[data-c="4;3"]`, `.bc-reserve [data-k="0"]`, `.bc-programme [data-place="0,1"]` (deuxième bloc de la boucle placée en premier), `.bc-fermer`, `.bc-oter`, `.bc-molette`, `.bc-pas`. Les bulles de chaque geste sont dans le type.
    - `programme.js` (`window.blocs`) n'est pas un type : il exécute, cherche et écrit les programmes de Pépite. Il se charge avant `levels.js` et n'a pas besoin de la page, sauf pour écrire.
      - Un programme : `[['avance', 3], ['droite'], ['gauche'], ['repete', 4, [['avance', 1]]]]`. Pour être lus seulement : `['demande', 'Combien de lampes ?']` et `['dire', '( réponse × 2 )']`.
      - `ECRITURE.prog(programme)` : le programme en blocs colorés, à mettre dans un énoncé ou un choix. `'entoure'` à la fin d'une instruction entoure son nombre : `['avance', 3, 'entoure']`. Un nombre peut être un signe : `['avance', '💎']`.
