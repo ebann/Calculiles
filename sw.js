@@ -14,6 +14,7 @@ self.FILES = [
   "programme.js",
   "levels.js",
   "defis.js",
+  "defis/nombres.js",
   "defis/lettres.js",
   "defis/proportions.js",
   "defis/formes.js",
