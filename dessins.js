@@ -1,5 +1,5 @@
 /* Les illustrations des questions : `dessin: '<nom>'` dans levels.js, ou `dessin: { tableau: [[titre, valeurs…], …] }`,
-   ou `dessin: { graphe: { x, y, points } }`.
+   `dessin: { graphe: { x, y, points } }` ou `dessin: { barres: { categories, valeurs, max, pas } }`.
    Chaque dessin montre la situation, jamais la réponse. La classe « gagne » lance l'animation de fin :
    ce qui porte « ds-apres » n'apparaît qu'à ce moment, à la place de « ds-avant ».
    Toutes les animations sont en CSS (style.css, « dessins ») : elles s'arrêtent si l'appareil demande moins de mouvement. */
@@ -283,18 +283,105 @@
   }
   window.plan = Object.assign(plan, { repere: reperePlan, secteur, angle, lit: litPlan, lieu, dedans: dansLePlan, verifie: verifiePlan });
 
-  // → le dessin, ou '' si la question n'en a pas ; un { tableau } ou un { graphe } fait partie de l'énoncé, il se lit donc à voix haute
+  /* ---------- un diagramme en barres : { categories, noms, valeurs, max, pas, etiquettes, unite, couleurs, decor } ----------
+     Une seule fonction trace celui de l'exercice, celui de la victoire et la figure d'une question. Elle rend un morceau de SVG
+     de 320 de large, sans la balise <svg>. barres.repere(q) dit où tombent les barres et les graduations.
+     Une barre est dessinée à la hauteur max, puis descendue (.ba-suit) : ce qui passe sous l'axe est caché. */
+  const TEINTES = { violet: '#a78bfa', orange: '#ffab5c', lagon: '#4cc9d6', rose: '#ff8fbd', vert: '#6fcf7f', rouge: '#ff7a70', bleu: '#6fa8f7', jaune: '#ffd95e' };
+  const PAR_DEFAUT = ['violet', 'orange', 'lagon', 'rose', 'vert'];
+  // un motif par rang, pour ne jamais se fier à la seule couleur : points, rayures, vagues, croisillons, triangles
+  const MOTIFS = ['M4 4h.01M12 12h.01', 'M-4 4L4 -4M0 16L16 0M12 20L20 12', 'M0 5q4 -5 8 0t8 0M0 13q4 -5 8 0t8 0', 'M0 0L16 16M16 0L0 16', 'M3 6l3 -5l3 5zM10 14l3 -5l3 5z'];
+  const EMOJI = /\p{Extended_Pictographic}/u, POLICE_AXE = 12;
+  let motifs = 0;      // un même diagramme peut être deux fois sur la page : chaque motif a son propre id
+  const avecUnite = ({ unite }, v) => nb(v) + (unite ? `\u00a0${texte(unite)}` : '');
+  // le nom lu à voix haute
+  const nomBarre = ({ noms, categories }, k) => texte(noms ? noms[k] : categories[k]);
+  // les hauteurs justes : la réponse d'un exercice à régler, sinon les valeurs du diagramme
+  const hauteursJustes = q => q.mode === 'regler' ? q.rep : q.valeurs;
+  // h : la hauteur totale. sommet : la place gardée au-dessus du diagramme pour le décor
+  function repereBarres(q) {
+    const sommet = q.decor ? DESSINS[q.decor][0] : 0, h = sommet + (!q.mode ? 172 : sommet || q.dessin ? 196 : 236), n = q.categories.length;
+    const graduations = traits({ min: 0, max: q.max, pas: q.pas }), haut = sommet + 14, bas = h - (q.mode ? 36 : 30);      // un exercice garde la place d'une poignée sous l'axe
+    const gauche = Math.max(...graduations.map(v => large(avecUnite(q, v), POLICE_AXE))) + 13, droite = COTE - 6, col = (droite - gauche) / n;
+    const px = k => gauche + (k + .5) * col, py = v => bas - v / q.max * (bas - haut);
+    return { h, sommet, gauche, droite, haut, bas, graduations, col, large: Math.min(56, col * .66), pas: (bas - haut) / (graduations.length - 1), px, py, xs: q.categories.map((_, k) => px(k)), ys: graduations.map(py), valeurs: hauteursJustes(q) };
+  }
+  // la taille d'un nom : il tient toujours dans sa colonne
+  const policeNom = (nom, col) => EMOJI.test(nom) ? 20 : Math.min(15, (col - 5) / (nom.length * .58));
+  // de combien descendre une barre dessinée à la hauteur max
+  const descente = (r, v) => `transform:translateY(${(r.py(v) - r.haut).toFixed(2)}px)`;
+
+  // hauteurs : celles des barres, si ce ne sont pas les bonnes. poignees : les barres se règlent
+  function barres(q, { hauteurs = hauteursJustes(q), poignees } = {}) {
+    const r = repereBarres(q), { gauche, droite, haut, bas, sommet, h, col, large: l, px } = r, serie = ++motifs;
+    const rendu = q.decor ? DESSINS[q.decor][1](r, q) : {}, decor = typeof rendu === 'string' ? { dessous: rendu } : Array.isArray(rendu) ? { dessous: rendu[0], dessus: rendu[1] } : rendu;
+    const habille = t => t ? `<g class="dessin ds-${q.decor}">${t}</g>` : '', chaque = f => q.categories.map((_, k) => f(k, px(k))).join('');
+    const suit = (k, t) => `<g class="ba-suit" data-k="${k}" style="${descente(r, hauteurs[k])}">${t}</g>`;
+    const corps = (x, cl, plus = '') => `<rect class="${cl}" x="${x - l / 2}" y="${haut}" width="${l}" height="${bas - haut + 20}" rx="4" ${plus}/>`;
+    const id = k => `ba-motif-${serie}-${k}`;
+    return `<g class="barres"><defs>${chaque(k => `<pattern id="${id(k)}" width="16" height="16" patternUnits="userSpaceOnUse"><path class="ba-motif" d="${MOTIFS[k]}"${k ? '' : ' stroke-width="5"'}/></pattern>`)}</defs>
+      <rect class="ba-fond" x="${gauche}" y="${haut}" width="${droite - gauche}" height="${bas - haut}"/>${chaque((k, x) => `<rect class="ba-piste" data-k="${k}" x="${x - col / 2 + 2}" y="${sommet + 3}" width="${col - 4}" height="${h - sommet - 5}" rx="10"/>`)}
+      ${habille(decor.dessous)}<path class="ba-grille" d="${r.ys.map(y => `M${gauche - 5} ${y}H${droite}`).join('')}"/>
+      ${r.graduations.map((v, i) => i % Math.round((q.etiquettes || q.pas) / q.pas) ? '' : `<text class="ba-nombre" x="${gauche - 9}" y="${r.ys[i] + 4}" text-anchor="end" font-size="${POLICE_AXE}">${avecUnite(q, v)}</text>`).join('')}
+      ${poignees ? chaque((k, x) => `<path class="ba-rail" d="M${x} ${bas}V${haut}"/>`) : ''}
+      <svg class="ba-fosse" x="0" y="0" width="${COTE}" height="${bas}" viewBox="0 0 ${COTE} ${bas}">${chaque((k, x) => suit(k, `<g class="ba-barre" data-k="${k}">${decor.barres ? `<g class="dessin ds-${q.decor}">${decor.barres(k, r, q)}</g>`
+        : corps(x, 'ba-couleur', `fill="${TEINTES[(q.couleurs || PAR_DEFAUT)[k]]}"`) + corps(x, '', `fill="url(#${id(k)})"`)}${corps(x, 'ba-bord')}${corps(x, 'ba-or')}</g>`))}</svg>
+      <path class="ba-axe" d="M${gauche} ${bas}V${sommet + 5}M${gauche} ${bas}H${droite}"/>${habille(decor.dessus)}
+      ${poignees ? chaque((k, x) => suit(k, `<g class="ba-poignee"><rect x="${x - 16}" y="${haut - 9}" width="32" height="18" rx="9"/><path d="M${x - 5} ${haut - 2}l5 -4l5 4M${x - 5} ${haut + 2}l5 4l5 -4"/></g>`)) : ''}
+      ${chaque((k, x) => { const t = avecUnite(q, hauteurs[k]), w = Math.max(30, avecUnite(q, q.max).length * 8 + 8); return suit(k, `<g class="ba-valeur"><rect x="${x - w / 2}" y="${haut - 10}" width="${w}" height="20" rx="8"/><text data-k="${k}" x="${x}" y="${haut + 5}" text-anchor="middle" font-size="14">${t}</text></g>`); })}
+      ${chaque((k, x) => { const nom = texte(q.categories[k]), s = policeNom(nom, col); return `<text class="ba-nom" x="${x}" y="${(h + bas) / 2 + (q.mode ? 4 : 0) + s * .36}" text-anchor="middle" font-size="${s.toFixed(1)}">${nom}</text>`; })}</g>`;
+  }
+  // ce qu'on voit, à voix haute ; un exercice tait ses valeurs : chaque barre dit la sienne
+  function litBarres(q) {
+    const decor = q.decor && DESSINS[q.decor][2];
+    return `Diagramme en barres. Axe de 0 à ${avecUnite(q, q.max)}, une ligne tous les ${avecUnite(q, q.pas)}.${decor ? ` ${texte(decor).replace(/\.$/, '')}.` : ''}${q.mode ? '' : ` ${q.valeurs.map((v, k) => `${nomBarre(q, k)} : ${avecUnite(q, v)}`).join('. ')}.`}`;
+  }
+  const multiple = (a, b) => Number.isFinite(a) && a > 0 && Math.abs(a / b - Math.round(a / b)) < PRES;
+  // → le message d'une liste de hauteurs mal écrite, sinon null
+  function verifieHauteurs({ categories, max, pas }, liste, nom) {
+    if (!Array.isArray(liste) || liste.length !== categories.length) return `${nom} : il faut une hauteur par barre`;
+    if (!liste.every(v => Number.isFinite(v) && v >= 0 && v <= max)) return `${nom} : une hauteur n'est pas entre 0 et ${max}`;
+    if (!liste.every(v => v === 0 || multiple(v, pas))) return `${nom} : une hauteur est entre deux graduations`;
+    return null;
+  }
+  // → un message si le diagramme ne se lit pas sur un téléphone, sinon null
+  function verifieBarres(q) {
+    const { categories, noms, max, pas, etiquettes, unite, couleurs, decor } = q;
+    if (!Array.isArray(categories) || categories.length < 2 || categories.length > 5) return 'il faut de 2 à 5 catégories';
+    if (!categories.every(c => typeof c === 'string' && texte(c))) return 'une catégorie n\'a pas de nom';
+    if (new Set(categories.map(texte)).size < categories.length) return 'deux catégories sont pareilles';
+    if (noms !== undefined && (!Array.isArray(noms) || noms.length !== categories.length || !noms.every(c => typeof c === 'string' && texte(c)))) return 'il faut un nom à lire par catégorie';
+    if (!noms && categories.some(c => EMOJI.test(c))) return 'une catégorie est un dessin : il manque noms, pour la lire à voix haute';
+    if (!Number.isFinite(pas) || pas <= 0) return 'le pas est nul, négatif ou illisible';
+    if (!multiple(max, pas)) return 'max n\'est pas un multiple de pas';
+    if (etiquettes !== undefined && !multiple(etiquettes, pas)) return 'etiquettes n\'est pas un multiple de pas';
+    if (Math.round(max / pas) > 12) return 'l\'axe a plus de 12 graduations';
+    if (unite !== undefined && (typeof unite !== 'string' || !texte(unite))) return 'l\'unité est vide ou illisible';
+    if (unite === '%' && max !== 100) return 'avec des %, max doit être 100';
+    if (couleurs !== undefined && (!Array.isArray(couleurs) || couleurs.length !== categories.length || !couleurs.every(c => Object.hasOwn(TEINTES, c)) || new Set(couleurs).size < couleurs.length)) return 'il faut une couleur connue et différente par catégorie';
+    if (decor !== undefined) {
+      if (!Object.hasOwn(DESSINS, decor)) return `décor inconnu « ${decor} »`;
+      if (DESSINS[decor][0] > (q.mode ? 100 : 0)) return `le décor « ${decor} » prend plus de ${q.mode ? 100 : 0} de haut au-dessus des barres`;
+    }
+    const { col } = repereBarres(q), trop = categories.map(texte).find(c => policeNom(c, col) < 11);
+    if (trop) return `le nom « ${trop} » est trop long pour sa colonne`;
+    return q.mode ? null : verifieHauteurs(q, q.valeurs, 'valeurs');
+  }
+  window.barres = Object.assign(barres, { repere: repereBarres, descente, avecUnite, nom: nomBarre, lit: litBarres, verifie: verifieBarres, verifieHauteurs });
+
+  // → le dessin, ou '' si la question n'en a pas ; un { tableau }, un { graphe } ou un { barres } fait partie de l'énoncé, il se lit donc à voix haute
   window.dessin = (nom, gagne) => {
     const cl = gagne ? ' gagne' : '';
     if (nom && nom.tableau) {
       const lu = nom.tableau.map(([titre, ...cases]) => `${texte(titre)} : ${cases.map(c => texte(c) === '?' ? 'inconnu' : texte(c)).join(', ')}.`).join(' ');
       return `<div class="dessin ds-tableau${cl}" role="img" aria-label="Tableau. ${lu}">${tableau(nom.tableau)}</div>`;
     }
-    const [h, contenu, lu] = nom && nom.graphe ? [TAILLE.h, () => graphe(nom.graphe), litGraphe(nom.graphe)] : DESSINS[nom] || [];
+    const [h, contenu, lu] = nom && nom.graphe ? [TAILLE.h, () => graphe(nom.graphe), litGraphe(nom.graphe)]
+      : nom && nom.barres ? [repereBarres(nom.barres).h, () => barres(nom.barres), litBarres(nom.barres)] : DESSINS[nom] || [];
     if (!contenu) return '';
-    return `<svg class="dessin ds-${nom.graphe ? 'graphe' : nom}${cl}" viewBox="0 0 320 ${h}" ${lu ? `role="img" aria-label="${lu}"` : 'aria-hidden="true"'}>${contenu()}</svg>`;
+    return `<svg class="dessin ds-${nom.graphe ? 'graphe' : nom.barres ? 'barres' : nom}${cl}" viewBox="0 0 320 ${h}" ${lu ? `role="img" aria-label="${lu}"` : 'aria-hidden="true"'}>${contenu()}</svg>`;
   };
   // → un message si le dessin d'une question ne peut pas s'afficher, sinon null
-  window.dessin.erreur = nom => !nom || (typeof nom === 'string' && nom in DESSINS) ? null : nom.tableau ? verifieTableau(nom.tableau) : nom.graphe ? verifieGraphe(nom.graphe) : `dessin inconnu « ${typeof nom === 'string' ? nom : JSON.stringify(nom)} »`;
+  window.dessin.erreur = nom => !nom || (typeof nom === 'string' && nom in DESSINS) ? null : nom.tableau ? verifieTableau(nom.tableau) : nom.graphe ? verifieGraphe(nom.graphe) : nom.barres ? verifieBarres({ ...nom.barres, mode: undefined }) : `dessin inconnu « ${typeof nom === 'string' ? nom : JSON.stringify(nom)} »`;
   Object.assign(window.dessin, { tableau, long, verifieTableau, texte });
 })();
