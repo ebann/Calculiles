@@ -168,7 +168,7 @@ Règles du jeu à connaître :
 
 - `levels.js` contient les notions (`NOTIONS`), les questions (`QUESTIONS`), les îles (`ISLANDS`) et les étapes (`STAGES` : `5e`, `4e`, `3e`).
 - L'id d'une étape est `<île>-<classe>` (`nombres-5e`), celui d'une question `<île>-<classe>-<numéro>` (`nombres-5e-01`).
-- Chaque question a un `code` court, une lettre et deux chiffres, affiché en haut de l'écran pour la nommer dans un signalement. La lettre est celle de l'île (N, L, P, F, H, A). Les défis prennent D, un code par recette : D01 à D99 pour la Crique des Nombres, puis trois chiffres et une centaine par île (D100 à D199 pour les Ruines des Lettres, D200 à D299 pour le Marché des Proportions, D300 à D399 pour les Pyramides des Formes, et ainsi de suite). Un code est permanent et jamais réutilisé.
+- Chaque question a un `code` court, une lettre et deux chiffres, affiché en haut de l'écran pour la nommer dans un signalement. La lettre est celle de l'île (N, L, P, F, H, A). Les défis prennent D, un code par recette : D01 à D99 pour la Crique des Nombres, puis trois chiffres et une centaine par île (D100 à D199 pour les Ruines des Lettres, D200 à D299 pour le Marché des Proportions, D300 à D399 pour les Pyramides des Formes, D500 à D599 pour le Phare des Algorithmes, et ainsi de suite). Un code est permanent et jamais réutilisé.
 - Une île s'ouvre quand l'étape `after` est finie. Une île sans question reste sous les nuages, même avec `?all`.
 - Le boss est la dernière question de l'étape 3e. Une île sans étape 3e n'a pas de boss.
 - Un boss est une question `nombre` dont la réponse est un entier positif : `selfTest` signale les autres. `types/nombre.js` montre un coffre et un digicode, avec une case par chiffre à l'écran et un voyant : rouge si le code est faux, vert s'il est bon. Le digicode n'a que des chiffres.
@@ -206,7 +206,7 @@ Règles du jeu à connaître :
 - Un défi `choix` mélange ses choix à chaque tirage, et `ok` suit la bonne réponse. Un choix faux n'a pas de message particulier.
 - Un piège égal à la bonne réponse est ignoré. Un piège à virgule ne sert que si le pavé a la touche `,`. Dans `defis/formes.js`, un piège négatif ne sert que si le pavé a la touche `-`. Calculer les décimaux en dixièmes entiers, et diviser à la fin.
 - Une lettre qui remplace un nombre s'écrit en italique, dans l'énoncé comme dans les choix. Dans le Marché des Proportions, une formule s'écrit avec des mots : prix = 5 + 2 × tours.
-- Notions qui ont des défis : fraction d'une quantité, soustraire un relatif, priorités, et toutes les notions de l'étape 5e des Ruines des Lettres, du Marché des Proportions et des Pyramides des Formes.
+- Notions qui ont des défis : fraction d'une quantité, soustraire un relatif, priorités, et toutes les notions de l'étape 5e des Ruines des Lettres, du Marché des Proportions, des Pyramides des Formes et du Phare des Algorithmes.
 
 ## 5. Plan de travail conseillé
 
