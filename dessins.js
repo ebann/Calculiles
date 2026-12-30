@@ -10,7 +10,7 @@
   const etiquette = (x, y, t, l = 58) => `<rect x="${x - l / 2}" y="${y - 12}" width="${l}" height="20" rx="6" fill="#fff6dc" stroke="${E}" stroke-width="1.5"/>${txt(x, y + 3, t, 13)}`;
   const rubis = (x, y, s = 1, cl = '', k = 0, vers = '') => `<g transform="translate(${x} ${y}) scale(${s})"><g class="${cl}" style="--k:${k};${vers}"><path d="M-9 -4 L-5 -9 H5 L9 -4 L0 9Z" fill="#ff3d62" stroke="#fff" stroke-width="1"/><path d="M-9 -4 L-5 -9 L-3 -4Z M3 -4 L5 -9 L9 -4Z" fill="#ffb0bf"/></g></g>`;
   const avant = t => `<g class="ds-avant">${t}</g>`, apres = t => `<g class="ds-apres">${t}</g>`;
-  const piece = (x, y, r = 8) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#ffd23f" stroke="#c98a12" stroke-width="2"/><circle cx="${x}" cy="${y}" r="${r * .5}" fill="#ffe88f"/>`;
+  const piece = (x, y, r = 8) => `<g transform="translate(${x} ${y}) scale(${r / 45}) translate(-50 -51)"><circle cx="50" cy="53" r="45" fill="#9a6410"/><circle cx="50" cy="49" r="45" fill="#f2b32c" stroke="#8a5409" stroke-width="4"/><circle cx="50" cy="49" r="33" fill="#ffd45c" stroke="#c98a1c" stroke-width="4"/><path d="M50 26 L56 41 L72 42 L60 53 L64 69 L50 60 L36 69 L40 53 L28 42 L44 41Z" fill="#fff0a8" stroke="#a86d10" stroke-width="4" stroke-linejoin="round"/></g>`;
   // un petit coffre posé en (x, y), de 60 de large ; son couvercle peut se lever sur ce qu'il y a dedans
   const coffre = (x, y, s = 1, cl = '', dedans = [-14, 0, 14].map(a => piece(a, -24, 7)).join('')) => `<g class="${cl}"><g transform="translate(${x} ${y}) scale(${s})"><path d="M-26 -22 H26 V-8 H-26Z" fill="#5a2f14"/><g class="ds-lueur">${dedans}</g>
     <path class="ds-couvercle" d="M-29 -20 V-28 Q-29 -44 -12 -44 H12 Q29 -44 29 -28 V-20Z" fill="#c9803f" stroke="${E}" stroke-width="2.5"/>

@@ -163,8 +163,8 @@ window.TYPES.partage = ({ $, $$, Sound, shake, etat }) => {
   };
 
   return {
-    icone: '🪙',
-    label: q => paie(q) ? '🪙 Paie le marchand' : '🪙 Partage le trésor',
+    icone: '💰',
+    label: q => `<i class="piece"></i> ${paie(q) ? 'Paie le marchand' : 'Partage le trésor'}`,
     build(zone, q) {
       marques = new Set();
       morceaux = paie(q) ? [] : pieces(q) ? Array.from({ length: q.parts }, (_, i) => [i, i + 1]) : decoupe(q) ? [] : egaux(q.parts);

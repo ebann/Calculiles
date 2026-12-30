@@ -423,7 +423,7 @@
       fact: 'Les Égyptiens de l\'Antiquité écrivaient presque toutes leurs fractions avec un 1 en haut.' },
     { id: 'nombres-5e-13', code: 'N13', type: 'partage', notion: 'fraction-quantite', name: 'Ta part du trésor', mode: 'collection', cible: '2/3', parts: 12,
       texte: `Voici 12 pièces d'or. Mets les ${fr(2, 3)} de ces pièces dans le panier.`,
-      rappel: { t: '🪙 La fraction d\'une quantité', x: `<span>${fr(3, 4)} de 8 : ${calcul('8 ÷ 4 = 2')}, puis ${calcul('3 × 2 = 6')}</span>`, h: [
+      rappel: { t: '<i class="piece"></i> La fraction d\'une quantité', x: `<span>${fr(3, 4)} de 8 : ${calcul('8 ÷ 4 = 2')}, puis ${calcul('3 × 2 = 6')}</span>`, h: [
         'On partage en autant de tas égaux que le nombre du bas.',
         'On prend autant de tas que le nombre du haut.'] },
       indices: ['Imagine 3 tas égaux. Combien de pièces y a-t-il dans un tas ?', 'Prends 2 de ces 3 tas.'],
