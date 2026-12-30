@@ -106,11 +106,12 @@
         <rect x="80" y="10" width="214" height="84" rx="8" fill="${BOIS}" stroke="${E}" stroke-width="2.5"/>${case_(87, 17, 80, 'Masse (kg)', CLAIR)}${case_(87, 52, 80, 'Prix (pièces)', CLAIR)}
         ${colonne(167, 1, '')}${colonne(207, 3, 24)}${colonne(247, 5, 40)}${avant(txt(187, 75, '?', 20, '#c2255c'))}${apres(txt(187, 75, '8', 22, '#c2255c'))}`;
     }],
+    // un fromage et son tableau : par combien passe-t-on des kilos au prix ?
     'fromage-balance': [112, () => {
-      const part = (x, l, trous) => `<rect x="${x}" y="28" width="${l}" height="30" fill="#ffd95e" stroke="#a8772a" stroke-width="2"/><path d="M${x} 28 l8 -9 h${l} l-8 9Z" fill="#fff0a8" stroke="#a8772a" stroke-width="2" stroke-linejoin="round"/><path d="M${x + l} 28 l8 -9 v30 l-8 9Z" fill="#e9b93a" stroke="#a8772a" stroke-width="2" stroke-linejoin="round"/>${trous.map(([a, b, r]) => `<circle cx="${x + a}" cy="${b}" r="${r}" fill="#e0a92e"/>`).join('')}`;
-      return `<path d="M62 76 H146 L158 106 H50Z" fill="#e0457b" stroke="${E}" stroke-width="2.5" stroke-linejoin="round"/><path d="M96 66 H112 V78 H96Z" fill="#8fa3a8" stroke="${E}" stroke-width="2"/><rect x="72" y="82" width="64" height="19" rx="4" fill="#eafff3" stroke="${E}" stroke-width="2"/>${txt(104, 97, '1,5 kg', 15)}<path d="M36 59 H172 L164 67 H44Z" fill="#dfeaf0" stroke="${E}" stroke-width="2.5" stroke-linejoin="round"/>
-        ${va(0, 9, 0, part(116, 26, [[9, 38, 3], [17, 50, 3.5]]))}${va(0, -9, 0, part(64, 52, [[12, 40, 4.5], [32, 48, 5], [42, 36, 3]]))}${pose(10, etiquette(80, 12, '12 pièces', 64) + txt(80, 49, '1 kg', 15))}${pose(18, etiquette(150, 12, '6 pièces', 58) + txt(138, 49, '½ kg', 11))}
-        <path d="M208 100 L216 92 M302 100 L294 92" stroke="${E}" stroke-width="5" stroke-linecap="round"/>${ardoise(204, 26, 102, 64)}${txt(255, 55, '12 pièces', 18, '#fff')}${txt(255, 77, 'le kilo', 16, OR)}`;
+      const case_ = (x, y, l, t) => `<rect x="${x}" y="${y}" width="${l}" height="34" fill="${l > 60 ? CLAIR : CREME}" stroke="${E}" stroke-width="1.8"/>${txt(x + l / 2, y + 23, t, l > 60 ? 13 : 20)}`;
+      return `${planche(2, 90, 74, 10)}<path d="M8 66 L56 48 L72 66Z" fill="#fff0a8" stroke="#a8772a" stroke-width="2" stroke-linejoin="round"/><path d="M8 66 H72 V89 H8Z" fill="#ffd95e" stroke="#a8772a" stroke-width="2" stroke-linejoin="round"/>${[[22, 77, 4.5], [42, 82, 3.5], [58, 74, 5], [50, 60, 3]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#e0a92e"/>`).join('')}
+        <rect x="81" y="14" width="174" height="84" rx="8" fill="${BOIS}" stroke="${E}" stroke-width="2.5"/>${case_(88, 21, 80, 'Masse (kg)')}${case_(88, 56, 80, 'Prix (pièces)')}${case_(168, 21, 40, 2)}${case_(208, 21, 40, 5)}${case_(168, 56, 40, 24)}${case_(208, 56, 40, 60)}
+        <path d="M260 38 q22 18 0 36 m1 -9 l-1 9 l9 -1" stroke="${E}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>${avant(txt(296, 63, '× ?', 20, '#c2255c'))}${apres(txt(296, 63, '× 12', 20, VERT))}`;
     }],
     // six cageots de 10 fruits, dont 3 mangues ; la toile cache tout
     'etal-60': [100, () => {
