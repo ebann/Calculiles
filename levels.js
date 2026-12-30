@@ -414,7 +414,7 @@
 
     // fractions
     { id: 'nombres-5e-12', code: 'N12', type: 'partage', notion: 'fractions-egales', name: 'La moitié du lingot', mode: 'montrer', cible: '2/4',
-      texte: `Prends ${fr(2, 4)} de ce lingot. C'est autant que ${fr(1, 2)} !`,
+      texte: `Mets ${fr(2, 4)} de ce lingot dans le panier. C'est autant que ${fr(1, 2)} !`,
       rappel: { t: '🟰 Les fractions égales', x: calcul(`${fr(1, 3)} = ${fr(2, 6)}`), h: [
         'Le nombre du bas dit en combien de parts égales on découpe.',
         'Le nombre du haut dit combien de parts on prend.',
@@ -422,18 +422,18 @@
       indices: ['Regarde le nombre du bas pour savoir en combien de parts découper.', 'Regarde le nombre du haut pour savoir combien de parts prendre.'],
       fact: 'Les Égyptiens de l\'Antiquité écrivaient presque toutes leurs fractions avec un 1 en haut.' },
     { id: 'nombres-5e-13', code: 'N13', type: 'partage', notion: 'fraction-quantite', name: 'Ta part du trésor', mode: 'collection', cible: '2/3', parts: 12,
-      texte: `Voici 12 pièces d'or. Prends les ${fr(2, 3)} de ces pièces.`,
+      texte: `Voici 12 pièces d'or. Mets les ${fr(2, 3)} de ces pièces dans le panier.`,
       rappel: { t: '🪙 La fraction d\'une quantité', x: `<span>${fr(3, 4)} de 8 : ${calcul('8 ÷ 4 = 2')}, puis ${calcul('3 × 2 = 6')}</span>`, h: [
         'On partage en autant de tas égaux que le nombre du bas.',
         'On prend autant de tas que le nombre du haut.'] },
       indices: ['Imagine 3 tas égaux. Combien de pièces y a-t-il dans un tas ?', 'Prends 2 de ces 3 tas.'],
       fact: 'L\'or pur fait 24 carats. Un bijou en or 18 carats contient donc 18 parts d\'or sur 24, soit les trois quarts.' },
     { id: 'nombres-5e-14', code: 'N14', type: 'partage', notion: 'comparer-fractions', name: 'Des parts pareilles', mode: 'egale', cible: '2/3', parts: 6,
-      texte: `Découpe le lingot en <b>sixièmes</b>, puis prends-en les ${fr(2, 3)}.`,
+      texte: `Ce lingot est coupé en <b>sixièmes</b>. Mets les ${fr(2, 3)} du lingot dans le panier.`,
       rappel: { t: '⚖️ Des parts de la même taille', x: calcul(`${fr(1, 2)} = ${fr(4, 8)}`), h: [
         'On compare facilement deux fractions qui ont le même nombre en bas.',
         'Pour changer le nombre du bas, on multiplie le haut et le bas par le même nombre.'] },
-      indices: ['Des sixièmes, ce sont des parts égales. Combien en faut-il pour faire un lingot entier ?', `Découpe en 6. ${calcul(`${fr(1, 3)} = ${fr(2, 6)}`)} : combien de sixièmes pour ${fr(2, 3)} ?`],
+      indices: ['Des sixièmes, ce sont des parts égales. Combien en faut-il pour faire un lingot entier ?', `${calcul(`${fr(1, 3)} = ${fr(2, 6)}`)} : combien de sixièmes pour ${fr(2, 3)} ?`],
       fact: 'Avec des parts pareilles, on compare facilement 2/3 et 5/6 : 4 parts sur 6, c\'est moins que 5 parts sur 6. Donc 2/3 est plus petit que 5/6.' },
     { id: 'nombres-5e-15', code: 'N15', type: 'choix', notion: 'comparer-fractions', name: 'La pesée de l\'or', dessin: 'pesee',
       texte: `Zoé a ${fr(3, 4)}\u00a0kg d'or et Léo ${fr(5, 8)}\u00a0kg. Qui en a le plus ?`,
@@ -445,7 +445,7 @@
       indices: ['Des quarts et des huitièmes : les parts n\'ont pas la même taille.', `Écris ${fr(3, 4)} avec 8 en bas, puis compare.`],
       fact: 'Le mot « fraction » vient du latin « frangere », qui veut dire briser.' },
     { id: 'nombres-5e-16', code: 'N16', type: 'partage', notion: 'additionner-fractions', name: 'Deux morceaux d\'or', mode: 'montrer', cible: '3/4',
-      texte: `Tu gagnes ${fr(1, 2)} de ce lingot, puis encore ${fr(1, 4)} du même lingot. Montre tout ce que tu as gagné.`,
+      texte: `Tu gagnes ${fr(1, 2)} de ce lingot, puis encore ${fr(1, 4)} du même lingot. Mets dans le panier tout ce que tu as gagné.`,
       rappel: { t: '➕ Additionner des fractions', x: calcul(`${fr(1, 2)} + ${fr(1, 6)} = ${fr(3, 6)} + ${fr(1, 6)} = ${fr(4, 6)}`), h: [
         'Pour ajouter des parts, il faut qu\'elles aient la même taille.',
         'On écrit les fractions avec le même nombre en bas, puis on ajoute les nombres du haut.'] },
@@ -469,8 +469,8 @@
       fact: 'En 1791, on a choisi la longueur du mètre ainsi : un dix-millionième du chemin entre le pôle Nord et l\'équateur.' },
 
     // opérations
-    { id: 'nombres-5e-19', code: 'N19', type: 'nombre', notion: 'priorites', name: 'Les achats du départ', dessin: 'achats', rep: '23', unite: 'pièces',
-      texte: `Une carte coûte 3 pièces, une torche 5 pièces. Tu achètes une carte et 4 torches : calcule ${calcul('3 + 4 × 5')}.`,
+    { id: 'nombres-5e-19', code: 'N19', type: 'partage', mode: 'payer', notion: 'priorites', name: 'Les achats du départ', dessin: 'achats', prix: 23,
+      texte: `Une carte coûte 3 pièces, une torche 5 pièces. Paie une carte et 4 torches : ${calcul('3 + 4 × 5')}.`,
       rappel: { t: '🥇 Les priorités', x: calcul('2 + 3 × 4 = 2 + 12 = 14'), h: [
         'Les × et les ÷ passent avant les + et les −.',
         'On commence donc par la multiplication, même si elle est écrite après.'] },
@@ -729,7 +729,7 @@
       indices: ['Que coûte 1 kg ? et un demi-kilo ?', '1,5 kg, c\'est 1 kg et encore la moitié d\'un kilo.'],
       fact: 'On a longtemps pesé les pierres précieuses avec des graines de caroube. Chaque graine pèse environ 0,2 gramme.' },
     { id: 'proportions-5e-09', code: 'P09', type: 'partage', notion: 'prendre-pourcentage', name: 'La part du trésor',
-      texte: 'Voici 20 pièces d\'or. Prends 25 % de ces pièces.',
+      texte: 'Voici 20 pièces d\'or. Mets 25 % de ces pièces dans le panier.',
       mode: 'collection', cible: '25/100', parts: 20,
       rappel: RAPPELS['prendre-pourcentage'],
       indices: ['25 %, c\'est la moitié de la moitié.', 'La moitié de 20, c\'est 10. Continue.'],
