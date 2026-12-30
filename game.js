@@ -289,9 +289,9 @@
   });
 
   /* =========================================================
-     DÉFIS : 3 bonnes réponses du premier coup pour tailler une pierre, puis la sertir
+     DÉFIS : une bonne réponse du premier coup pour tailler une pierre, une autre pour la sertir
      ========================================================= */
-  const SERIE = 3;
+  const SERIE = 1; // bonnes réponses du premier coup qu'il faut pour gagner un défi
   const NIVEAUX = {
     moyen: { rang: 2, nom: 'Défi moyen', bouton: '⛏️ Jouer le défi moyen', gagne: '⛏️ Pierre taillée !' },
     difficile: { rang: 3, nom: 'Défi difficile', bouton: '💍 Jouer le défi difficile', gagne: '💍 Pierre sertie !' },
@@ -309,7 +309,7 @@
     A.play(q, {
       level, defi: { notion, niveau, justes, sac }, noReset: true,
       label: `${NIVEAUX[niveau].nom} <span class="defi-compte">${compteur(justes)}</span>`,
-      bubble: justes || sac.length < Object.keys(DEFIS[notion.id][niveau]).length - 1 ? 'Question suivante\u00a0!' : `Trouve <b>${SERIE} réponses du premier coup</b>, sans indice. Le rappel est permis\u00a0!`,
+      bubble: justes || sac.length < Object.keys(DEFIS[notion.id][niveau]).length - 1 ? 'Question suivante\u00a0!' : `Trouve la bonne réponse <b>du premier coup</b>, sans indice. Le rappel est permis\u00a0!`,
       back: () => quitteDefi(notion),
       onWin: winDefi,
     });
@@ -516,8 +516,8 @@
   const etui = (classe, n, plus = '') => `<span class="${classe}${save.collection[n.id] === 3 ? ' sertie' : ''}">${pierre(n)}${plus}</span>`;
   const ETATS = [, 'Pierre brute', 'Pierre taillée', 'Pierre sertie'];
   const SUITES = [,
-    `Ta pierre est encore <b>brute</b>. Gagne le défi moyen pour la <b>tailler</b> : ${SERIE} bonnes réponses du premier coup !`,
-    `Ta pierre est <b>taillée</b>. Gagne le défi difficile pour la polir et la <b>sertir</b> sur un bijou en or : ${SERIE} bonnes réponses du premier coup !`,
+    `Ta pierre est encore <b>brute</b>. Gagne le défi moyen pour la <b>tailler</b> avec une bonne réponse du premier coup !`,
+    `Ta pierre est <b>taillée</b>. Gagne le défi difficile pour la polir et la <b>sertir</b> sur un bijou en or avec une bonne réponse du premier coup !`,
     'Ta pierre est <b>sertie</b> : tu maîtrises cette notion ! Tu peux rejouer ses défis.'];
 
   // note les pierres gagnées et renvoie les nouvelles ; une pierre notée ne se perd jamais
@@ -530,16 +530,20 @@
     return neuves;
   }
 
+  // la taille ne s'apprend qu'à la quatrième pierre ; une partie qui a déjà taillé la garde
+  const AVANT_TAILLE = 3;
+  const tailleOuverte = () => { const etats = Object.values(save.collection); return etats.length > AVANT_TAILLE || etats.some(e => e > 1); };
+
   // ce que le moteur montre pour de nouvelles pierres ; s'il reste un défi à jouer, on le propose et on attend le choix
   function decouverte(notions, title = '✨ Nouvelle pierre !') {
-    const aFaire = notions.find(n => DEFIS[n.id] && save.collection[n.id] < 3), brute = aFaire && save.collection[aFaire.id] === 1;
+    const aFaire = tailleOuverte() ? notions.find(n => DEFIS[n.id] && save.collection[n.id] < 3) : null, brute = aFaire && save.collection[aFaire.id] === 1;
     return {
       title,
       items: notions.map(n => ({ art: pierre(n), kind: PIERRES[n.ile], name: n.nom })),
       // un bijou fini se laisse admirer plus longtemps
       stay: notions.some(n => save.collection[n.id] === 3) ? 2000 : 0,
       choice: aFaire && {
-        text: `${brute ? 'Cette pierre est encore <b>brute</b>.' : 'Cette pierre est <b>taillée</b>.'} Gagne son défi pour la ${brute ? 'tailler' : 'polir et la <b>sertir</b> sur un bijou en or'} : ${SERIE} bonnes réponses du premier coup !`,
+        text: `${brute ? 'Cette pierre est encore <b>brute</b>.' : 'Cette pierre est <b>taillée</b>.'} Gagne son défi pour la ${brute ? 'tailler' : 'polir et la <b>sertir</b> sur un bijou en or'} avec une bonne réponse du premier coup !`,
         yes: `${brute ? '⛏️ Tailler' : '💍 Sertir'} maintenant`,
         no: 'Plus tard',
         play: () => startDefi(aFaire, brute ? 'moyen' : 'difficile'),
@@ -561,12 +565,13 @@
       const grid = document.createElement('div');
       grid.className = 'coffret-grid';
       notions.forEach(n => {
-        const has = save.collection[n.id], defis = has && DEFIS[n.id], b = document.createElement('button');
+        const has = save.collection[n.id], defis = has && DEFIS[n.id] && tailleOuverte(), b = document.createElement('button');
         b.className = 'gem' + (has ? '' : ' locked');
         b.innerHTML = `${etui('gem-art', n, has ? defis && has < 3 ? '<i class="a-tailler">⛏️</i>' : '' : '<b>?</b>')}${has ? `<small>${n.nom}</small>` : ''}`;
         b.setAttribute('aria-label', has ? `${PIERRES[n.ile]} : ${n.nom}${defis ? `, ${ETATS[has].toLowerCase()}` : ''}` : 'Pierre à gagner');
         const montrer = () => {
-          f.innerHTML = `${etui('fiche-art', n)}<div class="fiche-text"><b>${n.nom}</b><p>${n.fiche}</p><p class="fiche-ex">✏️ ${n.exemple}</p>${defis ? `<p class="fiche-suite">${SUITES[has]}</p>
+          const reste = AVANT_TAILLE + 1 - Object.keys(save.collection).length;
+          f.innerHTML = `${etui('fiche-art', n)}<div class="fiche-text"><b>${n.nom}</b><p>${n.fiche}</p><p class="fiche-ex">✏️ ${n.exemple}</p>${DEFIS[n.id] && !tailleOuverte() ? `<p class="fiche-suite">Tu apprendras à la tailler un peu plus loin : ramasse encore <b>${reste}\u00a0pierre${reste > 1 ? 's' : ''}</b>.</p>` : ''}${defis ? `<p class="fiche-suite">${SUITES[has]}</p>
             <div class="fiche-defis">${Object.entries(NIVEAUX).map(([niveau, { rang, bouton }]) => `<button class="btn${has === rang - 1 ? ' primary' : ''}" data-niveau="${niveau}" ${has < rang - 1 ? 'disabled' : ''}>${has < rang - 1 ? '🔒' : has >= rang ? '✅' : ''} ${bouton}</button>`).join('')}</div>` : ''}</div>`;
           $$('.fiche-defis .btn', f).forEach(d => d.addEventListener('click', () => {
             Sound.init(); Sound.click();
