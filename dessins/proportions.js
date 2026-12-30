@@ -86,10 +86,13 @@
           ${k ? '' : pose(4, saut(X, 1) + txt(X + 14, 33, '× 3', 12, '#7ff0b0')) + pose(12, `<path d="M${X} 84 q16 10 32 0 m-8 -1 l8 1 l-1 7" fill="none" stroke="#7ff0b0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>` + txt(X - 14, 95, '× 3', 12, '#7ff0b0'))}`;
       }).join('');
     }],
-    'mangues-pieces': [86, () => {
-      const P = [18, 39, 60, 81, 102], F = [182, 203, 224, 245, 266, 287, 308].map(x => x - 1.5), sous = (x, k) => pose(k * 2.5, [-5, 0, 5].map(d => piece(x + d, 53, 4.5)).join(''));
-      return `${[...P, 142, ...F].map(x => mangue(x, 24)).join('')}<path d="M168 24 Q170 6 190 8 H297 Q318 7 318 24 Q318 39 297 38 H190 Q170 41 168 24Z" fill="none" stroke="#17a398" stroke-width="2"/><path d="${suite(9, k => `M${182 + k * 14} 8 l-11 30 M${172 + k * 14} 8 l13 30`)}" stroke="#17a398" stroke-width="1.2" opacity=".6"/>
-        ${planche(4, 36, 113)}${planche(126, 36, 32)}${planche(170, 38, 146, 7)}${P.map(sous).join('')}${sous(142, 6)}${F.map((x, k) => sous(x, 8 + k)).join('')}${etiquette(60, 74, '15 pièces', 66)}${prix(142, 74, '3 pièces')}${prix(245, 74, '21 pièces', 66)}`;
+    // deux cageots de mangues ; sur l'étiquette du second s'écrit ce que tape le joueur (ds-saisie)
+    'mangues-pieces': [92, () => {
+      const G = [0, 1, 2, 3, 4].map(k => 28 + k * 21), D = [0, 1, 2, 3, 4, 5, 6].map(k => 170 + k * 21);
+      const cageot = (x, l) => `<rect x="${x}" y="32" width="${l}" height="32" rx="4" fill="${BOIS}" stroke="${E}" stroke-width="2.5"/><path d="M${x + 3} 43 H${x + l - 3} M${x + 3} 54 H${x + l - 3}" stroke="${E}" stroke-width="1.5" opacity=".45"/>`;
+      const sous = (x, k) => pose(k * 2.5, [-5, 0, 5].map(d => piece(x + d, 48, 4.5)).join(''));
+      return `${[...G, ...D].map(x => mangue(x, 27)).join('')}${cageot(12, 116)}${cageot(154, 158)}${G.map(sous).join('')}${D.map((x, k) => sous(x, 5 + k)).join('')}
+        ${etiquette(70, 76, '15 pièces', 74)}${avant(`<g class="ds-saisie">${etiquette(233, 76, '?', 82)}</g>`)}${apres(etiquette(233, 76, '21 pièces', 82))}`;
     }],
     // les six cordes sont à la même échelle que les quatre : 19 par mètre
     'cordes-bout': [106, () => `${mesure(16, 206, 22)}${etiquette(111, 14, '10 m', 46)}${suite(4, k => corde(16 + k * 47.5, 38, 47.5))}

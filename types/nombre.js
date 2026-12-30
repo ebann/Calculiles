@@ -59,6 +59,9 @@ window.TYPES.nombre = ({ $, $$, Sound, shake, etat }) => {
     const el = $('#exercice .nombre-saisie');
     if (code()) $$('b', el).forEach((b, i) => { b.textContent = saisie[i] || '–'; });
     else $('b', el).textContent = saisie || '?';
+    // un dessin peut montrer la saisie là où on l'écrirait : une étiquette, par exemple
+    const sur = $('#exercice .ds-saisie text');
+    if (sur) sur.textContent = saisie ? saisie + (etat().q.unite ? ' ' + etat().q.unite : '') : '?';
     el.classList.toggle('vide', !saisie);
     el.classList.toggle('wrong', jugee === 'fausse');
     $('#check-btn').classList.toggle('ready', !jugee && (code() ? saisie.length === normal(etat().q.rep).length : SAISIE.complet(saisie)));
