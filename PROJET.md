@@ -326,6 +326,7 @@ Règles du jeu à connaître :
        - `valeurs` : les bonnes hauteurs. En mode `regler`, à n'employer que dans une partie `ds-apres`.
      - ← et → changent de barre, ↑ et ↓ la règlent. Chaque mode a sa bulle : `barres-toucher`, dans le type, et `coach-hasard-5e-03`.
      - Pour un coach : `.ba-cadre`, `.ba-toucher`, `.ba-regler`, et `.ba-colonne`, qui a `aria-pressed="true"` quand elle est choisie, ou sa hauteur dans `aria-valuenow`.
+   - Type `corde` (`types/corde.js`) : on touche la marque où couper la corde. Une question : `{ id, type: 'corde', name, texte, longueur, parts, coupe, dessin, indices, rappel, fact }`.
    - Type `blocs` (`types/blocs.js`) : une grille, Pépite vue de dessus et un programme en blocs, exécuté case par case. Une question : `{ id, type: 'blocs', mode, name, texte, l: 6, h: 6, depart: [x, y, 'droite'], rochers: [[2, 4]], tresor: [2, 4], decor, indices, rappel, fact }`. Les cases se comptent depuis 0, `y` vers le bas. Au plus 9 colonnes et 6 lignes.
      - `mode: 'ranger'` : `reserve: [['avance', 3], ['droite'], ['repete', 4]]`. On touche les blocs dans l'ordre. Au plus 6 blocs simples et une boucle. **La réserve ne doit pas déjà être dans un ordre juste** : `verifie` le refuse.
      - `mode: 'regler'` : `programme` avec un ou deux `'?'`, et `debut`, les nombres affichés au départ. Un seul réglage doit être juste.

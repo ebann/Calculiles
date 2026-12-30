@@ -1295,3 +1295,19 @@ button.bc-bloc:active { transform: scale(.94); }
   .gagne .bc-dessin .ds-apres, .gagne .bc-coffre { opacity: 1; }
   .gagne .bc-gemme { opacity: 1; transform: translate(var(--x), var(--y)); }
 }
+
+/* ---------- type « corde » : une marque, un coup de ciseaux ---------- */
+.corde-aide { align-self: center; text-align: center; margin: 4px 0 0; font-size: 14px; font-weight: 600; opacity: .8; }
+.corde-jeu { position: relative; width: calc(100% - 40px); max-width: 420px; height: 130px; margin: 0 auto; }
+.corde-fil, .corde-bout { position: absolute; left: 0; top: 34px; height: 16px; border: 2px solid #7c4f22; border-radius: 8px; background: repeating-linear-gradient(60deg, #e3b36a 0 7px, #a8772a 7px 10px); box-sizing: border-box; }
+.corde-bout { width: 0; border: 0; }
+.coupee .corde-bout { border: 2px solid #7c4f22; animation: cordeTombe .7s ease-in forwards; }
+@keyframes cordeTombe { to { translate: 6px 52px; rotate: 8deg; opacity: .55; } }
+.corde-marque { position: absolute; top: 0; bottom: 0; translate: -50% 0; min-width: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+.corde-marque:disabled { cursor: default; }
+.corde-marque i { position: absolute; left: 50%; top: 56px; width: 3px; height: 14px; margin-left: -1.5px; border-radius: 2px; background: #8a5a12; }
+.corde-marque span { position: absolute; left: 50%; top: 74px; translate: -50% 0; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.corde-marque:not(:disabled):hover i, .corde-marque[aria-pressed="true"] i { top: 26px; height: 44px; background: #d6246e; }
+.corde-marque[aria-pressed="true"]::before { content: '✂️'; position: absolute; left: 50%; top: 2px; translate: -50% 0; font-size: 20px; }
+.corde-marque[aria-pressed="true"] span { color: #c2185b; }
+.corde-marque:focus-visible { outline: 3px solid var(--lagon); outline-offset: -3px; }
