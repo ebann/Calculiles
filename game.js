@@ -102,9 +102,9 @@
 
   // les emojis semés le long du chemin de chaque île
   const PATH_DECO = {
-    nombres: ['🏴‍☠️', '🐚', '🦀', '⚓', '🪙', '🦜', '🛶', '🌴'],
+    nombres: ['🏴‍☠️', '🐚', '🦀', '⚓', '💰', '🦜', '🛶', '🌴'],
     lettres: ['🗿', '🦜', '📜', '🌿', '🗝️', '🦋', '🪨', '🐒'],
-    proportions: ['⚖️', '🍎', '🧺', '🍋', '🪙', '🥖', '🏷️', '🧀'],
+    proportions: ['⚖️', '🍎', '🧺', '🍋', '💰', '🥖', '🏷️', '🧀'],
     formes: ['🏺', '🐪', '📐', '🌵', '🧭', '🦂', '🌴', '☀️'],
     hasard: ['🎡', '🎲', '🎪', '🍀', '🎯', '🎈', '🔮', '🍿'],
     algo: ['🐚', '⚙️', '🦭', '🧩', '🔦', '🐦', '⚓', '⭐'],
@@ -209,8 +209,9 @@
     tutos: {
       'coach-nombres-5e-12': [
         { sel: '#exercice .partage-texte', txt: 'Le nombre <b>du bas</b> dit en combien de parts égales découper. Pour 2/4, combien de parts ?', ask: [2, 4, 6], ok: 4 },
-        { sel: '#exercice .pt-parts|#exercice .pt-coupe', txt: 'Oui ! Touche <b>+</b> pour découper le lingot en <b>4 parts</b>.', wait: () => $$('#exercice .pt-part').length === 4 },
-        { sel: '#exercice .pt-parts|#exercice .pt-coupe', txt: 'Le nombre <b>du haut</b> dit combien en prendre : touche <b>2 parts</b>.', wait: () => $$('#exercice .pt-part').length === 4 && $$('#exercice .pt-part[aria-pressed="true"]').length === 2 },
+        { sel: '#exercice .pt-table', txt: 'Oui ! Touche 3 <b>traits</b> pour marquer <b>4 parts égales</b> : un trait tous les 3.', wait: () => [3, 6, 9].every(k => $(`#exercice .pt-trait[data-k="${k}"][aria-pressed="true"]`)) && $$('#exercice .pt-trait[aria-pressed="true"]').length === 3 || $$('#exercice .pt-coupes .pt-part').length === 4 },
+        { sel: '#exercice .pt-couper', txt: 'Touche <b>✂️ Couper</b>.', wait: () => $$('#exercice .pt-part').length === 4 },
+        { sel: '#exercice .pt-table|#exercice .pt-panier', txt: 'Le nombre <b>du haut</b> dit combien en prendre : mets <b>2 parts</b> dans le panier.', wait: () => $$('#exercice .pt-part').length === 4 && $$('#exercice .pt-panier .pt-part').length === 2 },
         { sel: '#check-btn', txt: '2 parts sur 4, c\'est la <b>moitié</b> du lingot. Touche <b>✓</b> !', wait: () => etat().busy },
       ],
       'coach-lettres-5e-18': [

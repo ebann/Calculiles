@@ -40,11 +40,9 @@ body {
   color: var(--or); box-shadow: var(--shadow); white-space: nowrap;
 }
 /* une pièce d'or, à la taille du texte ; dans .stars et .st-stars, elle reste un creux tant qu'elle n'est pas gagnée */
-.piece {
-  display: inline-block; width: 1em; height: 1em; border-radius: 50%; vertical-align: -.13em;
-  background: radial-gradient(circle at 35% 30%, #fffbe0, #ffd23f 50%, #f0ac1e); box-shadow: inset 0 0 0 .09em #c98a12, inset 0 0 0 .19em #ffe88f;
-}
-.stars .piece:not(.on), .st-stars .piece:not(.on) { background: #e6eeee; box-shadow: inset 0 0 0 .09em #a9bfc1; }
+:root { --piece: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 96 98'%3E%3Ccircle cx='50' cy='53' r='45' fill='%239a6410'/%3E%3Ccircle cx='50' cy='49' r='45' fill='%23f2b32c' stroke='%238a5409' stroke-width='3'/%3E%3Ccircle cx='50' cy='49' r='34' fill='%23ffd45c' stroke='%23c98a1c' stroke-width='3'/%3E%3Cpath d='M50 26 L56 41 L72 42 L60 53 L64 69 L50 60 L36 69 L40 53 L28 42 L44 41Z' fill='%23fff0a8' stroke='%23a86d10' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M17 36 Q25 17 45 12' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' opacity='.9'/%3E%3C/svg%3E"); --piece-vide: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 96 98'%3E%3Ccircle cx='50' cy='53' r='45' fill='%23a9bfc1'/%3E%3Ccircle cx='50' cy='49' r='45' fill='%23dbe6e6' stroke='%23a9bfc1' stroke-width='3'/%3E%3Ccircle cx='50' cy='49' r='34' fill='%23e6eeee' stroke='%23b9cbcd' stroke-width='3'/%3E%3Cpath d='M50 26 L56 41 L72 42 L60 53 L64 69 L50 60 L36 69 L40 53 L28 42 L44 41Z' fill='%23eef4f4' stroke='%23a9bfc1' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.piece { display: inline-block; width: 1em; height: 1em; vertical-align: -.13em; background: var(--piece) center / contain no-repeat; }
+.stars .piece:not(.on), .st-stars .piece:not(.on) { background-image: var(--piece-vide); }
 
 /* ---------- boutons ---------- */
 .btn.primary { background: var(--lagon-vif); color: var(--ink); font-weight: 600; }
@@ -801,8 +799,6 @@ body {
   .modal-card:has(.pl-mini) { display: grid; grid-template-columns: 216px minmax(0, 1fr); column-gap: 14px; }
   .modal-card:has(.pl-mini) > :not(#win-scene, .fact) { grid-column: 1 / -1; }
   .modal-card:has(.pl-mini) .fact { align-self: center; }
-  /* deux fractions égales prennent plus de place au-dessus du lingot */
-  .partage-scene:has(.pt-pile) { min-height: 0; padding: 8px 14px 12px; }
 }
 @media (max-width: 600px) {
   .pl-cadre { --autour: 250px; }
@@ -1042,36 +1038,53 @@ body {
 /* partage */
 .partage { max-width: 640px; margin: 0 auto; text-align: center; }
 .partage-texte { margin-bottom: 18px; }
-/* le lingot : une barre d'or vue de trois quarts. Chaque part a sa face et son dessus, tous de la même taille */
-.pt-lingot { --bord: inset 0 0 0 1.5px #8a5a12; position: relative; display: flex; height: 100px; margin: 38px 20px 0 2px; }
-.pt-lingot > * { position: relative; flex: 1; min-width: 0; padding: 0; border: 0; background: linear-gradient(115deg, #f7bd2e 20%, #ffe48a 38%, #ffd250 46%, #eda71c 85%); box-shadow: var(--bord); }
-.pt-lingot > *::before { content: ''; position: absolute; left: 0; bottom: 100%; width: 100%; height: 18px; background: linear-gradient(90deg, #ffe9a0, #fff6d0 50%, #ffe08a); box-shadow: var(--bord); transform: skewX(-45deg); transform-origin: 0 100%; }
-.pt-lingot::after { content: ''; position: absolute; left: 100%; top: 0; width: 18px; height: 100%; background: linear-gradient(#c98314, #a5660c); box-shadow: var(--bord); transform: skewY(-45deg); transform-origin: 0 0; }
-.pt-lingot::before { content: '★ OR FIN ★'; position: absolute; z-index: 1; inset: auto 0 7px; text-align: center; font-size: 13px; font-weight: 700; letter-spacing: 3px; color: #8a4f00; text-shadow: 0 1px 0 #fff3b8; pointer-events: none; }
-.pt-lingot > .pris, .pt-lingot > [aria-pressed="true"] { background: linear-gradient(160deg, #fff6b0, #ffe02e 55%, #ffd000); box-shadow: inset 0 0 0 4px var(--rose); }
-.pt-lingot > .pris::before, .pt-lingot > [aria-pressed="true"]::before { background: #ffb3d6; }
-.pt-lingot > .pt-part[aria-pressed="true"]::after { inset: 32px auto auto 50%; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; background: var(--rose); color: #fff; font-size: 15px; }
-.pt-part { position: relative; cursor: pointer; touch-action: manipulation; font: inherit; }
-.pt-part[aria-pressed="true"]::after { content: '✓'; position: absolute; inset: 0; display: grid; place-items: center; font-size: 20px; font-weight: 700; color: #6b4407; }
-.pt-part:focus-visible { outline: 3px solid var(--lagon); outline-offset: -3px; z-index: 1; }
-.pt-coupe { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 14px; }
-.pt-coupe .btn { width: 52px; height: 52px; padding: 0; font-size: 28px; line-height: 1; }
-.pt-coupe .btn:disabled { opacity: .35; }
-.pt-nombre { min-width: 100px; font-size: 22px; font-weight: 700; }
-/* une pièce d'or, gravée d'une gemme */
-.pt-pieces, .pt-tas { --piece: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='26' r='21' fill='%239a6410'/%3E%3Ccircle cx='24' cy='23' r='21' fill='%23f2b32c' stroke='%239a6410' stroke-width='1.5'/%3E%3Ccircle cx='24' cy='23' r='17.5' fill='none' stroke='%23b9781a' stroke-width='2.2' stroke-dasharray='1.6 2.1'/%3E%3Ccircle cx='24' cy='23' r='14.5' fill='%23ffd45c' stroke='%23c98a1c' stroke-width='1.5'/%3E%3Cpath d='M18 16.5h12l4.5 6L24 33 13.5 22.5z' fill='%23f0a91f' stroke='%239a6410' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M13.5 22.5h21M18 16.5l2.5 6L24 33l3.5-10.5 2.5-6' fill='none' stroke='%239a6410' stroke-width='1.2' stroke-linejoin='round'/%3E%3Cpath d='M8 17a17.5 17.5 0 0 1 9-9.500' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.85'/%3E%3C/svg%3E") center / contain no-repeat; }
-.pt-pieces { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 334px; margin: 0 auto; padding: 14px; border-radius: 22px; background: var(--card); box-shadow: var(--shadow); }
-.pt-pieces .pt-part { width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--piece); transition: transform .15s; }
-.pt-pieces .pt-part[aria-pressed="true"] { transform: translateY(-3px); box-shadow: 0 0 0 3px var(--rose); }
-.pt-pieces .pt-part[aria-pressed="true"]::after { inset: auto -5px -5px auto; width: 22px; height: 22px; border-radius: 50%; background: var(--rose); color: #fff; font-size: 14px; }
+/* la table : le lingot entier et sa règle, puis les morceaux ; le panier en dessous */
+.pt-aide { margin: 0 0 4px; font-size: 14px; font-weight: 600; opacity: .8; }
+.pt-table { max-width: 420px; min-height: 108px; margin: 0 auto; display: flex; flex-direction: column; justify-content: center; }
+.pt-or-dessin { display: block; width: 100%; height: 100%; overflow: visible; }
+.pt-entier, .pt-bilan { position: relative; height: 84px; }
+.pt-entier { margin-bottom: 24px; }
+/* la règle : 11 traits à toucher, sur toute la hauteur du lingot. Le dessin fait 378 unités de large : 2 de marge, 30 par douzième */
+.pt-regle { position: absolute; inset: 0 0 -24px; }
+.pt-trait { position: absolute; top: 0; bottom: 0; left: calc((2 + var(--k) * 30) / 378 * 100%); width: 7.9%; margin-left: -3.95%; padding: 0; border: 0; background: none; cursor: pointer; touch-action: manipulation; }
+.pt-trait::after { content: ''; position: absolute; left: 50%; bottom: 3px; width: 3px; height: 14px; margin-left: -1.5px; border-radius: 2px; background: #8a5a12; }
+.pt-trait i { position: absolute; left: 50%; top: 14px; bottom: 24px; margin-left: -2px; border-left: 4px dashed transparent; }
+.pt-trait:hover i { border-color: rgba(214, 36, 110, .35); }
+.pt-trait[aria-pressed="true"] i { border-color: #d6246e; }
+.pt-trait[aria-pressed="true"] i::before { content: '✂️'; position: absolute; top: -20px; left: -12px; font-size: 16px; }
+.pt-trait:focus-visible { outline: 3px solid var(--lagon); outline-offset: -3px; }
+.pt-couper { margin: 4px 0 8px; }
+.pt-couper:disabled { opacity: .4; }
+/* un morceau garde la même largeur sur la table et dans le panier : --n douzièmes */
+.pt-coupes { display: flex; justify-content: center; align-items: center; column-gap: 2%; }
+.pt-coupes > * { width: calc(var(--n) * 6.5%); min-width: 0; height: 84px; flex: none; }
+.pt-bloc { padding: 0; border: 0; background: none; animation: ptEcarte .35s ease-out; }
+@keyframes ptEcarte { from { scale: 1.06 1; } }
+.pt-part { position: relative; cursor: pointer; touch-action: none; font: inherit; }
+.pt-part:focus-visible { outline: 3px solid var(--lagon); outline-offset: 2px; }
+.pt-glisse { z-index: 5; filter: drop-shadow(0 8px 6px rgba(0, 0, 0, .3)); animation: none; }
+/* le panier : un bord d'osier, et ce qu'on y a mis */
+.pt-panier { position: relative; max-width: 420px; margin: 4px auto 0; padding: 8px 8px 0; border: 4px solid #a86b32; border-top-width: 8px; border-radius: 14px 14px 34px 34px; background: #fbe6c4; }
+.pt-contenu { min-height: 56px; }
+.pt-panier .pt-coupes > * { height: 56px; }
+.pt-osier { display: block; margin: 4px -8px 0; padding: 4px 0 6px; border-radius: 0 0 29px 29px; background: repeating-linear-gradient(60deg, #c98a45 0 7px, #a86b32 7px 14px); color: #fff; font-weight: 700; font-size: 14px; text-shadow: 0 1px 2px #5c3410; }
+.pt-tresor { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 6px; max-width: 334px; margin: 0 auto; }
+.pt-tresor > * { width: 40px; height: 40px; flex: none; }
+.pt-tresor .pt-piece { padding: 0; border: 0; border-radius: 50%; background: var(--piece) center / contain no-repeat; }
+/* les pièces pour payer : leur valeur est gravée */
+.pt-tresor .pt-monnaie { width: 44px; height: 44px; padding: 0; border: 4px double #9a6410; border-radius: 50%; background: #ffd45c; box-shadow: 0 3px 0 #9a6410; color: #6b4407; font-weight: 700; font-size: 19px; }
+.pt-tresor .pt-monnaie[data-v="1"] { background: #f0b27a; }
+.pt-tresor .pt-monnaie[data-v="5"] { background: #e4e8ee; }
+.pt-panier .pt-tresor .pt-monnaie { width: 38px; height: 38px; font-size: 16px; }
+.partage .pt-table:has(.pt-monnaie) { min-height: 56px; margin-bottom: 6px; }
+/* le panier des pièces réserve deux rangées : la page ne grandit pas pendant qu'on le remplit */
+.pt-panier .pt-contenu.pt-tresor { min-height: 86px; }
 .pt-valeur { min-height: 50px; margin-top: 6px; font-size: 18px; font-weight: 600; }
 .pt-frac { display: inline-flex; flex-direction: column; vertical-align: middle; margin: 0 4px; line-height: 1.15; text-align: center; }
 .pt-frac b + b { border-top: 2px solid currentColor; }
 .partage-scene { display: grid; place-items: center; padding: 14px; background: linear-gradient(135deg, #fff3d6, #ffe1ec); }
-.partage-scene .pt-lingot { margin-top: 20px; }
-.partage-scene > .pt-lingot { width: calc(100% - 22px); }
-.partage-scene > .pt-lingot, .pt-pile { max-width: 380px; }
-.partage-scene .pt-lingot { height: 74px; }
+.partage-scene .pt-bilan { width: 100%; max-width: 380px; }
+.pt-bilan > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 /* écran d'ordinateur bas : le lingot ne garde pas de vide autour, la fenêtre ne défile pas */
 @media (min-width: 601px) and (max-height: 700px) { .partage-scene { min-height: 0; } }
 /* écran d'ordinateur bas, une étape ou une île s'ouvre : les marges se resserrent pour le coffre à code et le programme de Pépite */
@@ -1081,16 +1094,12 @@ body {
   #win-modal .modal-card:has(#win-note b):has(.bc-mini) .modal-actions { margin-top: 8px; }
   #win-modal .modal-card:has(#win-note b):has(.win-eq .prog) .win-eq { margin: 4px 0; padding: 4px; }
 }
-.pt-pile { position: relative; width: 100%; }
-.pt-pile .pt-modele { position: absolute; inset: 20px 20px 0 2px; margin: 0; border: 3px solid var(--pink); animation: ptPile 1.2s .5s ease-in-out both; }
-.pt-pile .pt-modele > * { background: none; box-shadow: none; }
-.pt-pile .pt-modele::before, .pt-pile .pt-modele::after, .pt-pile .pt-modele > *::before { content: none; }
-.pt-pile .pt-modele > .pris { background: rgba(255, 111, 168, .3); }
-.pt-pile .pt-modele > * + * { border-left: 4px solid var(--pink); }
-@keyframes ptPile { from { transform: translateY(-120%); } }
+.pt-bilan .pt-fente { fill: none; stroke: #7a4604; stroke-width: 4; }
+.pt-modele path { fill: none; stroke: var(--pink); stroke-width: 7; }
+.pt-modele { animation: ptPile 1.2s .5s ease-in-out both; }
 .pt-tas { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .pt-tas div { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 3px; max-width: 92px; padding: 6px; border: 2px dashed #d9b56a; border-radius: 12px; }
-.pt-tas i { width: 20px; height: 20px; background: var(--piece); }
+.pt-tas i { width: 20px; height: 20px; background: var(--piece) center / contain no-repeat; }
 .pt-tas div:not(.pris) i { opacity: .45; }
 .pt-tas .pris { border: 2px solid var(--pink); background: #fff; }
 @media (max-width: 600px) {
