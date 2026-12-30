@@ -224,9 +224,10 @@ Règles du jeu à connaître :
 
 ### Les défis
 
+- La taille ne s'apprend qu'à la quatrième pierre (`AVANT_TAILLE`, dans `game.js`) : avant, ni proposition ni défi.
 - Le chemin fait découvrir une notion et donne la pierre brute. Le défi moyen la taille, le défi difficile la polit et la sertit.
 - Ils se lancent depuis la fiche de la pierre, dans l'écrin. La fiche dit quoi faire (`SUITES`). Dès qu'on gagne une pierre brute ou taillée, le jeu propose le défi suivant, maintenant ou plus tard, et attend la réponse (`decouverte`). Ils sont facultatifs et ne bloquent rien. Le difficile s'ouvre quand la pierre est taillée.
-- Un défi se gagne avec 3 bonnes réponses du premier coup, sans indice (`SERIE`). Le rappel est permis. Une question ratée se termine, ne compte pas, et une autre arrive.
+- Un défi se gagne avec une bonne réponse du premier coup, sans indice (`SERIE`). Le rappel est permis. Une question ratée se termine, ne compte pas, et une autre arrive.
 - Les défis ne donnent pas de pièces : les pièces récompensent la justesse sur le chemin, la pierre montre la maîtrise.
 - `window.DEFIS` range les recettes par notion puis par niveau (`moyen`, `difficile`). `defis.js` (D01 à D21) et `defis/nombres.js` (D600 à D683) contiennent celles de la Crique des Nombres, et `defis.js` les outils communs (`window.OUTILS_DEFIS`). Chaque autre île a son fichier dans `defis/`, chargé après `defis.js` et avant `game.js`, et ajouté à `FILES` dans `sw.js`. Une recette tire ses nombres au hasard et renvoie une question. Il en faut au moins 3 par niveau, toutes différentes : une série les utilise toutes avant d'en reprendre une.
 - L'énoncé ne donne jamais la méthode. Moyen : le même savoir, sans dessin, sauf une figure qui fait partie de l'énoncé, comme un tableau ou un graphique à lire. Difficile : à l'envers, ou en plusieurs étapes.
