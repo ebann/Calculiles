@@ -101,9 +101,10 @@
     'miel-tableau': [104, () => {
       const plein = k => `<g class="ds-monte" style="--k:${k}"><path d="M-13.5 -18 H13.5 Q15 -9 12.5 -1 H-12.5 Q-15 -9 -13.5 -18Z" fill="#f5a623"/></g>`;
       const case_ = (x, y, l, t, f) => `<rect x="${x}" y="${y}" width="${l}" height="34" fill="${f}" stroke="${E}" stroke-width="1.8"/>${txt(x + l / 2, y + 23, t, l > 60 ? 13 : 20)}`;
+      const colonne = (x, masse, prix) => `${case_(x, 17, 40, masse, CREME)}${case_(x, 52, 40, prix, CREME)}`;
       return `${planche(2, 90, 72, 10)}${pot(20, 90, .9, plein(0))}${pot(53, 90, 1.1, plein(1))}
-        <rect x="80" y="10" width="174" height="84" rx="8" fill="${BOIS}" stroke="${E}" stroke-width="2.5"/>${case_(87, 17, 80, 'Masse (kg)', CLAIR)}${case_(167, 17, 40, 3, CREME)}${case_(207, 17, 40, 5, CREME)}${case_(87, 52, 80, 'Prix (pièces)', CLAIR)}${case_(167, 52, 40, 24, CREME)}${case_(207, 52, 40, 40, CREME)}
-        <path d="M260 32 Q284 52 262 71 m1 -10 l-2 11 l11 0" fill="none" stroke="#c2255c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>${avant(txt(298, 58, '× 💎', 18))}${apres(txt(296, 59, '× 8', 23, '#c2255c'))}`;
+        <rect x="80" y="10" width="214" height="84" rx="8" fill="${BOIS}" stroke="${E}" stroke-width="2.5"/>${case_(87, 17, 80, 'Masse (kg)', CLAIR)}${case_(87, 52, 80, 'Prix (pièces)', CLAIR)}
+        ${colonne(167, 1, '')}${colonne(207, 3, 24)}${colonne(247, 5, 40)}${avant(txt(187, 75, '?', 20, '#c2255c'))}${apres(txt(187, 75, '8', 22, '#c2255c'))}`;
     }],
     'fromage-balance': [112, () => {
       const part = (x, l, trous) => `<rect x="${x}" y="28" width="${l}" height="30" fill="#ffd95e" stroke="#a8772a" stroke-width="2"/><path d="M${x} 28 l8 -9 h${l} l-8 9Z" fill="#fff0a8" stroke="#a8772a" stroke-width="2" stroke-linejoin="round"/><path d="M${x + l} 28 l8 -9 v30 l-8 9Z" fill="#e9b93a" stroke="#a8772a" stroke-width="2" stroke-linejoin="round"/>${trous.map(([a, b, r]) => `<circle cx="${x + a}" cy="${b}" r="${r}" fill="#e0a92e"/>`).join('')}`;
