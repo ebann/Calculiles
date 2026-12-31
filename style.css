@@ -1311,3 +1311,20 @@ button.bc-bloc:active { transform: scale(.94); }
 .corde-marque[aria-pressed="true"]::before { content: '✂️'; position: absolute; left: 50%; top: 2px; translate: -50% 0; font-size: 20px; }
 .corde-marque[aria-pressed="true"] span { color: #c2185b; }
 .corde-marque:focus-visible { outline: 3px solid var(--lagon); outline-offset: -3px; }
+
+/* ---------- type « ecrins » : des lots d'écrins, que les rubis remplissent après ✓ ---------- */
+.ecrin-lots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; max-width: 440px; margin: 0 auto; }
+.ecrin-lot { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; padding: 8px 4px 4px; border: 3px solid rgba(29, 59, 74, .18); border-radius: 14px; background: #fff; color: #1d3b4a; font: inherit; cursor: pointer; touch-action: manipulation; }
+.ecrin-lot[aria-pressed="true"] { border-color: #c2185b; background: #ffeef6; }
+.ecrin-lot.juste { border-color: #17774a; background: #e6f7ec; }
+.ecrin-lot:focus-visible { outline: 3px solid var(--lagon); outline-offset: 2px; }
+.ecrin-nom { font-size: 15px; font-weight: 700; }
+.ecrin-boites { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 4px; }
+.ecrin { display: grid; gap: 2px; padding: 3px; border: 2px solid #c98a12; border-radius: 5px; background: #5b2a6e; }
+.ecrin i { width: 9px; height: 9px; border-radius: 50%; background: #3d1a4c; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); }
+.ecrin-lot.rempli i.plein { animation: ecrinRubis .2s calc(var(--k) * 15ms) both; }
+@keyframes ecrinRubis { from { scale: .3; } to { background: #ff3d62; box-shadow: inset 0 0 0 1px #fff; scale: 1; } }
+.ecrin-bilan { min-height: 18px; font-size: 13px; font-weight: 700; }
+.ecrin-lot.juste .ecrin-bilan { color: #17774a; }
+.ecrin-lot.faux .ecrin-bilan { color: #b3271b; }
+@media (prefers-reduced-motion: reduce) { .ecrin-lot.rempli i.plein { animation: none; background: #ff3d62; box-shadow: inset 0 0 0 1px #fff; } }
