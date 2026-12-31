@@ -1,5 +1,5 @@
 /* Calculîles — hors ligne : le service worker commun du moteur (moteur/sw.js), avec la liste des fichiers du jeu. */
-self.CACHE = 'calculiles-v35';
+self.CACHE = 'calculiles-v36';
 self.PREFIX = 'calculiles-';
 self.FILES = [
   "./",
@@ -40,6 +40,7 @@ self.FILES = [
   "types/barres.js",
   "types/blocs.js",
   "types/corde.js",
+  "types/ecrins.js",
   "game.js",
   "moteur/sw.js",
   "manifest.webmanifest",
