@@ -157,6 +157,7 @@ git pull --ff-only --prune
 
 - Vérifier `git status --short` dans le worktree avant de le supprimer. Jamais de `--force`.
 - Ne supprimer que ce qu'on a créé.
+- Supprimer le profil Chrome (`--user-data-dir`) à la fin de chaque essai, même en échec, et les clones du dossier de travail dès qu'ils ne servent plus.
 
 ## Tâche abandonnée
 
