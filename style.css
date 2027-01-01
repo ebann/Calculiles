@@ -1328,3 +1328,53 @@ button.bc-bloc:active { transform: scale(.94); }
 .ecrin-lot.juste .ecrin-bilan { color: #17774a; }
 .ecrin-lot.faux .ecrin-bilan { color: #b3271b; }
 @media (prefers-reduced-motion: reduce) { .ecrin-lot.rempli i.plein { animation: none; background: #ff3d62; box-shadow: inset 0 0 0 1px #fff; } }
+
+/* ---------- dessins d'écart : on monte à la fin ---------- */
+.gagne .ds-grimpe { animation: dsGrimpe 1.8s .2s ease-in-out both; }
+@keyframes dsGrimpe { to { transform: translateY(var(--y)); } }
+@media (prefers-reduced-motion: reduce) { .gagne .ds-grimpe { animation: none; transform: translateY(var(--y)); } }
+
+/* ---------- type « nombre » avec « etages » : des cubes en couches, qu'un bouton sépare ---------- */
+.etages { --c: 13px; --ecart: 26px; --t: #f7bd2e; display: flex; align-items: center; justify-content: center; gap: 16px; }
+.et-pile { position: relative; flex: none; width: calc((var(--l) + var(--p)) * (var(--c) + 1px) * .72); height: calc((var(--l) + var(--p)) * (var(--c) + 1px) * .36 + (var(--h) - 1) * var(--ecart) + 8px); }
+.et-couche { position: absolute; left: calc(50% - (var(--l) - var(--p)) * (var(--c) + 1px) * .354); top: calc(var(--k) * 9px + (var(--h) - 1) * (var(--ecart) - 9px) / 2); z-index: calc(10 - var(--k)); display: grid; grid-template-columns: repeat(var(--l), var(--c)); gap: 1px; padding: 1px; background: #8a5a14; box-shadow: 8px 8px 0 #8a5a14; transform-origin: 0 0; transform: scaleY(.5) rotate(45deg); transition: top .45s; }
+.etages.ouvert .et-couche { top: calc(var(--k) * var(--ecart)); }
+.et-couche b { width: var(--c); height: var(--c); background: var(--t); box-shadow: inset 2px 2px 0 rgba(255, 255, 255, .45); }
+.et-bouton { min-height: 44px; padding: 8px 14px; font-size: 15px; }
+.scene .etages { margin: 0 auto; }
+@media (prefers-reduced-motion: reduce) { .et-couche { transition: none; } }
+
+/* ---------- type « formule » : un calcul à trous, que le jeu finit ---------- */
+.nombre-saisie.fm-ligne { flex-wrap: wrap; gap: 8px; min-width: 0; max-width: 100%; padding: 8px 14px; font-size: 22px; font-weight: 700; box-sizing: border-box; }
+.fm-trou { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; width: 70px; }
+.fm-trou small { font-size: 11px; font-weight: 600; line-height: 1.1; text-align: center; white-space: nowrap; color: var(--ink2); }
+.fm-ligne .fm-case { height: 42px; font-size: 22px; font-weight: 700; }
+.nombre-saisie.fm-ligne > span { font-size: 1em; color: inherit; }
+.nombre-saisie.fm-ligne .fm-fin { color: #17774a; }
+.fm-fin.attend { display: none; }
+/* sur téléphone, le résultat a sa ligne, réservée dès le début : rien ne bouge quand il arrive */
+@media (max-width: 700px) {
+  .nombre-saisie.fm-ligne { row-gap: 2px; padding: 6px 12px; font-size: 18px; }
+  .fm-trou { width: 58px; }
+  .fm-ligne .fm-case { height: 38px; }
+  .nombre-saisie.fm-ligne .fm-fin { flex-basis: 100%; text-align: center; font-size: 17px; }
+  .fm-fin.attend { display: block; visibility: hidden; }
+}
+
+/* ---------- type « tri » : des cartes à ranger dans des boîtes ---------- */
+.tri-jeu { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 520px; margin: 0 auto; }
+.tri-pile { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 8px; min-height: 104px; }
+.tri-boites { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; }
+.tri-boite { display: flex; flex-direction: column; gap: 6px; min-height: 150px; padding: 6px; border: 3px dashed rgba(29, 59, 74, .35); border-radius: 16px; background: rgba(255, 255, 255, .6); cursor: pointer; }
+.tri-jeu.tient .tri-boite { border-color: #c2185b; background: #fff; }
+.tri-nom { padding: 4px; border: 0; background: none; font: inherit; font-size: 17px; font-weight: 700; color: #1d3b4a; cursor: pointer; }
+.tri-dedans { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.tri-carte { min-height: 44px; padding: 6px 12px; border: 3px solid #e6b54a; border-radius: 12px; background: #fffbe8; color: #1d3b4a; font: inherit; font-size: 18px; font-weight: 700; white-space: nowrap; cursor: pointer; touch-action: manipulation; }
+.tri-carte[aria-pressed="true"] { border-color: #c2185b; background: #ffe1ec; box-shadow: 0 0 0 2px #c2185b; }
+.tri-carte.wrong { border-color: #ff5a6e; background: #ffd6dc; }
+.tri-carte.right { border-color: #1fa85a; background: #d3f8e0; }
+.tri-carte:focus-visible, .tri-nom:focus-visible { outline: 3px solid var(--lagon); outline-offset: 2px; }
+.scene.tri-jeu { max-width: none; }
+.scene.tri-jeu .tri-boite { min-height: 0; cursor: default; }
+.scene.tri-jeu .tri-carte { display: inline-flex; align-items: center; min-height: 34px; font-size: 15px; cursor: default; }
+@media (max-width: 700px) { .tri-carte { padding: 6px 8px; font-size: 16px; } }

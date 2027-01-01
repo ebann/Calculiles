@@ -2,6 +2,7 @@
    { id, type: 'nombre', name, texte, rep: '12' | '-3,5' | '3/4', unite, irreductible, touches: ',-/',
      indices: […], rappel: { t, x, h }, pieges: { '<réponse fausse>': '<message>' },
      dessin: '<nom, dans dessins.js>' ou { tableau: […] } ou { graphe: {…} }, coffre: true, fact }
+   etages: [longueur, largeur, hauteur, couleur] remplace le dessin par des cubes en couches, qu'un bouton sépare.
    Boss de l'île, ou question « coffre: true » : la réponse, un entier positif, est le code d'un coffre à digicode. */
 window.TYPES.nombre = ({ $, $$, Sound, shake, etat }) => {
   const { dessin, SAISIE } = window;
@@ -55,6 +56,21 @@ window.TYPES.nombre = ({ $, $$, Sound, shake, etat }) => {
     c.classList.add('ouvert');
   }
 
+  /* ---------- des cubes en couches ---------- */
+  const etages = (q, ouvert) => {
+    const [l, p, h, teinte] = q.etages;
+    return `<div class="dessin etages${ouvert ? ' ouvert' : ''}" style="--l:${l};--p:${p};--h:${h}${teinte ? `;--t:${teinte}` : ''}">
+      <div class="et-pile" role="img" aria-label="${h} couches de cubes, de ${l} sur ${p}">${Array.from({ length: h }, (_, k) => `<i class="et-couche" style="--k:${k}">${'<b></b>'.repeat(l * p)}</i>`).join('')}</div>
+      ${ouvert ? '' : '<button class="btn et-bouton" aria-pressed="false">Séparer les couches</button>'}</div>`;
+  };
+  function separer(bouton) {
+    Sound.init();
+    Sound.click();
+    const ouvert = bouton.parentElement.classList.toggle('ouvert');
+    bouton.textContent = ouvert ? 'Rassembler les couches' : 'Séparer les couches';
+    bouton.setAttribute('aria-pressed', ouvert);
+  }
+
   function afficher() {
     const el = $('#exercice .nombre-saisie');
     if (code()) $$('b', el).forEach((b, i) => { b.textContent = saisie[i] || '–'; });
@@ -88,9 +104,10 @@ window.TYPES.nombre = ({ $, $$, Sound, shake, etat }) => {
       saisie = jugee = '';
       zone.innerHTML = `<div class="choix-texte">${q.texte}</div>` + (code()
         ? `${coffre(CADENAS)}<div class="nombre-pave digicode">${ecran(q)}<div class="nombre-chiffres">${[...'1234567890⌫'].map(touche).join('')}</div></div>`
-        : `${dessin(q.dessin)}<div class="nombre-saisie${q.unite === '°' ? ' colle' : ''}" aria-live="polite"><b></b>${q.unite ? `<span>${q.unite}</span>` : ''}</div>
+        : `${q.etages ? etages(q) : dessin(q.dessin)}<div class="nombre-saisie${q.unite === '°' ? ' colle' : ''}" aria-live="polite"><b></b>${q.unite ? `<span>${q.unite}</span>` : ''}</div>
         ${SAISIE.pave(signes(q))}`);
       $$('.touche', zone).forEach(b => b.addEventListener('click', () => taper(b.dataset.t)));
+      $$('.et-bouton', zone).forEach(b => b.addEventListener('click', () => separer(b)));
       afficher();
     },
     check() {
@@ -110,6 +127,7 @@ window.TYPES.nombre = ({ $, $$, Sound, shake, etat }) => {
         $('#exercice .nombre-saisie').classList.add('right');
         if (code()) { ouvrir(); return { ok: true, msg: 'Clic\u00a0! C\'est le bon code, le coffre s\'ouvre\u00a0!\u00a0🎉' }; }
         if (q.dessin) $('#exercice .dessin').classList.add('gagne');
+        if (q.etages && !$('#exercice .etages').classList.contains('ouvert')) separer($('#exercice .et-bouton'));
         return { ok: true, msg: 'Oui, c\'est le bon nombre\u00a0!\u00a0🎉' };
       }
       jugee = 'fausse';
@@ -121,7 +139,7 @@ window.TYPES.nombre = ({ $, $$, Sound, shake, etat }) => {
     rappel: q => q.rappel,
     hint: step => { const { indices } = etat().q; return indices[Math.min(step, indices.length - 1)]; },
     winText: q => `Réponse : <span class="c">${reponse(q)}</span>`,
-    winScene: q => code() ? `<div class="scene coffre-scene">${coffre().replace('"coffre"', '"coffre ouvert"')}<b>${reponse(q)}</b></div>` : `<div class="scene choix-scene">${dessin(q.dessin, true) || `<span>${q.texte}</span><b>💎 ${reponse(q)}</b>`}</div>`,
+    winScene: q => code() ? `<div class="scene coffre-scene">${coffre().replace('"coffre"', '"coffre ouvert"')}<b>${reponse(q)}</b></div>` : `<div class="scene choix-scene">${q.etages ? etages(q, true) : dessin(q.dessin, true) || `<span>${q.texte}</span><b>💎 ${reponse(q)}</b>`}</div>`,
     tuto: [['.nombre-pave', 'Tape ta réponse avec ces <b>touches</b>. ⌫ efface.']],
     // le code d'un coffre, boss ou non : son digicode n'a que des chiffres
     verifieBoss: q => /^[1-9]\d*$/.test(q.rep) ? null : `le code « ${q.rep} » n'est pas un entier positif`,
@@ -133,6 +151,7 @@ window.TYPES.nombre = ({ $, $$, Sound, shake, etat }) => {
       if (piege) return piege;
       if (q.coffre && this.verifieBoss(q)) return this.verifieBoss(q);
       if (dessin.erreur(q.dessin)) return dessin.erreur(q.dessin);
+      if (q.etages && (q.dessin || q.coffre || !q.etages.slice(0, 3).every(n => Number.isInteger(n) && n > 0 && n < 7))) return 'les couches de cubes sont mal écrites';
       if (!q.rappel || !q.indices || !q.indices.length) return 'il manque le rappel ou un indice';
       return null;
     },
