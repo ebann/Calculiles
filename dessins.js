@@ -58,6 +58,26 @@
       <g transform="translate(-40 0)"><g class="ds-ciseaux"><path d="M172 36 L184 74 M188 36 L176 74" stroke="#8fa3a8" stroke-width="5" stroke-linecap="round"/><circle cx="169" cy="28" r="7" fill="none" stroke="#c23b2e" stroke-width="5"/><circle cx="191" cy="28" r="7" fill="none" stroke="#c23b2e" stroke-width="5"/></g></g>`; }],
     achats: [96, () => `<g class="ds-achat" style="--k:0"><g transform="translate(50 6)"><path d="M-28 6 L-10 0 L8 6 L28 0 V44 L8 50 L-10 44 L-28 50Z" fill="#f3d899" stroke="${E}" stroke-width="2.5" stroke-linejoin="round"/><path d="M-10 0 V44 M8 6 V50" stroke="${E}" stroke-width="1.5" opacity=".5"/><path d="M-20 38 Q-6 14 6 28 T20 14" stroke="#c23b2e" stroke-width="3" stroke-dasharray="6 5" fill="none"/></g></g>${etiquette(42, 80, '3', 26)}${piece(66, 78)}
       ${txt(100, 42, '+', 24)}${[0, 1, 2, 3].map(k => `<g transform="translate(${138 + k * 48} 0)"><g class="ds-achat" style="--k:${k + 1}"><path d="M-5 32 H5 L3 62 H-3Z" fill="#8a5a3c" stroke="${E}" stroke-width="2"/><g class="ds-flamme" style="--k:${k}"><path d="M0 4 Q14 18 8 28 Q0 36 -8 28 Q-14 18 0 4Z" fill="#ff8f3f"/><path d="M0 14 Q7 22 4 28 Q0 32 -4 28 Q-7 22 0 14Z" fill="#ffe56b"/></g></g>${etiquette(-7, 80, '5', 24)}${piece(14, 78, 7)}</g>`).join('')}`],
+    // une échelle de niveaux : celle ou celui qui porte « ds-grimpe » monte de --y à la fin
+    'ecart-coffre': [130, () => {
+      const y = n => 22 + (3 - n) * 12, X = 166;
+      return `<path d="M0 0 H320 V${y(0)} H0Z" fill="#d4f5ff"/><path d="M0 ${y(0)} H320 V118 Q320 130 308 130 H12 Q0 130 0 118Z" fill="#a98058"/><path d="M0 ${y(0) - 3} H320 V${y(0) + 4} H0Z" fill="#6bb84f"/>
+        <path d="M146 ${y(0)} H186 V130 H146Z" fill="#4b382c"/><path d="M${X - 8} ${y(2) - 6} V126 M${X + 8} ${y(2) - 6} V126 ${[2, 1, 0, -1, -2, -3, -4, -5].map(n => `M${X - 8} ${y(n) + 6} H${X + 8}`).join(' ')}" stroke="#e3b36a" stroke-width="2.5" fill="none"/>
+        <path d="M186 ${y(2) + 2} H268 M198 ${y(2) + 2} V${y(0)} M256 ${y(2) + 2} V${y(0)}" stroke="${E}" stroke-width="4" stroke-linecap="round" fill="none"/>${coffre(228, y(2), .42)}
+        <path d="M64 12 V126" stroke="#1d3b4a" stroke-width="2"/>${[3, 2, 1, 0, -1, -2, -3, -4, -5].map(n => `<path d="M58 ${y(n)} H70" stroke="#1d3b4a" stroke-width="2"/>${txt(44, y(n) + 4, String(n).replace('-', '−'), n === 2 || n === -4 ? 14 : 10, n === 2 || n === -4 ? '#c23b2e' : n < 0 ? '#fff' : '#1d3b4a')}`).join('')}
+        <path d="M72 ${y(2)} H150 M72 ${y(-4)} H150" stroke="#c23b2e" stroke-width="1.8" stroke-dasharray="4 4"/>
+        <g class="ds-grimpe" style="--y:${y(2) - y(-4)}px"><g transform="translate(${X} ${y(-4)})"><path d="M-6 -3 H6 L8 8 H-8Z" fill="#17a398" stroke="${E}" stroke-width="1.5"/><circle cx="0" cy="-9" r="6" fill="#ffd9b3" stroke="${E}" stroke-width="1.5"/><path d="M-8 -10 H8 L4 -16 H-4Z" fill="#e0a93a" stroke="${E}" stroke-width="1.5" stroke-linejoin="round"/></g></g>
+        ${apres(etiquette(258, 100, '2 − (−4) = 6', 100))}`;
+    }],
+    'ecart-poisson': [126, () => {
+      const y = n => 20 - n * 13, X = 170;
+      return `<path d="M0 ${y(0)} H320 V114 Q320 126 308 126 H12 Q0 126 0 114Z" fill="#7fd0f2"/><path d="M0 ${y(-4)} H320 V114 Q320 126 308 126 H12 Q0 126 0 114Z" fill="#3f9fd6"/><path class="ds-vague" d="M0 ${y(0) + 1} ${'q10 -9 20 0 t20 0 '.repeat(8)}V${y(0) + 8} H0Z" fill="#d4f5ff"/>
+        <path d="M64 ${y(0)} V122" stroke="#1d3b4a" stroke-width="2"/>${[0, -1, -2, -3, -4, -5, -6, -7].map(n => `<path d="M58 ${y(n)} H70" stroke="#1d3b4a" stroke-width="2"/>${txt(40, y(n) + 4, String(n).replace('-', '−') + (n ? '' : ' m'), n === -2 || n === -6 ? 14 : 10, n === -2 || n === -6 ? '#fff' : '#1d3b4a')}`).join('')}
+        <path d="M72 ${y(-2)} H${X + 40} M72 ${y(-6)} H${X - 30}" stroke="#fff" stroke-width="1.8" stroke-dasharray="4 4"/>
+        <g class="ds-brille"><g transform="translate(${X + 62} ${y(-2)})"><path d="M14 0 L26 -8 V8Z" fill="#ff8f3f" stroke="${E}" stroke-width="1.5" stroke-linejoin="round"/><ellipse cx="0" cy="0" rx="16" ry="9" fill="#ffd23f" stroke="${E}" stroke-width="1.5"/><circle cx="-8" cy="-2" r="2" fill="#1d3b4a"/></g></g>
+        <g class="ds-grimpe" style="--y:${y(-2) - y(-6)}px"><g transform="translate(${X} ${y(-6)}) scale(.62)"><path d="M-6 0 Q-28 -10 -38 6 M-6 4 Q-26 4 -36 16" stroke="#1d3b4a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M-46 0 L-34 6 L-42 14Z M-44 14 L-32 16 L-40 25Z" fill="#ffb703"/><rect x="-10" y="-8" width="28" height="17" rx="8" fill="#1d3b4a"/><rect x="-10" y="-16" width="22" height="9" rx="4" fill="#ffd23f"/><circle cx="26" cy="0" r="10" fill="#ffd9b3"/><path d="M17 -5 Q26 -16 35 -5Z" fill="#8a5a3c"/><rect x="24" y="-5" width="13" height="9" rx="4" fill="#c4f1ff" stroke="#c23b2e" stroke-width="2.5"/></g></g>
+        ${apres(etiquette(252, 108, '−2 − (−6) = 4', 108))}`;
+    }],
   };
   // ici, les dessins de la Crique ; chaque autre île a son fichier dans dessins/, qui complète la même table
   window.DESSINS = { table: DESSINS, aides: { E, txt, etiquette, avant, apres, piece, rubis, coffre, sac, balance } };
