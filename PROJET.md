@@ -264,7 +264,7 @@ Règles du jeu à connaître :
    - Le moteur garde ce qui est commun : erreurs, sons, étoiles, boss, sauvegarde, tuto, victoire.
    - Le 1er appui sur 💡 ouvre `rappel` (gratuit). Les suivants appellent `hint` : ils coûtent une étoile en tout. `step` continue de monter : après le dernier indice, le type redonne le dernier.
    - `selfTest` appelle `verifie` sur chaque question.
-   - Exemple : `types/choix.js`. Une question : `{ id, type: 'choix', name, texte, choix: […], ok: <indice>, indices: […], rappel, pieges, dessin, fact }`. `pieges: { '<choix faux>': '<message>' }` explique une erreur. Les textes acceptent du HTML, sauf `fact`.
+   - Exemple : `types/choix.js`. Une question : `{ id, type: 'choix', name, texte, choix: […], ok: <indice>, indices: […], rappel, pieges, dessin, fact }`. `pieges: { '<choix faux>': '<message>' }` explique une erreur. Avec `multi: true` et `ok: [<indices>]`, on touche toutes les bonnes réponses. Les textes acceptent du HTML, sauf `fact`.
    - Type `nombre` (`types/nombre.js`) : on tape la réponse sur un pavé, ou au clavier d'un ordinateur. Une question : `{ id, type: 'nombre', name, texte, rep, unite, irreductible, touches, indices, rappel, pieges, dessin, coffre, fact }`.
      - `rep` : `'12'`, `'-3,5'` ou `'3/4'`. Toute écriture égale est acceptée ; avec `irreductible: true`, il faut la plus simple.
      - `touches: ',-/'` ajoute au pavé la virgule, le moins ou la barre de fraction. Chiffres seuls par défaut.
